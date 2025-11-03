@@ -3,4 +3,5 @@
 return [
     App\Providers\AppServiceProvider::class,
     App\Providers\Filament\ManagePanelProvider::class,
+    App\Providers\Filament\PersUserPanelProvider::class,
 ];

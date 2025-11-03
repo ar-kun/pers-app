@@ -9,6 +9,7 @@ export default defineConfig({
                 "resources/css/app.css",
                 "resources/js/app.js",
                 "resources/css/filament/manage/theme.css",
+                "resources/css/filament/persUser/theme.css",
             ],
             refresh: true,
         }),
