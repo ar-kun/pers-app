@@ -19,6 +19,9 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Filament\Support\Facades\FilamentView;
+use Filament\View\PanelsRenderHook;
+use Illuminate\Contracts\View\View;
 
 class ManagePanelProvider extends PanelProvider
 {
@@ -29,7 +32,8 @@ class ManagePanelProvider extends PanelProvider
             ->id('manage')
             ->path('manage')
             ->login()
-            ->topbar(false)
+            // ->topNavigation()
+            // ->topbar(false)
             ->sidebarCollapsibleOnDesktop()
             ->colors([
                 'primary' => Color::Amber,
@@ -64,3 +68,8 @@ class ManagePanelProvider extends PanelProvider
             ->viteTheme('resources/css/filament/manage/theme.css');
     }
 }
+
+// FilamentView::registerRenderHook(
+//     PanelsRenderHook::SIDEBAR_LOGO_AFTER,
+//     fn(): View => view('vendor.language-switch.language-switch'),
+// );
