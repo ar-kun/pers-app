@@ -7,7 +7,9 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use STS\FilamentImpersonate\Actions\Impersonate;
 
 class UsersTable
 {
@@ -42,9 +44,14 @@ class UsersTable
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                //
+                SelectFilter::make('roles')
+                    ->label(__('filament-shield::filament-shield.column.roles'))
+                    ->relationship('roles', 'name'),
             ])
             ->recordActions([
+                Impersonate::make()
+                    ->color('success')
+                    ->redirectTo(route('filament.manage.pages.dashboard')),
                 ViewAction::make(),
                 EditAction::make(),
             ])
