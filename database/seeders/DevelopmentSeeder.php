@@ -30,6 +30,9 @@ class DevelopmentSeeder extends Seeder
             PostSeeder::class,
             PostTranslationSeeder::class,
             WrittenSeeder::class,
+
+            DepartmentSeeder::class,
+            MemberSeeder::class,
         ]);
     }
 }

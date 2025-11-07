@@ -29,6 +29,7 @@ class DatabaseSeeder extends Seeder
             LanguageSeeder::class,
             TypeSeeder::class,
             StatusSeeder::class,
+            PositionSeeder::class,
         ]);
     }
 }
