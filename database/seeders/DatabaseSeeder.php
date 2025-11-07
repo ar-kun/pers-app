@@ -25,15 +25,10 @@ class DatabaseSeeder extends Seeder
         ]);
         $pers->assignRole('super_admin');
 
-        $user = User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@ummi.ac.id',
-        ]);
-
-        $user->assignRole('user');
-
         $this->call([
             LanguageSeeder::class,
+            TypeSeeder::class,
+            StatusSeeder::class,
         ]);
     }
 }
