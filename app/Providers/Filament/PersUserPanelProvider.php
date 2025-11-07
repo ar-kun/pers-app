@@ -53,7 +53,7 @@ class PersUserPanelProvider extends PanelProvider
                 DispatchServingFilamentEvent::class,
             ])
             ->authMiddleware([
-                Authenticate::class,
+                // Authenticate::class,
             ])
             ->viteTheme('resources/css/filament/persUser/theme.css');
     }
