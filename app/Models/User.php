@@ -60,4 +60,9 @@ class User extends Authenticatable implements FilamentUser
     {
         return $this->hasRole(['super_admin', 'admin']);
     }
+
+    public function writtens()
+    {
+        return $this->hasMany(Written::class);
+    }
 }
