@@ -53,7 +53,16 @@ class User extends Authenticatable implements FilamentUser
 
     public function canAccessPanel(Panel $panel): bool
     {
-        return true;
+        $verify = $this->hasVerifiedEmail();
+        if (!$verify) {
+            \Filament\Notifications\Notification::make()
+                ->title('Akun belum diverifikasi')
+                ->body('Silakan verifikasi email Anda sebelum masuk.')
+                ->danger()
+                ->persistent()
+                ->send();
+        }
+        return $verify;
     }
 
     public function canImpersonate()

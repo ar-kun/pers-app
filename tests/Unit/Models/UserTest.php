@@ -20,9 +20,18 @@ class UserTest extends TestCase
   public function test_can_access_panel_returns_true(): void
   {
     $user = new User();
+    $user->email_verified_at = now();
     $panel = $this->createMock(Panel::class);
 
     $this->assertTrue($user->canAccessPanel($panel));
+  }
+
+  public function test_can_access_panel_returns_false_when_unverified(): void
+  {
+    $user = new User();
+    $panel = $this->createMock(Panel::class);
+
+    $this->assertFalse($user->canAccessPanel($panel));
   }
 
   public function test_can_impersonate_true_when_has_required_role(): void
