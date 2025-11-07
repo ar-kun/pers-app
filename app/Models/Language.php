@@ -31,6 +31,10 @@ class Language extends Model
 {
     use HasFactory, Userstamps;
 
+    public const ENGLISH = 'en';
+
+    public const INDONESIAN = 'id';
+
     protected $table = 'languages';
 
     protected $casts = [

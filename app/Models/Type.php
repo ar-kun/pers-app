@@ -31,6 +31,12 @@ class Type extends Model
 {
     use HasFactory, SoftDeletes, Userstamps;
 
+    public const NEWS = 1;
+
+    public const ANNOUNCEMENT = 2;
+
+    public const WRITTEN_WORK = 3;
+
     protected $table = 'types';
 
     protected $casts = [
