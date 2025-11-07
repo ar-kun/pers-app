@@ -10,15 +10,15 @@ use Tests\Traits\AssertsRelationships;
 
 class VisionTest extends TestCase
 {
-  use AssertsRelationships;
+    use AssertsRelationships;
 
-  public function test_vision_belongs_to_company(): void
-  {
-    $this->assertBelongsTo(new Vision(), 'company', Company::class);
-  }
+    public function test_vision_belongs_to_company(): void
+    {
+        $this->assertBelongsTo(new Vision, 'company', Company::class);
+    }
 
-  public function test_vision_belongs_to_language(): void
-  {
-    $this->assertBelongsTo(new Vision(), 'language', Language::class);
-  }
+    public function test_vision_belongs_to_language(): void
+    {
+        $this->assertBelongsTo(new Vision, 'language', Language::class);
+    }
 }

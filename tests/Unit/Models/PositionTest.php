@@ -9,10 +9,10 @@ use Tests\Traits\AssertsRelationships;
 
 class PositionTest extends TestCase
 {
-  use AssertsRelationships;
+    use AssertsRelationships;
 
-  public function test_position_has_many_members(): void
-  {
-    $this->assertHasMany(new Position(), 'members', Member::class);
-  }
+    public function test_position_has_many_members(): void
+    {
+        $this->assertHasMany(new Position, 'members', Member::class);
+    }
 }

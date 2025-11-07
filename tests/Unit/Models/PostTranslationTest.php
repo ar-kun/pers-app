@@ -10,15 +10,15 @@ use Tests\Traits\AssertsRelationships;
 
 class PostTranslationTest extends TestCase
 {
-  use AssertsRelationships;
+    use AssertsRelationships;
 
-  public function test_post_translation_belongs_to_language(): void
-  {
-    $this->assertBelongsTo(new PostTranslation(), 'language', Language::class);
-  }
+    public function test_post_translation_belongs_to_language(): void
+    {
+        $this->assertBelongsTo(new PostTranslation, 'language', Language::class);
+    }
 
-  public function test_post_translation_belongs_to_post(): void
-  {
-    $this->assertBelongsTo(new PostTranslation(), 'post', Post::class);
-  }
+    public function test_post_translation_belongs_to_post(): void
+    {
+        $this->assertBelongsTo(new PostTranslation, 'post', Post::class);
+    }
 }

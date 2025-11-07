@@ -9,10 +9,10 @@ use Tests\Traits\AssertsRelationships;
 
 class DepartmentTest extends TestCase
 {
-  use AssertsRelationships;
+    use AssertsRelationships;
 
-  public function test_department_has_many_members(): void
-  {
-    $this->assertHasMany(new Department(), 'members', Member::class);
-  }
+    public function test_department_has_many_members(): void
+    {
+        $this->assertHasMany(new Department, 'members', Member::class);
+    }
 }

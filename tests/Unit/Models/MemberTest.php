@@ -10,15 +10,15 @@ use Tests\Traits\AssertsRelationships;
 
 class MemberTest extends TestCase
 {
-  use AssertsRelationships;
+    use AssertsRelationships;
 
-  public function test_member_belongs_to_department(): void
-  {
-    $this->assertBelongsTo(new Member(), 'department', Department::class);
-  }
+    public function test_member_belongs_to_department(): void
+    {
+        $this->assertBelongsTo(new Member, 'department', Department::class);
+    }
 
-  public function test_member_belongs_to_position(): void
-  {
-    $this->assertBelongsTo(new Member(), 'position', Position::class);
-  }
+    public function test_member_belongs_to_position(): void
+    {
+        $this->assertBelongsTo(new Member, 'position', Position::class);
+    }
 }

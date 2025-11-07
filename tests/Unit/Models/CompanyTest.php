@@ -10,15 +10,15 @@ use Tests\Traits\AssertsRelationships;
 
 class CompanyTest extends TestCase
 {
-  use AssertsRelationships;
+    use AssertsRelationships;
 
-  public function test_company_has_many_missions(): void
-  {
-    $this->assertHasMany(new Company(), 'missions', Mission::class);
-  }
+    public function test_company_has_many_missions(): void
+    {
+        $this->assertHasMany(new Company, 'missions', Mission::class);
+    }
 
-  public function test_company_has_many_visions(): void
-  {
-    $this->assertHasMany(new Company(), 'visions', Vision::class);
-  }
+    public function test_company_has_many_visions(): void
+    {
+        $this->assertHasMany(new Company, 'visions', Vision::class);
+    }
 }

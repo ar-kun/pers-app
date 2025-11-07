@@ -9,10 +9,10 @@ use Tests\Traits\AssertsRelationships;
 
 class TypeTest extends TestCase
 {
-  use AssertsRelationships;
+    use AssertsRelationships;
 
-  public function test_type_has_many_posts(): void
-  {
-    $this->assertHasMany(new Type(), 'posts', Post::class);
-  }
+    public function test_type_has_many_posts(): void
+    {
+        $this->assertHasMany(new Type, 'posts', Post::class);
+    }
 }

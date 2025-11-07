@@ -11,20 +11,20 @@ use Tests\Traits\AssertsRelationships;
 
 class LanguageTest extends TestCase
 {
-  use AssertsRelationships;
+    use AssertsRelationships;
 
-  public function test_language_has_many_missions(): void
-  {
-    $this->assertHasMany(new Language(), 'missions', Mission::class);
-  }
+    public function test_language_has_many_missions(): void
+    {
+        $this->assertHasMany(new Language, 'missions', Mission::class);
+    }
 
-  public function test_language_has_many_post_translations(): void
-  {
-    $this->assertHasMany(new Language(), 'postTranslations', PostTranslation::class);
-  }
+    public function test_language_has_many_post_translations(): void
+    {
+        $this->assertHasMany(new Language, 'postTranslations', PostTranslation::class);
+    }
 
-  public function test_language_has_many_visions(): void
-  {
-    $this->assertHasMany(new Language(), 'visions', Vision::class);
-  }
+    public function test_language_has_many_visions(): void
+    {
+        $this->assertHasMany(new Language, 'visions', Vision::class);
+    }
 }
