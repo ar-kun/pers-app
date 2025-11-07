@@ -11,6 +11,10 @@ class DevelopmentSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        $this->call([
+            CompanySeeder::class,
+            VisionSeeder::class,
+            MissionSeeder::class,
+        ]);
     }
 }
