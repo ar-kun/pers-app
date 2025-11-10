@@ -13,6 +13,12 @@ class DevelopmentSeeder extends Seeder
     public function run(): void
     {
 
+        $admin = User::factory()->create([
+            'name' => 'Test Admin',
+            'email' => 'admin@ummi.ac.id',
+        ]);
+        $admin->assignRole('admin');
+
         $user = User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@ummi.ac.id',
