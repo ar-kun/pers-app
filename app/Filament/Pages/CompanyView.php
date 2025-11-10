@@ -35,8 +35,6 @@ class CompanyView extends Page
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingOffice2;
 
-    // protected static ?string $title = 'Company Profile';
-
     protected static ?string $slug = 'company-profile';
 
     public static function getNavigationGroup(): ?string
@@ -103,6 +101,7 @@ class CompanyView extends Page
                     ->label(__('Language'))
                     ->options(Language::pluck('name', 'id'))
                     ->required()
+                    ->disabled()
                     ->native(false)
                     ->searchable(),
 
@@ -174,6 +173,7 @@ class CompanyView extends Page
                     ->label(__('Language'))
                     ->options(Language::pluck('name', 'id'))
                     ->required()
+                    ->disabled()
                     ->native(false)
                     ->searchable(),
 
@@ -288,7 +288,7 @@ class CompanyView extends Page
                     'about' => $this->company->about,
                     'about_en' => $this->company->about_en,
                 ])
-                ->form([
+                ->schema([
                     FileUpload::make('logo')
                         ->label(__('Company Logo'))
                         ->image()
@@ -356,7 +356,7 @@ class CompanyView extends Page
 
                     return ['visions' => $visions];
                 })
-                ->form([
+                ->schema([
                     Repeater::make('visions')
                         ->schema([
                             Hidden::make('language_id')
@@ -432,7 +432,7 @@ class CompanyView extends Page
 
                     return ['missions' => $missions];
                 })
-                ->form([
+                ->schema([
                     Repeater::make('missions')
                         ->schema([
                             Hidden::make('language_id')
@@ -462,7 +462,7 @@ class CompanyView extends Page
                         ->deletable(false)
                         ->reorderable(false)
                         ->collapsible()
-                        ->itemLabel(fn(array $state): ?string => $state['language_name'] ?? null)
+                        ->itemLabel(fn(array $state): ?string => $state['language_name'] ?? 'Mission')
                         ->columnSpanFull(),
                 ])
                 ->action(function (array $data) {

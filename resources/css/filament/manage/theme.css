@@ -5,77 +5,650 @@
 @source '../../../../vendor/bezhansalleh/filament-language-switch/resources/views/**/*.blade.php';
 
 @layer components {
-    /* Company Profile Styles */
+    /* Modern Company Profile Styles */
     .company-profile-container {
-        @apply space-y-6;
+        @apply space-y-8;
     }
 
-    .company-header-section {
-        /* @apply rounded-xl -mt-6 mb-6; */
+    /* Enhanced Hero Section */
+    .company-hero-section {
+        @apply -mt-6 mb-8 relative overflow-hidden rounded-2xl;
     }
 
-    .company-hero-gradient {
-        @apply bg-linear-to-br from-primary-500 to-primary-700 dark:from-primary-600 dark:to-primary-800 rounded-xl;
+    .company-hero-background {
+        @apply bg-linear-to-br from-primary-500 via-primary-600 to-primary-800 dark:from-primary-700 dark:via-primary-800 dark:to-primary-900 relative;
     }
 
     .company-hero-overlay {
-        @apply bg-black/10 backdrop-blur-sm rounded-xl;
+        @apply backdrop-blur-sm relative z-10;
+        background: linear-gradient(
+            135deg,
+            rgba(0, 0, 0, 0.1) 0%,
+            rgba(0, 0, 0, 0.2) 100%
+        );
     }
 
     .company-hero-content {
-        @apply flex flex-col md:flex-row items-center gap-6 p-8 md:p-12;
+        @apply flex flex-col lg:flex-row items-center gap-8 p-4 lg:p-8 xl:p-12 relative z-20;
     }
 
+    /* Modern Logo Styles */
     .company-logo-wrapper {
-        @apply shrink-0;
+        @apply shrink-0 relative;
+    }
+
+    .company-logo-ring {
+        @apply relative;
+        -webkit-animation: float 6s ease-in-out infinite;
+        animation: float 6s ease-in-out infinite;
+    }
+
+    .company-logo-ring::before {
+        content: "";
+        @apply absolute inset-0 rounded-3xl;
+        background: conic-gradient(
+            from 45deg,
+            rgba(255, 255, 255, 0.2),
+            transparent,
+            rgba(255, 255, 255, 0.2)
+        );
+        padding: 3px;
+        border-radius: 24px;
+        z-index: -1;
+        -webkit-animation: rotate 8s linear infinite;
+        animation: rotate 8s linear infinite;
     }
 
     .company-logo-image {
-        @apply w-32 h-32 md:w-40 md:h-40 rounded-2xl object-cover shadow-2xl ring-4 ring-white/20;
+        @apply w-36 h-36 lg:w-48 lg:h-48 rounded-3xl object-cover shadow-2xl;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25),
+            0 0 0 1px rgba(255, 255, 255, 0.2),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
     .company-logo-placeholder {
-        @apply w-32 h-32 md:w-40 md:h-40 rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center shadow-2xl ring-4 ring-white/20;
+        @apply w-36 h-36 lg:w-48 lg:h-48 rounded-3xl relative overflow-hidden;
+        background: rgba(255, 255, 255, 0.1);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25),
+            0 0 0 1px rgba(255, 255, 255, 0.2),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .company-logo-pulse {
+        @apply w-full h-full flex items-center justify-center relative;
+        -webkit-animation: pulse 3s ease-in-out infinite;
+        animation: pulse 3s ease-in-out infinite;
     }
 
     .company-logo-icon {
-        @apply w-16 h-16 md:w-20 md:h-20 text-white/80;
+        @apply w-20 h-20 lg:w-24 lg:h-24 text-white/80;
     }
 
+    /* Modern Company Name Section */
     .company-name-section {
-        @apply flex-1 text-center md:text-left;
+        @apply flex-1 text-center lg:text-left space-y-6;
     }
 
     .company-name-title {
-        @apply text-3xl md:text-4xl lg:text-5xl font-extrabold text-white mb-4 tracking-tight;
+        @apply text-4xl lg:text-5xl xl:text-6xl font-extrabold text-white tracking-tight;
+        text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        -webkit-animation: slideInUp 0.8s ease-out;
+        animation: slideInUp 0.8s ease-out;
     }
 
-    .company-contact-info {
-        @apply flex flex-col md:flex-row gap-4 justify-center md:justify-start;
+    .company-location {
+        @apply inline-flex items-center gap-3 px-4 py-2 rounded-full text-white;
+        background: rgba(255, 255, 255, 0.1);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        -webkit-animation: slideInUp 0.8s ease-out 0.2s both;
+        animation: slideInUp 0.8s ease-out 0.2s both;
     }
 
-    .company-contact-link {
-        @apply inline-flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-lg transition-all duration-200 text-white hover:scale-105;
+    .location-icon {
+        @apply w-5 h-5 text-white/90;
     }
 
-    .company-contact-icon {
+    /* Modern Contact Grid */
+    .company-contact-grid {
+        @apply grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto lg:mx-0;
+        -webkit-animation: slideInUp 0.8s ease-out 0.4s both;
+        animation: slideInUp 0.8s ease-out 0.4s both;
+    }
+
+    .company-contact-card {
+        @apply p-4 rounded-xl transition-all duration-300 hover:scale-105 hover:-translate-y-1;
+        background: rgba(255, 255, 255, 0.1);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .company-contact-card:hover {
+        background: rgba(255, 255, 255, 0.2);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+            0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+
+    .contact-icon-wrapper {
+        @apply w-12 h-12 rounded-lg bg-white/10 flex items-center justify-center mb-3;
+    }
+
+    .contact-icon {
+        @apply w-6 h-6 text-white;
+    }
+
+    .contact-content {
+        @apply space-y-1;
+    }
+
+    .contact-label {
+        @apply text-white/70 text-sm font-medium block;
+    }
+
+    .contact-value {
+        @apply text-white text-base font-semibold block;
+    }
+
+    /* Floating Particles Animation */
+    .company-hero-particles {
+        @apply absolute inset-0 overflow-hidden pointer-events-none;
+    }
+
+    .particle {
+        @apply absolute w-2 h-2 bg-white/20 rounded-full;
+        -webkit-animation: float-particles 20s infinite linear;
+        animation: float-particles 20s infinite linear;
+    }
+
+    .particle-1 {
+        top: 20%;
+        left: 10%;
+        -webkit-animation-delay: 0s;
+        animation-delay: 0s;
+    }
+    .particle-2 {
+        top: 60%;
+        left: 80%;
+        -webkit-animation-delay: -5s;
+        animation-delay: -5s;
+    }
+    .particle-3 {
+        top: 40%;
+        left: 60%;
+        -webkit-animation-delay: -10s;
+        animation-delay: -10s;
+    }
+    .particle-4 {
+        top: 80%;
+        left: 20%;
+        -webkit-animation-delay: -15s;
+        animation-delay: -15s;
+    }
+    .particle-5 {
+        top: 10%;
+        left: 70%;
+        -webkit-animation-delay: -7s;
+        animation-delay: -7s;
+    }
+    .particle-6 {
+        top: 70%;
+        left: 40%;
+        -webkit-animation-delay: -12s;
+        animation-delay: -12s;
+    }
+
+    /* Main Content Wrapper */
+    .company-content-wrapper {
+        @apply space-y-8;
+    }
+
+    .company-info-card {
+        @apply bg-white dark:bg-gray-900 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden;
+        -webkit-animation: fadeInUp 0.6s ease-out;
+        animation: fadeInUp 0.6s ease-out;
+    }
+
+    /* Vision Mission Container */
+    .vision-mission-container {
+        @apply space-y-12;
+    }
+
+    .vision-section,
+    .mission-section {
+        @apply space-y-6;
+        -webkit-animation: fadeInUp 0.6s ease-out;
+        animation: fadeInUp 0.6s ease-out;
+    }
+
+    /* Modern Section Headers */
+    .section-header-modern {
+        @apply flex items-center gap-4 mb-8;
+    }
+
+    .section-icon-wrapper {
+        @apply w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg;
+    }
+
+    .vision-icon {
+        @apply bg-linear-to-br from-blue-500 to-purple-600 text-white;
+    }
+
+    .mission-icon {
+        @apply bg-linear-to-br from-orange-500 to-red-600 text-white;
+    }
+
+    .section-icon-wrapper svg {
+        @apply w-8 h-8;
+    }
+
+    .section-title-modern {
+        @apply text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white;
+    }
+
+    .section-subtitle {
+        @apply text-gray-600 dark:text-gray-400 text-base;
+    }
+
+    /* Modern Grid Layout */
+    .modern-items-grid {
+        @apply grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6;
+    }
+
+    /* Modern Item Cards */
+    .modern-item-card {
+        @apply bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 p-6 transition-all duration-300 hover:shadow-xl hover:-translate-y-2;
+        -webkit-animation: fadeInUp 0.6s ease-out both;
+        animation: fadeInUp 0.6s ease-out both;
+    }
+
+    .vision-card {
+        @apply hover:border-blue-300 dark:hover:border-blue-600;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+            0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+
+    .vision-card:hover {
+        box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.1),
+            0 10px 10px -5px rgba(59, 130, 246, 0.04);
+    }
+
+    .mission-card {
+        @apply hover:border-orange-300 dark:hover:border-orange-600;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+            0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+
+    .mission-card:hover {
+        box-shadow: 0 20px 25px -5px rgba(249, 115, 22, 0.1),
+            0 10px 10px -5px rgba(249, 115, 22, 0.04);
+    }
+
+    .modern-card-header {
+        @apply flex items-center justify-between mb-4;
+    }
+
+    /* Language Pills */
+    .language-pill {
+        @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium;
+        background: linear-gradient(
+            135deg,
+            rgba(99, 102, 241, 0.1),
+            rgba(168, 85, 247, 0.1)
+        );
+        border: 1px solid rgba(99, 102, 241, 0.2);
+        color: rgb(99, 102, 241);
+    }
+
+    .language-flag {
+        @apply text-base;
+    }
+
+    .language-name {
+        @apply font-semibold;
+    }
+
+    /* Modern Action Buttons */
+    .card-actions-modern {
+        @apply flex items-center gap-2;
+    }
+
+    .modern-action-btn {
+        @apply w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-200 hover:scale-110;
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+    }
+
+    .edit-btn {
+        @apply bg-amber-100 hover:bg-amber-200 text-amber-700 dark:bg-amber-900/50 dark:hover:bg-amber-800/70 dark:text-amber-300;
+    }
+
+    .delete-btn {
+        @apply bg-red-100 hover:bg-red-200 text-red-700 dark:bg-red-900/50 dark:hover:bg-red-800/70 dark:text-red-300;
+    }
+
+    .modern-action-btn svg {
         @apply w-5 h-5;
     }
 
-    .company-contact-text {
-        @apply text-sm font-medium;
+    /* Card Content */
+    .modern-card-content {
+        @apply mb-6;
     }
 
-    .company-content-wrapper {
+    .modern-content-text {
+        @apply text-gray-700 dark:text-gray-300 leading-relaxed whitespace-pre-wrap;
+        line-height: 1.7;
+    }
+
+    .modern-card-footer {
+        @apply flex items-center justify-end;
+    }
+
+    /* Modern Status Badges */
+    .modern-status-badge {
+        @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium;
+    }
+
+    .modern-status-badge.active {
+        @apply bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300;
+        border: 1px solid rgba(34, 197, 94, 0.2);
+    }
+
+    .modern-status-badge.inactive {
+        @apply bg-gray-100 text-gray-800 dark:bg-gray-800/50 dark:text-gray-300;
+        border: 1px solid rgba(156, 163, 175, 0.2);
+    }
+
+    .status-dot {
+        @apply w-2 h-2 rounded-full;
+    }
+
+    .modern-status-badge.active .status-dot {
+        @apply bg-green-500;
+        -webkit-animation: pulse-dot 2s ease-in-out infinite;
+        animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    .modern-status-badge.inactive .status-dot {
+        @apply bg-gray-400;
+    }
+
+    /* Enhanced Empty State */
+    .company-empty-state-modern {
+        @apply flex items-center justify-center min-h-96 px-6;
+    }
+
+    .empty-state-animation {
+        @apply text-center max-w-lg;
+    }
+
+    .empty-state-icon {
+        @apply w-32 h-32 mx-auto mb-8 text-gray-400 dark:text-gray-600 relative;
+        -webkit-animation: float 4s ease-in-out infinite;
+        animation: float 4s ease-in-out infinite;
+    }
+
+    .empty-state-icon svg {
+        @apply w-full h-full;
+    }
+
+    .empty-state-content {
         @apply space-y-6;
     }
 
+    .empty-state-title {
+        @apply text-3xl font-bold text-gray-900 dark:text-white;
+    }
+
+    .empty-state-description {
+        @apply text-gray-600 dark:text-gray-400 text-lg leading-relaxed;
+    }
+
+    .empty-state-features {
+        @apply space-y-3 mt-8;
+    }
+
+    .feature-item {
+        @apply flex items-center justify-center gap-3 text-gray-700 dark:text-gray-300 font-medium;
+    }
+
+    .feature-icon {
+        @apply w-5 h-5 text-green-500;
+    }
+
+    /* Animations */
+    @-webkit-keyframes float {
+        0%,
+        100% {
+            transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+            transform: translateY(-20px) rotate(2deg);
+        }
+    }
+    @keyframes float {
+        0%,
+        100% {
+            transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+            transform: translateY(-20px) rotate(2deg);
+        }
+    }
+
+    @-webkit-keyframes rotate {
+        0% {
+            transform: rotate(0deg);
+        }
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    @keyframes rotate {
+        0% {
+            transform: rotate(0deg);
+        }
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    @-webkit-keyframes pulse {
+        0%,
+        100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+        50% {
+            transform: scale(1.05);
+            opacity: 0.8;
+        }
+    }
+
+    @keyframes pulse {
+        0%,
+        100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+        50% {
+            transform: scale(1.05);
+            opacity: 0.8;
+        }
+    }
+
+    @-webkit-keyframes float-particles {
+        0% {
+            transform: translateY(100vh) rotate(0deg);
+            opacity: 0;
+        }
+        10% {
+            opacity: 1;
+        }
+        90% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-100vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    @keyframes float-particles {
+        0% {
+            transform: translateY(100vh) rotate(0deg);
+            opacity: 0;
+        }
+        10% {
+            opacity: 1;
+        }
+        90% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-100vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    @-webkit-keyframes slideInUp {
+        0% {
+            transform: translateY(30px);
+            opacity: 0;
+        }
+        100% {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes slideInUp {
+        0% {
+            transform: translateY(30px);
+            opacity: 0;
+        }
+        100% {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    @-webkit-keyframes fadeInUp {
+        0% {
+            transform: translateY(20px);
+            opacity: 0;
+        }
+        100% {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes fadeInUp {
+        0% {
+            transform: translateY(20px);
+            opacity: 0;
+        }
+        100% {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    @-webkit-keyframes pulse-dot {
+        0%,
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+        50% {
+            opacity: 0.5;
+            transform: scale(1.2);
+        }
+    }
+
+    @keyframes pulse-dot {
+        0%,
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+        50% {
+            opacity: 0.5;
+            transform: scale(1.2);
+        }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+        .company-hero-content {
+            @apply text-center;
+        }
+
+        .modern-items-grid {
+            @apply grid-cols-1 lg:grid-cols-2;
+        }
+
+        .company-contact-grid {
+            @apply grid-cols-1;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .company-name-title {
+            @apply text-3xl;
+        }
+
+        .section-title-modern {
+            @apply text-xl;
+        }
+
+        .company-hero-content {
+            @apply p-6;
+        }
+
+        .modern-item-card {
+            @apply p-4;
+        }
+    }
+
+    /* Dark mode enhancements */
+    @media (prefers-color-scheme: dark) {
+        .company-hero-background {
+            background-image: radial-gradient(
+                    circle at 20% 80%,
+                    rgba(255, 255, 255, 0.05) 0%,
+                    transparent 50%
+                ),
+                radial-gradient(
+                    circle at 80% 20%,
+                    rgba(255, 255, 255, 0.05) 0%,
+                    transparent 50%
+                );
+        }
+
+        .modern-item-card {
+            @apply border-gray-700/50;
+        }
+
+        .modern-content-text {
+            @apply text-gray-300;
+        }
+    }
+
+    /* Legacy styles for backward compatibility */
     .company-empty-state {
-        @apply flex flex-col items-center justify-center py-20 px-4;
+        @apply flex items-center justify-center min-h-96 px-6;
     }
 
     .company-empty-icon {
-        @apply w-24 h-24 mb-6 text-gray-400 dark:text-gray-600;
+        @apply w-32 h-32 mx-auto mb-8 text-gray-400 dark:text-gray-600 relative;
+        -webkit-animation: float 4s ease-in-out infinite;
+        animation: float 4s ease-in-out infinite;
     }
 
     .company-empty-icon svg {
@@ -83,80 +656,10 @@
     }
 
     .company-empty-title {
-        @apply text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2;
+        @apply text-3xl font-bold text-gray-900 dark:text-white;
     }
 
     .company-empty-description {
-        @apply text-gray-600 dark:text-gray-400 text-center max-w-md;
-    }
-
-    /* Vision/Mission Grid Styles */
-    .visions-grid-section,
-    .missions-grid-section {
-        @apply mt-6;
-    }
-
-    .section-header-custom {
-        @apply mb-4;
-    }
-
-    .section-title-custom {
-        @apply text-lg font-semibold text-gray-900 dark:text-white;
-    }
-
-    .items-grid {
-        @apply grid grid-cols-1 md:grid-cols-2 gap-4;
-    }
-
-    .item-card {
-        @apply bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-4 hover:shadow-md transition-all duration-200;
-    }
-
-    .item-card-header {
-        @apply flex items-center justify-between mb-3;
-    }
-
-    .language-badge {
-        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300;
-    }
-
-    .item-actions-group {
-        @apply flex items-center gap-2;
-    }
-
-    .action-button {
-        @apply p-1.5 rounded-lg transition-all duration-200 hover:scale-110;
-    }
-
-    .action-edit {
-        @apply bg-yellow-100 text-yellow-700 hover:bg-yellow-200 dark:bg-yellow-900 dark:text-yellow-300 dark:hover:bg-yellow-800;
-    }
-
-    .action-delete {
-        @apply bg-red-100 text-red-700 hover:bg-red-200 dark:bg-red-900 dark:text-red-300 dark:hover:bg-red-800;
-    }
-
-    .action-icon {
-        @apply w-4 h-4;
-    }
-
-    .item-card-content {
-        @apply mb-3;
-    }
-
-    .content-text {
-        @apply text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap line-clamp-3;
-    }
-
-    .item-card-footer {
-        @apply flex items-center justify-end;
-    }
-
-    .status-badge-active {
-        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300;
-    }
-
-    .status-badge-inactive {
-        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-300;
+        @apply text-gray-600 dark:text-gray-400 text-lg leading-relaxed;
     }
 }
