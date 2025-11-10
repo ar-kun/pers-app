@@ -15,11 +15,22 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $this->call([
+            ShieldSeeder::class,
+        ]);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $pers = User::factory()->create([
+            'name' => 'UPM UMMI',
+            'email' => 'pers@ummi.ac.id',
+            'password' => \Illuminate\Support\Facades\Hash::make('UPM@UMMI2025!'),
+        ]);
+        $pers->assignRole('super_admin');
+
+        $this->call([
+            LanguageSeeder::class,
+            TypeSeeder::class,
+            StatusSeeder::class,
+            PositionSeeder::class,
         ]);
     }
 }

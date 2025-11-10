@@ -1,0 +1,84 @@
+<?php
+
+/**
+ * Created by Reliese Model.
+ */
+
+namespace App\Models;
+
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Mattiverse\Userstamps\Traits\Userstamps;
+
+/**
+ * Class Post
+ *
+ * @property int $id
+ * @property string $slug
+ * @property Carbon|null $published_at
+ * @property string|null $image
+ * @property int $category_id
+ * @property int $type_id
+ * @property int $status_id
+ * @property int|null $created_by
+ * @property int|null $updated_by
+ * @property int|null $deleted_by
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property string|null $deleted_at
+ * @property Category $category
+ * @property Status $status
+ * @property Type $type
+ * @property Collection|PostTranslation[] $post_translations
+ */
+class Post extends Model
+{
+    use HasFactory, SoftDeletes, Userstamps;
+
+    protected $table = 'posts';
+
+    protected $casts = [
+        'published_at' => 'datetime',
+        'category_id' => 'int',
+        'type_id' => 'int',
+        'status_id' => 'int',
+        'created_by' => 'int',
+        'updated_by' => 'int',
+        'deleted_by' => 'int',
+    ];
+
+    protected $fillable = [
+        'slug',
+        'published_at',
+        'image',
+        'category_id',
+        'type_id',
+        'status_id',
+        'created_by',
+        'updated_by',
+        'deleted_by',
+    ];
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
+
+    public function status()
+    {
+        return $this->belongsTo(Status::class);
+    }
+
+    public function type()
+    {
+        return $this->belongsTo(Type::class);
+    }
+
+    public function postTranslations()
+    {
+        return $this->hasMany(PostTranslation::class);
+    }
+}
