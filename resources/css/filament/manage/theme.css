@@ -3,3 +3,160 @@
 @source '../../../../app/Filament/**/*';
 @source '../../../../resources/views/filament/**/*';
 @source '../../../../vendor/bezhansalleh/filament-language-switch/resources/views/**/*.blade.php';
+
+@layer components {
+    /* Company Profile Styles */
+    .company-profile-container {
+        @apply space-y-6;
+    }
+
+    .company-header-section {
+        /* @apply rounded-xl -mt-6 mb-6; */
+    }
+
+    .company-hero-gradient {
+        @apply bg-linear-to-br from-primary-500 to-primary-700 dark:from-primary-600 dark:to-primary-800 rounded-xl;
+    }
+
+    .company-hero-overlay {
+        @apply bg-black/10 backdrop-blur-sm rounded-xl;
+    }
+
+    .company-hero-content {
+        @apply flex flex-col md:flex-row items-center gap-6 p-8 md:p-12;
+    }
+
+    .company-logo-wrapper {
+        @apply shrink-0;
+    }
+
+    .company-logo-image {
+        @apply w-32 h-32 md:w-40 md:h-40 rounded-2xl object-cover shadow-2xl ring-4 ring-white/20;
+    }
+
+    .company-logo-placeholder {
+        @apply w-32 h-32 md:w-40 md:h-40 rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center shadow-2xl ring-4 ring-white/20;
+    }
+
+    .company-logo-icon {
+        @apply w-16 h-16 md:w-20 md:h-20 text-white/80;
+    }
+
+    .company-name-section {
+        @apply flex-1 text-center md:text-left;
+    }
+
+    .company-name-title {
+        @apply text-3xl md:text-4xl lg:text-5xl font-extrabold text-white mb-4 tracking-tight;
+    }
+
+    .company-contact-info {
+        @apply flex flex-col md:flex-row gap-4 justify-center md:justify-start;
+    }
+
+    .company-contact-link {
+        @apply inline-flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-lg transition-all duration-200 text-white hover:scale-105;
+    }
+
+    .company-contact-icon {
+        @apply w-5 h-5;
+    }
+
+    .company-contact-text {
+        @apply text-sm font-medium;
+    }
+
+    .company-content-wrapper {
+        @apply space-y-6;
+    }
+
+    .company-empty-state {
+        @apply flex flex-col items-center justify-center py-20 px-4;
+    }
+
+    .company-empty-icon {
+        @apply w-24 h-24 mb-6 text-gray-400 dark:text-gray-600;
+    }
+
+    .company-empty-icon svg {
+        @apply w-full h-full;
+    }
+
+    .company-empty-title {
+        @apply text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2;
+    }
+
+    .company-empty-description {
+        @apply text-gray-600 dark:text-gray-400 text-center max-w-md;
+    }
+
+    /* Vision/Mission Grid Styles */
+    .visions-grid-section,
+    .missions-grid-section {
+        @apply mt-6;
+    }
+
+    .section-header-custom {
+        @apply mb-4;
+    }
+
+    .section-title-custom {
+        @apply text-lg font-semibold text-gray-900 dark:text-white;
+    }
+
+    .items-grid {
+        @apply grid grid-cols-1 md:grid-cols-2 gap-4;
+    }
+
+    .item-card {
+        @apply bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-4 hover:shadow-md transition-all duration-200;
+    }
+
+    .item-card-header {
+        @apply flex items-center justify-between mb-3;
+    }
+
+    .language-badge {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300;
+    }
+
+    .item-actions-group {
+        @apply flex items-center gap-2;
+    }
+
+    .action-button {
+        @apply p-1.5 rounded-lg transition-all duration-200 hover:scale-110;
+    }
+
+    .action-edit {
+        @apply bg-yellow-100 text-yellow-700 hover:bg-yellow-200 dark:bg-yellow-900 dark:text-yellow-300 dark:hover:bg-yellow-800;
+    }
+
+    .action-delete {
+        @apply bg-red-100 text-red-700 hover:bg-red-200 dark:bg-red-900 dark:text-red-300 dark:hover:bg-red-800;
+    }
+
+    .action-icon {
+        @apply w-4 h-4;
+    }
+
+    .item-card-content {
+        @apply mb-3;
+    }
+
+    .content-text {
+        @apply text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap line-clamp-3;
+    }
+
+    .item-card-footer {
+        @apply flex items-center justify-end;
+    }
+
+    .status-badge-active {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300;
+    }
+
+    .status-badge-inactive {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-300;
+    }
+}
