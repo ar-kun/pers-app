@@ -43,7 +43,7 @@
                                                     </svg>
                                                 </div>
                                                 <div class="contact-content">
-                                                    <span class="contact-label">{{ __('Email') }}</span>
+                                                    <span class="contact-label">{{ __('company_profile.columns.email') }}</span>
                                                     <span class="contact-value">{{ $company->email }}</span>
                                                 </div>
                                             </a>
@@ -56,7 +56,7 @@
                                                     </svg>
                                                 </div>
                                                 <div class="contact-content">
-                                                    <span class="contact-label">{{ __('Phone') }}</span>
+                                                    <span class="contact-label">{{ __('company_profile.columns.phone') }}</span>
                                                     <span class="contact-value">{{ $company->phone }}</span>
                                                 </div>
                                             </a>
@@ -95,8 +95,8 @@
                                     </svg>
                                 </div>
                                 <div>
-                                    <h3 class="section-title-modern">{{ __('Our Vision') }}</h3>
-                                    <p class="section-subtitle">{{ __('Shaping the future with clarity and purpose') }}</p>
+                                    <h3 class="section-title-modern">{{ __('company_profile.sections.vision.title') }}</h3>
+                                    <p class="section-subtitle">{{ __('company_profile.sections.vision.subtitle') }}</p>
                                 </div>
                             </div>
                             <div class="modern-items-grid">
@@ -109,14 +109,14 @@
                                             </div>
                                             <div class="card-actions-modern">
                                                 @if (auth()->user()->can('update_vision'))
-                                                    <button wire:click="mountAction('editVision', { vision: {{ $vision->id }} })" class="modern-action-btn edit-btn" title="{{ __('Edit') }}">
+                                                    <button wire:click="mountAction('editVision', { vision: {{ $vision->id }} })" class="modern-action-btn edit-btn" title="{{ __('company_profile.buttons.vision.edit') }}">
                                                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                                                         </svg>
                                                     </button>
                                                 @endif
                                                 @if (auth()->user()->can('delete_vision'))
-                                                    <button wire:click="mountAction('deleteVision', { vision: {{ $vision->id }} })" class="modern-action-btn delete-btn" title="{{ __('Delete') }}">
+                                                    <button wire:click="mountAction('deleteVision', { vision: {{ $vision->id }} })" class="modern-action-btn delete-btn" title="{{ __('company_profile.buttons.vision.delete') }}">
                                                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                                                         </svg>
@@ -131,12 +131,12 @@
                                             @if($vision->is_active)
                                                 <div class="modern-status-badge active">
                                                     <div class="status-dot"></div>
-                                                    <span>{{ __('Active') }}</span>
+                                                    <span>{{ __('company_profile.field.active') }}</span>
                                                 </div>
                                             @else
                                                 <div class="modern-status-badge inactive">
                                                     <div class="status-dot"></div>
-                                                    <span>{{ __('Inactive') }}</span>
+                                                    <span>{{ __('company_profile.field.inactive') }}</span>
                                                 </div>
                                             @endif
                                         </div>
@@ -155,8 +155,8 @@
                                     </svg>
                                 </div>
                                 <div>
-                                    <h3 class="section-title-modern">{{ __('Our Mission') }}</h3>
-                                    <p class="section-subtitle">{{ __('Driving excellence through dedicated action') }}</p>
+                                    <h3 class="section-title-modern">{{ __('company_profile.sections.mission.title') }}</h3>
+                                    <p class="section-subtitle">{{ __('company_profile.sections.mission.subtitle') }}</p>
                                 </div>
                             </div>
                             <div class="modern-items-grid">
@@ -169,14 +169,14 @@
                                             </div>
                                             <div class="card-actions-modern">
                                                 @if (auth()->user()->can('update_mission'))
-                                                    <button wire:click="mountAction('editMission', { mission: {{ $mission->id }} })" class="modern-action-btn edit-btn" title="{{ __('Edit') }}">
+                                                    <button wire:click="mountAction('editMission', { mission: {{ $mission->id }} })" class="modern-action-btn edit-btn" title="{{ __('company_profile.buttons.mission.edit') }}">
                                                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                                                         </svg>
                                                     </button>
                                                 @endif
                                                 @if (auth()->user()->can('delete_mission'))
-                                                    <button wire:click="mountAction('deleteMission', { mission: {{ $mission->id }} })" class="modern-action-btn delete-btn" title="{{ __('Delete') }}">
+                                                    <button wire:click="mountAction('deleteMission', { mission: {{ $mission->id }} })" class="modern-action-btn delete-btn" title="{{ __('company_profile.buttons.mission.delete') }}">
                                                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                                                         </svg>
@@ -191,12 +191,12 @@
                                             @if($mission->is_active)
                                                 <div class="modern-status-badge active">
                                                     <div class="status-dot"></div>
-                                                    <span>{{ __('Active') }}</span>
+                                                    <span>{{ __('company_profile.field.active') }}</span>
                                                 </div>
                                             @else
                                                 <div class="modern-status-badge inactive">
                                                     <div class="status-dot"></div>
-                                                    <span>{{ __('Inactive') }}</span>
+                                                    <span>{{ __('company_profile.field.inactive') }}</span>
                                                 </div>
                                             @endif
                                         </div>
@@ -220,26 +220,26 @@
                         </svg>
                     </div>
                     <div class="empty-state-content">
-                        <h3 class="empty-state-title">{{ __('No Company Profile Found') }}</h3>
-                        <p class="empty-state-description">{{ __('Create your company profile to showcase your vision, mission, and brand identity.') }}</p>
+                        <h3 class="empty-state-title">{{ __('company_profile.empty_state.No Company Profile Found') }}</h3>
+                        <p class="empty-state-description">{{ __('company_profile.empty_state.Create your company profile to showcase your vision, mission, and brand identity') }}</p>
                         <div class="empty-state-features">
                             <div class="feature-item">
                                 <svg class="feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                                 </svg>
-                                <span>{{ __('Professional branding') }}</span>
+                                <span>{{ __('company_profile.empty_state.Professional branding') }}</span>
                             </div>
                             <div class="feature-item">
                                 <svg class="feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                                 </svg>
-                                <span>{{ __('Multi-language support') }}</span>
+                                <span>{{ __('company_profile.empty_state.Multi-language support') }}</span>
                             </div>
                             <div class="feature-item">
                                 <svg class="feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                                 </svg>
-                                <span>{{ __('Vision & mission management') }}</span>
+                                <span>{{ __('company_profile.empty_state.Vision & mission management') }}</span>
                             </div>
                         </div>
                     </div>

@@ -39,28 +39,28 @@ class CompanyView extends Page
 
     public static function getNavigationGroup(): ?string
     {
-        return __('Profile');
+        return __('navigation.navigation_group.profile');
     }
 
     public static function getNavigationLabel(): string
     {
-        return __('Company Profile');
+        return __('company_profile.name.plural');
     }
 
     public static function getLabel(): ?string
     {
-        return __('Company');
+        return __('company_profile.name.singular');
     }
 
     public static function getPluralLabel(): ?string
     {
-        return __('Companies');
+        return __('company_profile.name.plural');
     }
 
     public function getTitle(): string|Htmlable
     {
         if (request()->is('manage/shield/roles') || request()->is('manage/shield/roles/*')) {
-            return __('Company Profile');
+            return __('company_profile.name.singular');
         }
         return '';
     }
@@ -74,8 +74,8 @@ class CompanyView extends Page
         if (!$this->company) {
             Notification::make()
                 ->warning()
-                ->title(__('No company found'))
-                ->body(__('Please create a company first.'))
+                ->title(__('company_profile.notifications.no_company_found'))
+                ->body(__('company_profile.notifications.body_no_company_found'))
                 ->send();
         }
     }
@@ -83,10 +83,10 @@ class CompanyView extends Page
     public function editVisionAction(): Action
     {
         return Action::make('editVision')
-            ->label(__('Edit'))
+            ->label(__('company_profile.buttons.vision.edit'))
             ->icon('heroicon-o-pencil')
             ->color('warning')
-            ->modalHeading(__('Edit Vision'))
+            ->modalHeading(__('company_profile.buttons.vision.edit'))
             ->modalWidth('2xl')
             ->fillForm(function (array $arguments) {
                 $vision = Vision::find($arguments['vision']);
@@ -96,9 +96,9 @@ class CompanyView extends Page
                     'is_active' => $vision->is_active,
                 ];
             })
-            ->form([
+            ->schema([
                 Select::make('language_id')
-                    ->label(__('Language'))
+                    ->label(__('company_profile.field.language'))
                     ->options(Language::pluck('name', 'id'))
                     ->required()
                     ->disabled()
@@ -106,13 +106,13 @@ class CompanyView extends Page
                     ->searchable(),
 
                 Textarea::make('content')
-                    ->label(__('Vision Content'))
+                    ->label(__('company_profile.name.vision') . ' ' . __('company_profile.field.content'))
                     ->required()
                     ->rows(4)
                     ->columnSpanFull(),
 
                 Toggle::make('is_active')
-                    ->label(__('Active'))
+                    ->label(__('company_profile.field.active'))
                     ->inline(false),
             ])
             ->action(function (array $data, array $arguments) {
@@ -122,8 +122,8 @@ class CompanyView extends Page
 
                 Notification::make()
                     ->success()
-                    ->title(__('Vision updated'))
-                    ->body(__('The vision has been updated successfully.'))
+                    ->title(__('company_profile.notifications.vision.updated'))
+                    ->body(__('company_profile.notifications.vision.body_updated'))
                     ->send();
             })
             ->visible(fn() => auth()->user()->can('update_vision'));
@@ -132,12 +132,12 @@ class CompanyView extends Page
     public function deleteVisionAction(): Action
     {
         return Action::make('deleteVision')
-            ->label(__('Delete'))
+            ->label(__('company_profile.buttons.vision.delete'))
             ->icon('heroicon-o-trash')
             ->color('danger')
             ->requiresConfirmation()
-            ->modalHeading(__('Delete Vision'))
-            ->modalDescription(__('Are you sure you want to delete this vision? This action cannot be undone.'))
+            ->modalHeading(__('company_profile.buttons.vision.delete'))
+            ->modalDescription(__('company_profile.buttons.vision.delete_confirmation'))
             ->action(function (array $arguments) {
                 $vision = Vision::find($arguments['vision']);
                 $vision->delete();
@@ -145,8 +145,8 @@ class CompanyView extends Page
 
                 Notification::make()
                     ->success()
-                    ->title(__('Vision deleted'))
-                    ->body(__('The vision has been deleted successfully.'))
+                    ->title(__('company_profile.notifications.vision.deleted'))
+                    ->body(__('company_profile.notifications.vision.body_deleted'))
                     ->send();
             })
             ->visible(fn() => auth()->user()->can('delete_vision'));
@@ -155,10 +155,10 @@ class CompanyView extends Page
     public function editMissionAction(): Action
     {
         return Action::make('editMission')
-            ->label(__('Edit'))
+            ->label(__('company_profile.buttons.mission.edit'))
             ->icon('heroicon-o-pencil')
             ->color('warning')
-            ->modalHeading(__('Edit Mission'))
+            ->modalHeading(__('company_profile.buttons.mission.edit'))
             ->modalWidth('2xl')
             ->fillForm(function (array $arguments) {
                 $mission = Mission::find($arguments['mission']);
@@ -168,9 +168,9 @@ class CompanyView extends Page
                     'is_active' => $mission->is_active,
                 ];
             })
-            ->form([
+            ->schema([
                 Select::make('language_id')
-                    ->label(__('Language'))
+                    ->label(__('company_profile.field.language'))
                     ->options(Language::pluck('name', 'id'))
                     ->required()
                     ->disabled()
@@ -178,13 +178,13 @@ class CompanyView extends Page
                     ->searchable(),
 
                 Textarea::make('content')
-                    ->label(__('Mission Content'))
+                    ->label(__('company_profile.name.mission') . ' ' . __('company_profile.field.content'))
                     ->required()
                     ->rows(4)
                     ->columnSpanFull(),
 
                 Toggle::make('is_active')
-                    ->label(__('Active'))
+                    ->label(__('company_profile.field.active'))
                     ->inline(false),
             ])
             ->action(function (array $data, array $arguments) {
@@ -194,8 +194,8 @@ class CompanyView extends Page
 
                 Notification::make()
                     ->success()
-                    ->title(__('Mission updated'))
-                    ->body(__('The mission has been updated successfully.'))
+                    ->title(__('company_profile.notifications.mission.updated'))
+                    ->body(__('company_profile.notifications.mission.body_updated'))
                     ->send();
             })
             ->visible(fn() => auth()->user()->can('update_mission'));
@@ -204,12 +204,12 @@ class CompanyView extends Page
     public function deleteMissionAction(): Action
     {
         return Action::make('deleteMission')
-            ->label(__('Delete'))
+            ->label(__('company_profile.buttons.mission.delete'))
             ->icon('heroicon-o-trash')
             ->color('danger')
             ->requiresConfirmation()
-            ->modalHeading(__('Delete Mission'))
-            ->modalDescription(__('Are you sure you want to delete this mission? This action cannot be undone.'))
+            ->modalHeading(__('company_profile.buttons.mission.delete'))
+            ->modalDescription(__('company_profile.buttons.mission.delete_confirmation'))
             ->action(function (array $arguments) {
                 $mission = Mission::find($arguments['mission']);
                 $mission->delete();
@@ -217,8 +217,8 @@ class CompanyView extends Page
 
                 Notification::make()
                     ->success()
-                    ->title(__('Mission deleted'))
-                    ->body(__('The mission has been deleted successfully.'))
+                    ->title(__('company_profile.notifications.mission.deleted'))
+                    ->body(__('company_profile.notifications.mission.body_deleted'))
                     ->send();
             })
             ->visible(fn() => auth()->user()->can('delete_mission'));
@@ -229,40 +229,40 @@ class CompanyView extends Page
         return $schema
             ->record($this->company)
             ->schema([
-                Section::make(__('Company Information'))
-                    ->description(__('Company profile and contact details'))
+                Section::make(__('company_profile.Company Information'))
+                    ->description(__('company_profile.Company profile and contact details'))
                     ->schema([
                         ImageEntry::make('logo')
-                            ->label(__('Logo'))
+                            ->label(__('company_profile.columns.company_logo'))
                             ->size(120)
                             ->circular()
                             ->defaultImageUrl(url('/images/placeholder-logo.png'))
                             ->columnSpanFull(),
                         TextEntry::make('name')
-                            ->label(__('Company Name'))
+                            ->label(__('company_profile.columns.company_name'))
                             ->size(TextSize::Large)
                             ->weight('bold')
                             ->color('primary'),
                         TextEntry::make('email')
-                            ->label(__('Email'))
+                            ->label(__('company_profile.columns.email'))
                             ->icon('heroicon-o-envelope')
                             ->copyable()
                             ->color('gray'),
                         TextEntry::make('phone')
-                            ->label(__('Phone'))
+                            ->label(__('company_profile.columns.phone'))
                             ->icon('heroicon-o-phone')
                             ->copyable()
                             ->color('gray'),
                         TextEntry::make('address')
-                            ->label(__('Address'))
+                            ->label(__('company_profile.columns.address'))
                             ->icon('heroicon-o-map-pin')
                             ->columnSpanFull(),
                         TextEntry::make('about')
-                            ->label(__('About (Indonesian)'))
+                            ->label(__('company_profile.columns.about_in', ['language' => 'Indonesian']))
                             ->markdown()
                             ->columnSpanFull(),
                         TextEntry::make('about_en')
-                            ->label(__('About (English)'))
+                            ->label(__('company_profile.columns.about_in', ['language' => 'English']))
                             ->markdown()
                             ->columnSpanFull(),
                     ])
@@ -275,10 +275,10 @@ class CompanyView extends Page
     {
         return [
             Action::make('editCompany')
-                ->label(__('Edit Company'))
+                ->label(__('company_profile.buttons.company.edit'))
                 ->icon('heroicon-o-pencil-square')
                 ->color('warning')
-                ->modalHeading(__('Edit Company Information'))
+                ->modalHeading(__('company_profile.buttons.company.edit'))
                 ->modalWidth('3xl')
                 ->fillForm(fn() => [
                     'name' => $this->company->name,
@@ -290,7 +290,7 @@ class CompanyView extends Page
                 ])
                 ->schema([
                     FileUpload::make('logo')
-                        ->label(__('Company Logo'))
+                        ->label(__('company_profile.field.company_logo'))
                         ->image()
                         ->imageEditor()
                         ->imageEditorAspectRatios([
@@ -300,27 +300,27 @@ class CompanyView extends Page
                         ->visibility('public')
                         ->columnSpanFull(),
                     TextInput::make('name')
-                        ->label(__('Company Name'))
+                        ->label(__('company_profile.field.company_name'))
                         ->required()
                         ->maxLength(255),
                     TextInput::make('email')
-                        ->label(__('Email'))
+                        ->label(__('company_profile.field.email'))
                         ->email()
                         ->maxLength(255),
                     TextInput::make('phone')
-                        ->label(__('Phone'))
+                        ->label(__('company_profile.field.phone'))
                         ->tel()
                         ->maxLength(255),
                     Textarea::make('address')
-                        ->label(__('Address'))
+                        ->label(__('company_profile.field.address'))
                         ->rows(3)
                         ->columnSpanFull(),
                     Textarea::make('about')
-                        ->label(__('About (Indonesian)'))
+                        ->label(__('company_profile.field.about_in', ['language' => 'Indonesian']))
                         ->rows(5)
                         ->columnSpanFull(),
                     Textarea::make('about_en')
-                        ->label(__('About (English)'))
+                        ->label(__('company_profile.field.about_in', ['language' => 'English']))
                         ->rows(5)
                         ->columnSpanFull(),
                 ])
@@ -330,16 +330,16 @@ class CompanyView extends Page
 
                     Notification::make()
                         ->success()
-                        ->title(__('Company updated'))
-                        ->body(__('The company information has been updated successfully.'))
+                        ->title(__('company_profile.notifications.company.updated'))
+                        ->body(__('company_profile.notifications.company.body_updated'))
                         ->send();
                 }),
 
             Action::make('createVision')
-                ->label(__('Add Vision'))
+                ->label(__('company_profile.buttons.vision.add'))
                 ->icon('heroicon-o-plus')
                 ->color('success')
-                ->modalHeading(__('Create New Vision'))
+                ->modalHeading(__('company_profile.buttons.vision.add'))
                 ->modalWidth('4xl')
                 ->fillForm(function () {
                     $languages = Language::all();
@@ -361,22 +361,19 @@ class CompanyView extends Page
                         ->schema([
                             Hidden::make('language_id')
                                 ->required(),
-
                             TextInput::make('language_name')
-                                ->label(__('Language'))
+                                ->label(__('company_profile.field.language'))
                                 ->disabled()
                                 ->dehydrated(false)
                                 ->columnSpanFull(),
-
                             Textarea::make('content')
-                                ->label(__('Vision Content'))
+                                ->label(__('company_profile.name.vision') . ' ' . __('company_profile.field.content'))
                                 ->required()
                                 ->rows(4)
                                 ->columnSpanFull()
-                                ->placeholder(__('Enter vision for this language...')),
-
+                                ->placeholder(__('company_profile.field.content_placeholder', ['name' => __('company_profile.name.vision')])),
                             Toggle::make('is_active')
-                                ->label(__('Active'))
+                                ->label(__('company_profile.field.active'))
                                 ->default(true)
                                 ->inline(false),
                         ])
@@ -405,17 +402,17 @@ class CompanyView extends Page
 
                     Notification::make()
                         ->success()
-                        ->title(__('Visions created'))
-                        ->body(__('The visions have been created successfully.'))
+                        ->title(__('company_profile.notifications.vision.created'))
+                        ->body(__('company_profile.notifications.vision.body_created'))
                         ->send();
                 })
                 ->visible(fn() => auth()->user()->can('create_vision')),
 
             Action::make('createMission')
-                ->label(__('Add Mission'))
+                ->label(__('company_profile.buttons.mission.add'))
                 ->icon('heroicon-o-plus')
                 ->color('success')
-                ->modalHeading(__('Create New Mission'))
+                ->modalHeading(__('company_profile.buttons.mission.add'))
                 ->modalWidth('4xl')
                 ->fillForm(function () {
                     $languages = Language::all();
@@ -437,22 +434,19 @@ class CompanyView extends Page
                         ->schema([
                             Hidden::make('language_id')
                                 ->required(),
-
                             TextInput::make('language_name')
-                                ->label(__('Language'))
+                                ->label(__('company_profile.field.language'))
                                 ->disabled()
                                 ->dehydrated(false)
                                 ->columnSpanFull(),
-
                             Textarea::make('content')
-                                ->label(__('Mission Content'))
+                                ->label(__('company_profile.name.mission') . ' ' . __('company_profile.field.content'))
                                 ->required()
                                 ->rows(4)
                                 ->columnSpanFull()
-                                ->placeholder(__('Enter mission for this language...')),
-
+                                ->placeholder(__('company_profile.field.content_placeholder', ['name' => __('company_profile.name.mission')])),
                             Toggle::make('is_active')
-                                ->label(__('Active'))
+                                ->label(__('company_profile.field.active'))
                                 ->default(true)
                                 ->inline(false),
                         ])
@@ -481,8 +475,8 @@ class CompanyView extends Page
 
                     Notification::make()
                         ->success()
-                        ->title(__('Missions created'))
-                        ->body(__('The missions have been created successfully.'))
+                        ->title(__('company_profile.notifications.mission.created'))
+                        ->body(__('company_profile.notifications.mission.body_created'))
                         ->send();
                 })
                 ->visible(fn() => auth()->user()->can('create_mission')),
