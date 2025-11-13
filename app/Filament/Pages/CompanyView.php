@@ -59,10 +59,10 @@ class CompanyView extends Page
 
     public function getTitle(): string|Htmlable
     {
-        if (request()->is('manage/company-profile')) {
-            return '';
+        if (request()->is('manage/shield/roles') || request()->is('manage/shield/roles/*')) {
+            return __('Company Profile');
         }
-        return __('Company Profile');
+        return '';
     }
 
     public ?Company $company = null;
