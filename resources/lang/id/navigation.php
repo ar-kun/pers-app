@@ -1,7 +1,7 @@
 <?php
 
 return [
-  'navigation_group' => [
-    'profile' => 'Profil',
-  ],
+    'navigation_group' => [
+        'profile' => 'Profil',
+    ],
 ];
