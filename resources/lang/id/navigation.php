@@ -2,6 +2,6 @@
 
 return [
     'navigation_group' => [
-        'profile' => 'Profil',
+        'content_management' => 'Manajemen Konten',
     ],
 ];
