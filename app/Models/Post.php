@@ -40,6 +40,28 @@ class Post extends Model
 
     protected $table = 'posts';
 
+    protected static function boot()
+    {
+        parent::boot();
+
+        // Ketika post di-delete (soft delete), delete juga semua translations
+        static::deleting(function ($post) {
+            if (!$post->isForceDeleting()) {
+                $post->postTranslations()->delete();
+            }
+        });
+
+        // Ketika post di-force delete, force delete juga semua translations
+        static::forceDeleting(function ($post) {
+            $post->postTranslations()->forceDelete();
+        });
+
+        // Ketika post di-restore, restore juga semua translations yang terkait
+        static::restoring(function ($post) {
+            $post->postTranslations()->withTrashed()->restore();
+        });
+    }
+
     protected $casts = [
         'published_at' => 'datetime',
         'category_id' => 'int',
@@ -75,6 +97,12 @@ class Post extends Model
     public function type()
     {
         return $this->belongsTo(Type::class);
+    }
+
+    public function postTranslation()
+    {
+        return $this->hasOne(PostTranslation::class, 'post_id', 'id')
+            ->where('language_id', app()->getLocale() === 'id' ? Language::ID : Language::EN);
     }
 
     public function postTranslations()
