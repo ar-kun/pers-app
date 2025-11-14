@@ -242,6 +242,7 @@ return [
         'Create Mission' => 'Create:Mission',
         'Update Mission' => 'Update:Mission',
         'Delete Mission' => 'Delete:Mission',
+        'Publish Posts' => 'Publish:Posts',
     ],
 
     /*

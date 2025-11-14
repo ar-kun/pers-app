@@ -35,6 +35,10 @@ class Language extends Model
 
     public const INDONESIAN = 'id';
 
+    public const EN = 1;
+
+    public const ID = 2;
+
     protected $table = 'languages';
 
     protected $casts = [
