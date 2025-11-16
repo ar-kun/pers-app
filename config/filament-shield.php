@@ -243,6 +243,7 @@ return [
         'Update Mission' => 'Update:Mission',
         'Delete Mission' => 'Delete:Mission',
         'Publish Posts' => 'Publish:Posts',
+        'Archive Posts' => 'Archive:Posts',
     ],
 
     /*

@@ -94,6 +94,16 @@ class PostsTable
                             $record->save();
                         })
                         ->visible(auth()->user()->can('publish_posts')),
+                    Action::make('archive')
+                        ->label(__('post.actions.archive'))
+                        ->color('warning')
+                        ->icon('heroicon-o-archive-box-x-mark')
+                        ->hidden(fn($record) => $record->status_id === \App\Models\Status::ARCHIVED)
+                        ->action(function ($record) {
+                            $record->status_id = \App\Models\Status::ARCHIVED;
+                            $record->save();
+                        })
+                        ->visible(auth()->user()->can('archive_posts')),
                     ViewAction::make(),
                     EditAction::make(),
                     DeleteAction::make(),

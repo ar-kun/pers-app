@@ -3,8 +3,11 @@
 namespace App\Filament\Resources\Posts\Pages;
 
 use App\Filament\Resources\Posts\PostResource;
+use App\Models\Status;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
+use Filament\Schemas\Components\Tabs\Tab;
+use Illuminate\Database\Eloquent\Builder;
 
 class ListPosts extends ListRecords
 {
@@ -15,6 +18,17 @@ class ListPosts extends ListRecords
         return [
             CreateAction::make()
                 ->icon('heroicon-o-plus'),
+        ];
+    }
+
+    public function getTabs(): array
+    {
+        return [
+            __('All') => Tab::make(),
+            __('Approved') => Tab::make()
+                ->modifyQueryUsing(fn(Builder $query) => $query->where('status_id', Status::APPROVED)),
+            __('Archived') => Tab::make()
+                ->modifyQueryUsing(fn(Builder $query) => $query->where('status_id', Status::ARCHIVED))
         ];
     }
 }
