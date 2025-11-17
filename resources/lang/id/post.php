@@ -4,10 +4,20 @@ return [
   'name' => [
     'singular' => 'Postingan',
     'plural' => 'Postingan',
+    'navigation' => 'Kelola Postingan',
   ],
   'sections' => [
     'post_translations' => 'Terjemahan Postingan',
     'post_translations_description' => 'Satu bagian ini hanya untuk satu bahasa. Jika postingan memiliki lebih dari satu bahasa, silahkan klik tombol "Tambah Bahasa" di bawah.',
+  ],
+  'columns' => [
+    'title' => 'Judul',
+    'language' => 'Bahasa',
+    'category' => 'Kategori',
+    'type' => 'Tipe',
+    'status' => 'Status',
+    'published_at' => 'Diterbitkan Pada',
+    'image' => 'Poster',
   ],
   'fields' => [
     'language' => 'Bahasa',
@@ -22,9 +32,18 @@ return [
   ],
   'buttons' => [
     'add_language' => 'Tambah Bahasa',
+    'action' => 'Aksi',
   ],
   'actions' => [
     'publish' => 'Terbitkan',
     'archive' => 'Arsipkan',
+  ],
+  'tabs' => [
+    'all' => 'Semua',
+    'published' => 'Diterbitkan',
+    'archived' => 'Diarsipkan',
+  ],
+  'placeholders' => [
+    'unpublished' => 'Belum diterbitkan',
   ],
 ];

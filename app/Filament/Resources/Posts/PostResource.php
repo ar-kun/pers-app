@@ -35,17 +35,17 @@ class PostResource extends Resource
 
     public static function getNavigationLabel(): string
     {
-        return __('Kelola Postingan');
+        return __('post.name.navigation');
     }
 
     public static function getLabel(): ?string
     {
-        return __('Postingan');
+        return __('post.name.singular');
     }
 
     public static function getPluralLabel(): ?string
     {
-        return __('Postingan');
+        return __('post.name.plural');
     }
 
     public static function form(Schema $schema): Schema

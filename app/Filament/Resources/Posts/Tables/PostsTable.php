@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Posts\Tables;
 
+use App\Models\Status;
+use App\Models\Type;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
@@ -13,6 +15,7 @@ use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
 use SebastianBergmann\CodeCoverage\Report\Html\Colors;
@@ -29,58 +32,82 @@ class PostsTable
             })
             ->columns([
                 ImageColumn::make('image')
+                    ->label(__('post.columns.image'))
+                    ->square()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('postTranslation.title')
                     ->limit(20)
-                    ->label(__('title'))
+                    ->label(__('post.columns.title'))
                     ->searchable(),
                 TextColumn::make('published_at')
+                    ->label(__('post.columns.published_at'))
+                    ->badge()
                     ->date('d M Y')
+                    ->placeholder(__('post.placeholders.unpublished'))
                     ->sortable(),
                 TextColumn::make('category.name')
+                    ->label(__('post.columns.category'))
                     ->sortable(),
                 TextColumn::make('type.name')
+                    ->label(__('post.columns.type'))
+                    ->badge()
+                    ->color(fn($record) => match ($record->type->id) {
+                        Type::NEWS => 'primary',
+                        Type::ANNOUNCEMENT => 'success',
+                        Type::WRITTEN_WORK => 'warning',
+                        default => 'gray',
+                    })
                     ->sortable(),
                 TextColumn::make('status.name')
+                    ->label(__('post.columns.status'))
                     ->badge()
                     ->color(fn($record) => match ($record->status->id) {
-                        \App\Models\Status::DRAFT => 'gray',
                         \App\Models\Status::PENDING => 'warning',
-                        \App\Models\Status::REVISION_NEEDED => 'danger',
                         \App\Models\Status::APPROVED => 'info',
                         \App\Models\Status::PUBLISHED => 'success',
-                        \App\Models\Status::REJECTED => 'danger',
                         \App\Models\Status::ARCHIVED => 'gray',
                         default => 'primary',
                     })
                     ->sortable(),
                 TextColumn::make('created_at')
+                    ->label(__('stamp.created_at'))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
+                    ->label(__('stamp.updated_at'))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('deleted_at')
+                    ->label(__('stamp.deleted_at'))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('created_by')
-                    ->numeric()
+                    ->label(__('stamp.created_by'))
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_by')
-                    ->numeric()
+                    ->label(__('stamp.updated_by'))
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('deleted_by')
-                    ->numeric()
+                    ->label(__('stamp.deleted_by'))
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 TrashedFilter::make(),
+                SelectFilter::make('status_id')
+                    ->label(__('post.columns.status'))
+                    ->relationship('status', 'name', fn($query) => $query->whereIn('id', [Status::APPROVED, Status::PUBLISHED, Status::ARCHIVED, Status::PENDING])),
+                SelectFilter::make('type_id')
+                    ->label(__('post.columns.type'))
+                    ->relationship('type', app()->getLocale() === 'id' ? 'name' : 'name_en'),
+                SelectFilter::make('category_id')
+                    ->label(__('post.columns.category'))
+                    ->relationship('category', 'name'),
             ])
             ->recordActions([
                 ActionGroup::make([
@@ -111,7 +138,7 @@ class PostsTable
                     ->color('gray')
                     ->icon('heroicon-o-ellipsis-vertical')
                     ->button()
-                    ->label(__('aksi')),
+                    ->label(__('post.buttons.action')),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

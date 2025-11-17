@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Status;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -22,7 +23,7 @@ class PostFactory extends Factory
             'image' => $this->faker->optional()->imageUrl(),
             'category_id' => \App\Models\Category::factory(),
             'type_id' => \App\Models\Type::inRandomOrder()->first()->id ?? \App\Models\Type::factory(),
-            'status_id' => \App\Models\Status::inRandomOrder()->first()->id ?? \App\Models\Status::factory(),
+            'status_id' => \App\Models\Status::whereIn('id', [Status::APPROVED, Status::PUBLISHED, Status::ARCHIVED, Status::PENDING])->inRandomOrder()->first()->id ?? \App\Models\Status::factory(),
         ];
     }
 }

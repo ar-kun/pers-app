@@ -24,10 +24,10 @@ class ListPosts extends ListRecords
     public function getTabs(): array
     {
         return [
-            __('All') => Tab::make(),
-            __('Approved') => Tab::make()
+            __('post.tabs.all') => Tab::make(),
+            __('post.tabs.published') => Tab::make()
                 ->modifyQueryUsing(fn(Builder $query) => $query->where('status_id', Status::APPROVED)),
-            __('Archived') => Tab::make()
+            __('post.tabs.archived') => Tab::make()
                 ->modifyQueryUsing(fn(Builder $query) => $query->where('status_id', Status::ARCHIVED))
         ];
     }
