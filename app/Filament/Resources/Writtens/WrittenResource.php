@@ -35,17 +35,17 @@ class WrittenResource extends Resource
 
     public static function getNavigationLabel(): string
     {
-        return __('Kelola Karya Tulis');
+        return __('written.name.navigation');
     }
 
     public static function getLabel(): ?string
     {
-        return __('Karya Tulis');
+        return __('written.name.singular');
     }
 
     public static function getPluralLabel(): ?string
     {
-        return __('Karya Tulis');
+        return __('written.name.plural');
     }
 
     public static function form(Schema $schema): Schema

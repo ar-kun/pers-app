@@ -16,13 +16,14 @@ class WrittenInfolist
     {
         return $schema
             ->components([
-                Section::make('Information')
-                    ->description('Selama Karya Tulis Anda berstatus DRAFT, anda dapat mengedit atau menghapusnya. Setelah Anda mengirimkan Karya Tulis untuk ditinjau, statusnya akan berubah menjadi PENDING, dan Anda tidak akan dapat melakukan perubahan lebih lanjut hingga proses peninjauan selesai.')
+                Section::make(__('written.sections.info'))
+                    ->description(__('written.sections.info_description'))
                     ->schema([
                         TextEntry::make('created_at')
-                            ->label(__('Dibuat pada'))
+                            ->label(__('stamp.created_at'))
                             ->since(),
                         TextEntry::make('status.name')
+                            ->label(__('written.columns.status'))
                             ->badge()
                             ->color(fn($record) => match ($record->status->id) {
                                 \App\Models\Status::DRAFT => 'gray',
@@ -36,14 +37,14 @@ class WrittenInfolist
                             })
                             ->label(__('Status')),
                         TextEntry::make('title')
-                            ->label(__('Judul'))
+                            ->label(__('written.columns.title'))
                             ->columnSpanFull(),
                         TextEntry::make('content')
-                            ->label(__('Konten'))
+                            ->label(__('written.columns.content'))
                             ->html()
                             ->columnSpanFull(),
                         ImageEntry::make('featured_image')
-                            ->label(__('Gambar'))
+                            ->label(__('written.columns.image'))
                             ->columnSpanFull(),
                     ])->columns(2)->columnSpanFull(),
             ]);

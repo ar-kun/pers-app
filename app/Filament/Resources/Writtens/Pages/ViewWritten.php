@@ -17,7 +17,7 @@ class ViewWritten extends ViewRecord
     {
         return [
             Action::make('submit')
-                ->label(__('Kirim tulisan untuk ditinjau'))
+                ->label(__('written.actions.submit_for_review'))
                 ->icon('heroicon-o-rocket-launch')
                 ->visible(fn($record) => in_array($record->status_id, [Status::DRAFT, Status::REVISION_NEEDED])),
             EditAction::make()
@@ -33,6 +33,6 @@ class ViewWritten extends ViewRecord
 
     public function getHeading(): string
     {
-        return 'View Written';
+        return __('written.name.view');
     }
 }

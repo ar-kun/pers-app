@@ -9,7 +9,6 @@ use Filament\Actions\EditAction;
 use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\ViewAction;
-use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
@@ -21,18 +20,22 @@ class WrittensTable
         return $table
             ->columns([
                 TextColumn::make('user.name')
+                    ->label(__('written.columns.author'))
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('title')
+                    ->label(__('written.columns.title'))
                     ->limit(20)
                     ->searchable(),
                 TextColumn::make('published_at')
+                    ->label(__('written.columns.published_at'))
                     ->badge()
                     ->color(fn($record) => $record->published_at ? 'success' : 'gray')
                     ->date()
-                    ->placeholder('Belum diterbitkan')
+                    ->placeholder(__('post.placeholders.unpublished'))
                     ->sortable(),
                 TextColumn::make('status.name')
+                    ->label(__('written.columns.status'))
                     ->badge()
                     ->color(fn($record) => match ($record->status->id) {
                         \App\Models\Status::DRAFT => 'gray',
@@ -46,15 +49,18 @@ class WrittensTable
                     })
                     ->sortable(),
                 TextColumn::make('created_at')
+                    ->label(__('stamp.created_at'))
                     ->since()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
+                    ->label(__('stamp.updated_at'))
                     ->visible(fn() => auth()->user()?->hasRole('super_admin'))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('deleted_at')
+                    ->label(__('stamp.deleted_at'))
                     ->visible(fn() => auth()->user()?->hasRole('super_admin'))
                     ->dateTime()
                     ->sortable()
