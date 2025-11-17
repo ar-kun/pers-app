@@ -53,7 +53,7 @@ return [
     'content' => 'Konten',
   ],
   'notifications' => [
-    'published_title' => 'Postingan Diterbitkan',
-    'published_body' => 'Postingan telah diterbitkan oleh admin. Anda dapat melihatnya di daftar postingan.',
+    'published_title' => 'Karya Tulis Diterbitkan',
+    'published_body' => 'Karya tulis telah diterbitkan oleh admin. Anda dapat melihatnya di daftar postingan.',
   ],
 ];

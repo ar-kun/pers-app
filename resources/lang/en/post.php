@@ -53,7 +53,7 @@ return [
     'content' => 'Content',
   ],
   'notifications' => [
-    'published_title' => 'Post Published',
-    'published_body' => 'The post has been published by the admin. You can view it in the posts list.',
+    'published_title' => 'Written Published',
+    'published_body' => 'The written has been published by the admin. You can view it in the posts list.',
   ],
 ];
