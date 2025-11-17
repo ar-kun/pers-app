@@ -1,7 +1,7 @@
 <?php
 
 return [
-  /*
+    /*
     |--------------------------------------------------------------------------
     | Validation Language Lines
     |--------------------------------------------------------------------------
@@ -12,17 +12,17 @@ return [
     |
     */
 
-  'required' => ':attribute is required.',
-  'image' => ':attribute must be an image.',
-  'max' => [
-    'array' => 'Posts may not have more than :max items of :attribute.',
-    'file' => ':attribute must not be greater than :max kilobytes.',
-  ],
-  'min' => [
-    'array' => 'Posts must contain at least :min items of :attribute.',
-  ],
+    'required' => ':attribute is required.',
+    'image' => ':attribute must be an image.',
+    'max' => [
+        'array' => 'Posts may not have more than :max items of :attribute.',
+        'file' => ':attribute must not be greater than :max kilobytes.',
+    ],
+    'min' => [
+        'array' => 'Posts must contain at least :min items of :attribute.',
+    ],
 
-  /*
+    /*
     |--------------------------------------------------------------------------
     | Custom Validation Attributes
     |--------------------------------------------------------------------------
@@ -33,13 +33,13 @@ return [
     |
     */
 
-  'attributes' => [
-    'content' => 'Post content',
-    'language_id' => 'Language',
-    'title' => 'Title',
-    'category_id' => 'Category',
-    'type_id' => 'Post type',
-    'image' => 'Poster',
-    'postTranslations' => 'Translations',
-  ],
+    'attributes' => [
+        'content' => 'Post content',
+        'language_id' => 'Language',
+        'title' => 'Title',
+        'category_id' => 'Category',
+        'type_id' => 'Post type',
+        'image' => 'Poster',
+        'postTranslations' => 'Translations',
+    ],
 ];

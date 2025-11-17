@@ -30,14 +30,14 @@ class WrittensTable
                 TextColumn::make('published_at')
                     ->label(__('written.columns.published_at'))
                     ->badge()
-                    ->color(fn($record) => $record->published_at ? 'success' : 'gray')
+                    ->color(fn ($record) => $record->published_at ? 'success' : 'gray')
                     ->date()
                     ->placeholder(__('post.placeholders.unpublished'))
                     ->sortable(),
                 TextColumn::make('status.name')
                     ->label(__('written.columns.status'))
                     ->badge()
-                    ->color(fn($record) => match ($record->status->id) {
+                    ->color(fn ($record) => match ($record->status->id) {
                         \App\Models\Status::DRAFT => 'gray',
                         \App\Models\Status::PENDING => 'warning',
                         \App\Models\Status::REVISION_NEEDED => 'danger',
@@ -55,13 +55,13 @@ class WrittensTable
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
                     ->label(__('stamp.updated_at'))
-                    ->visible(fn() => auth()->user()?->hasRole('super_admin'))
+                    ->visible(fn () => auth()->user()?->hasRole('super_admin'))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('deleted_at')
                     ->label(__('stamp.deleted_at'))
-                    ->visible(fn() => auth()->user()?->hasRole('super_admin'))
+                    ->visible(fn () => auth()->user()?->hasRole('super_admin'))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
@@ -72,7 +72,7 @@ class WrittensTable
             ->recordActions([
                 ViewAction::make(),
                 EditAction::make()
-                    ->visible(fn($record) => in_array($record->status_id, [Status::DRAFT, Status::REVISION_NEEDED])),
+                    ->visible(fn ($record) => in_array($record->status_id, [Status::DRAFT, Status::REVISION_NEEDED])),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

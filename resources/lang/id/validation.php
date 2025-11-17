@@ -1,7 +1,7 @@
 <?php
 
 return [
-  /*
+    /*
     |--------------------------------------------------------------------------
     | Validation Language Lines
     |--------------------------------------------------------------------------
@@ -12,17 +12,17 @@ return [
     |
     */
 
-  'required' => ':attribute wajib diisi.',
-  'image' => ':attribute harus berupa gambar.',
-  'max' => [
-    'array' => 'Postingan maksimal hanya bisa :max item :attribute.',
-    'file' => ':attribute tidak boleh lebih dari :max kilobytes.',
-  ],
-  'min' => [
-    'array' => 'Postingan minimal harus ada :min item :attribute.',
-  ],
+    'required' => ':attribute wajib diisi.',
+    'image' => ':attribute harus berupa gambar.',
+    'max' => [
+        'array' => 'Postingan maksimal hanya bisa :max item :attribute.',
+        'file' => ':attribute tidak boleh lebih dari :max kilobytes.',
+    ],
+    'min' => [
+        'array' => 'Postingan minimal harus ada :min item :attribute.',
+    ],
 
-  /*
+    /*
     |--------------------------------------------------------------------------
     | Custom Validation Attributes
     |--------------------------------------------------------------------------
@@ -33,13 +33,13 @@ return [
     |
     */
 
-  'attributes' => [
-    'content' => 'Konten postingan',
-    'language_id' => 'Bahasa',
-    'title' => 'Judul',
-    'category_id' => 'Kategori',
-    'type_id' => 'Tipe postingan',
-    'image' => 'Poster',
-    'postTranslations' => 'Terjemahan',
-  ],
+    'attributes' => [
+        'content' => 'Konten postingan',
+        'language_id' => 'Bahasa',
+        'title' => 'Judul',
+        'category_id' => 'Kategori',
+        'type_id' => 'Tipe postingan',
+        'image' => 'Poster',
+        'postTranslations' => 'Terjemahan',
+    ],
 ];

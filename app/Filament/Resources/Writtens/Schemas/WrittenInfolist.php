@@ -2,9 +2,6 @@
 
 namespace App\Filament\Resources\Writtens\Schemas;
 
-use App\Models\Written;
-use Filament\Actions\Action;
-use Filament\Forms\Components\RichEditor\RichContentRenderer;
 use Filament\Infolists\Components\ImageEntry;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Section;
@@ -21,7 +18,7 @@ class WrittenInfolist
                         TextEntry::make('note')
                             ->hiddenLabel()
                             ->html(),
-                    ])->visible(fn($record) => !empty($record->note))->columns(1)->columnSpanFull(),
+                    ])->visible(fn ($record) => ! empty($record->note))->columns(1)->columnSpanFull(),
                 Section::make(__('written.sections.info'))
                     ->description(__('written.sections.info_description'))
                     ->schema([
@@ -31,7 +28,7 @@ class WrittenInfolist
                         TextEntry::make('status.name')
                             ->label(__('written.columns.status'))
                             ->badge()
-                            ->color(fn($record) => match ($record->status->id) {
+                            ->color(fn ($record) => match ($record->status->id) {
                                 \App\Models\Status::DRAFT => 'gray',
                                 \App\Models\Status::PENDING => 'warning',
                                 \App\Models\Status::REVISION_NEEDED => 'danger',

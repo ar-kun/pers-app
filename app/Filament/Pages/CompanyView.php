@@ -109,7 +109,7 @@ class CompanyView extends Page
                     ->searchable(),
 
                 Textarea::make('content')
-                    ->label(__('company_profile.name.vision') . ' ' . __('company_profile.field.content'))
+                    ->label(__('company_profile.name.vision').' '.__('company_profile.field.content'))
                     ->required()
                     ->rows(4)
                     ->columnSpanFull(),
@@ -129,7 +129,7 @@ class CompanyView extends Page
                     ->body(__('company_profile.notifications.vision.body_updated'))
                     ->send();
             })
-            ->visible(fn() => auth()->user()->can('update_vision'));
+            ->visible(fn () => auth()->user()->can('update_vision'));
     }
 
     public function deleteVisionAction(): Action
@@ -152,7 +152,7 @@ class CompanyView extends Page
                     ->body(__('company_profile.notifications.vision.body_deleted'))
                     ->send();
             })
-            ->visible(fn() => auth()->user()->can('delete_vision'));
+            ->visible(fn () => auth()->user()->can('delete_vision'));
     }
 
     public function editMissionAction(): Action
@@ -182,7 +182,7 @@ class CompanyView extends Page
                     ->searchable(),
 
                 Textarea::make('content')
-                    ->label(__('company_profile.name.mission') . ' ' . __('company_profile.field.content'))
+                    ->label(__('company_profile.name.mission').' '.__('company_profile.field.content'))
                     ->required()
                     ->rows(4)
                     ->columnSpanFull(),
@@ -202,7 +202,7 @@ class CompanyView extends Page
                     ->body(__('company_profile.notifications.mission.body_updated'))
                     ->send();
             })
-            ->visible(fn() => auth()->user()->can('update_mission'));
+            ->visible(fn () => auth()->user()->can('update_mission'));
     }
 
     public function deleteMissionAction(): Action
@@ -225,7 +225,7 @@ class CompanyView extends Page
                     ->body(__('company_profile.notifications.mission.body_deleted'))
                     ->send();
             })
-            ->visible(fn() => auth()->user()->can('delete_mission'));
+            ->visible(fn () => auth()->user()->can('delete_mission'));
     }
 
     public function infolist(Schema $schema): Schema
@@ -284,7 +284,7 @@ class CompanyView extends Page
                 ->color('warning')
                 ->modalHeading(__('company_profile.buttons.company.edit'))
                 ->modalWidth('3xl')
-                ->fillForm(fn() => [
+                ->fillForm(fn () => [
                     'name' => $this->company->name,
                     'email' => $this->company->email,
                     'phone' => $this->company->phone,
@@ -371,7 +371,7 @@ class CompanyView extends Page
                                 ->dehydrated(false)
                                 ->columnSpanFull(),
                             Textarea::make('content')
-                                ->label(__('company_profile.name.vision') . ' ' . __('company_profile.field.content'))
+                                ->label(__('company_profile.name.vision').' '.__('company_profile.field.content'))
                                 ->required()
                                 ->rows(4)
                                 ->columnSpanFull()
@@ -387,7 +387,7 @@ class CompanyView extends Page
                         ->deletable(false)
                         ->reorderable(false)
                         ->collapsible()
-                        ->itemLabel(fn(array $state): ?string => $state['language_name'] ?? null)
+                        ->itemLabel(fn (array $state): ?string => $state['language_name'] ?? null)
                         ->columnSpanFull(),
                 ])
                 ->action(function (array $data) {
@@ -410,7 +410,7 @@ class CompanyView extends Page
                         ->body(__('company_profile.notifications.vision.body_created'))
                         ->send();
                 })
-                ->visible(fn() => auth()->user()->can('create_vision')),
+                ->visible(fn () => auth()->user()->can('create_vision')),
 
             Action::make('createMission')
                 ->label(__('company_profile.buttons.mission.add'))
@@ -444,7 +444,7 @@ class CompanyView extends Page
                                 ->dehydrated(false)
                                 ->columnSpanFull(),
                             Textarea::make('content')
-                                ->label(__('company_profile.name.mission') . ' ' . __('company_profile.field.content'))
+                                ->label(__('company_profile.name.mission').' '.__('company_profile.field.content'))
                                 ->required()
                                 ->rows(4)
                                 ->columnSpanFull()
@@ -460,7 +460,7 @@ class CompanyView extends Page
                         ->deletable(false)
                         ->reorderable(false)
                         ->collapsible()
-                        ->itemLabel(fn(array $state): ?string => $state['language_name'] ?? 'Mission')
+                        ->itemLabel(fn (array $state): ?string => $state['language_name'] ?? 'Mission')
                         ->columnSpanFull(),
                 ])
                 ->action(function (array $data) {
@@ -483,7 +483,7 @@ class CompanyView extends Page
                         ->body(__('company_profile.notifications.mission.body_created'))
                         ->send();
                 })
-                ->visible(fn() => auth()->user()->can('create_mission')),
+                ->visible(fn () => auth()->user()->can('create_mission')),
         ];
     }
 }

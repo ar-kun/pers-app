@@ -26,9 +26,9 @@ class ListPosts extends ListRecords
         return [
             __('post.tabs.all') => Tab::make(),
             __('post.tabs.published') => Tab::make()
-                ->modifyQueryUsing(fn(Builder $query) => $query->where('status_id', Status::APPROVED)),
+                ->modifyQueryUsing(fn (Builder $query) => $query->where('status_id', Status::APPROVED)),
             __('post.tabs.archived') => Tab::make()
-                ->modifyQueryUsing(fn(Builder $query) => $query->where('status_id', Status::ARCHIVED))
+                ->modifyQueryUsing(fn (Builder $query) => $query->where('status_id', Status::ARCHIVED)),
         ];
     }
 }

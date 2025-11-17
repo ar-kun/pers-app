@@ -46,7 +46,7 @@ class Post extends Model
 
         // Ketika post di-delete (soft delete), delete juga semua translations
         static::deleting(function ($post) {
-            if (!$post->isForceDeleting()) {
+            if (! $post->isForceDeleting()) {
                 $post->postTranslations()->delete();
             }
         });

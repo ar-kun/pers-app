@@ -2,7 +2,6 @@
 
 namespace App\Filament\Resources\Posts\Schemas;
 
-use App\Models\Post;
 use App\Models\Type;
 use Filament\Infolists\Components\ImageEntry;
 use Filament\Infolists\Components\TextEntry;
@@ -22,7 +21,7 @@ class PostInfolist
                             ->since(),
                         TextEntry::make('status.name')
                             ->badge()
-                            ->color(fn($record) => match ($record->status->id) {
+                            ->color(fn ($record) => match ($record->status->id) {
                                 \App\Models\Status::DRAFT => 'gray',
                                 \App\Models\Status::PENDING => 'warning',
                                 \App\Models\Status::REVISION_NEEDED => 'danger',
@@ -38,7 +37,7 @@ class PostInfolist
                         TextEntry::make('type.name')
                             ->label(__('post.columns.type'))
                             ->badge()
-                            ->color(fn($record) => match ($record->type->id) {
+                            ->color(fn ($record) => match ($record->type->id) {
                                 Type::NEWS => 'primary',
                                 Type::ANNOUNCEMENT => 'success',
                                 Type::WRITTEN_WORK => 'warning',

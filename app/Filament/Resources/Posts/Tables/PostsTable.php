@@ -19,7 +19,6 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
-use SebastianBergmann\CodeCoverage\Report\Html\Colors;
 
 class PostsTable
 {
@@ -52,7 +51,7 @@ class PostsTable
                 TextColumn::make('type.name')
                     ->label(__('post.columns.type'))
                     ->badge()
-                    ->color(fn($record) => match ($record->type->id) {
+                    ->color(fn ($record) => match ($record->type->id) {
                         Type::NEWS => 'primary',
                         Type::ANNOUNCEMENT => 'success',
                         Type::WRITTEN_WORK => 'warning',
@@ -62,7 +61,7 @@ class PostsTable
                 TextColumn::make('status.name')
                     ->label(__('post.columns.status'))
                     ->badge()
-                    ->color(fn($record) => match ($record->status->id) {
+                    ->color(fn ($record) => match ($record->status->id) {
                         \App\Models\Status::PENDING => 'warning',
                         \App\Models\Status::APPROVED => 'info',
                         \App\Models\Status::PUBLISHED => 'success',
@@ -102,7 +101,7 @@ class PostsTable
                 TrashedFilter::make(),
                 SelectFilter::make('status_id')
                     ->label(__('post.columns.status'))
-                    ->relationship('status', 'name', fn($query) => $query->whereIn('id', [Status::APPROVED, Status::PUBLISHED, Status::ARCHIVED, Status::PENDING])),
+                    ->relationship('status', 'name', fn ($query) => $query->whereIn('id', [Status::APPROVED, Status::PUBLISHED, Status::ARCHIVED, Status::PENDING])),
                 SelectFilter::make('type_id')
                     ->label(__('post.columns.type'))
                     ->relationship('type', app()->getLocale() === 'id' ? 'name' : 'name_en'),
@@ -116,7 +115,7 @@ class PostsTable
                         ->label(__('post.actions.publish'))
                         ->color('success')
                         ->icon('heroicon-o-check-circle')
-                        ->hidden(fn($record) => $record->status_id === \App\Models\Status::PUBLISHED)
+                        ->hidden(fn ($record) => $record->status_id === \App\Models\Status::PUBLISHED)
                         ->action(function ($record) {
                             $record->status_id = \App\Models\Status::PUBLISHED;
                             $record->published_at = now();
@@ -145,7 +144,7 @@ class PostsTable
                         ->label(__('post.actions.archive'))
                         ->color('warning')
                         ->icon('heroicon-o-archive-box-x-mark')
-                        ->hidden(fn($record) => $record->status_id === \App\Models\Status::ARCHIVED)
+                        ->hidden(fn ($record) => $record->status_id === \App\Models\Status::ARCHIVED)
                         ->action(function ($record) {
                             $record->status_id = \App\Models\Status::ARCHIVED;
                             $record->save();

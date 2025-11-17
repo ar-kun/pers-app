@@ -4,16 +4,16 @@ namespace App\Filament\Resources\Posts\Schemas;
 
 use App\Models\Language;
 use App\Models\Type;
-use Filament\Schemas\Schema;
+use Filament\Actions\Action;
 use Filament\Forms;
 use Filament\Forms\Components\RichEditor;
-use Filament\Schemas\Components\Utilities\Set;
-use Filament\Schemas\Components\Utilities\Get;
+use Filament\Forms\Components\RichEditor\TextColor;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
+use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\HtmlString;
-use Filament\Actions\Action;
-use Filament\Forms\Components\RichEditor\TextColor;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 class PostForm
@@ -29,17 +29,17 @@ class PostForm
                             ->required(),
                         Forms\Components\Repeater::make('postTranslations')
                             ->hiddenLabel()
-                            ->relationship(modifyQueryUsing: fn(Builder $query) => $query->orderBy('id', 'asc'))
+                            ->relationship(modifyQueryUsing: fn (Builder $query) => $query->orderBy('id', 'asc'))
                             ->reorderableWithDragAndDrop(false)
                             ->default([
                                 ['language_id' => Language::ID],
                             ])
                             ->deleteAction(
-                                fn(Action $action) => $action->requiresConfirmation(),
+                                fn (Action $action) => $action->requiresConfirmation(),
                             )
                             ->schema([
                                 Forms\Components\Select::make('language_id')->label(__('post.fields.language'))
-                                    ->options(fn() => Language::pluck('name', 'id')->toArray())
+                                    ->options(fn () => Language::pluck('name', 'id')->toArray())
                                     ->native(false)
                                     ->distinct()
                                     ->disableOptionsWhenSelectedInSiblingRepeaterItems()
@@ -58,7 +58,7 @@ class PostForm
                                     ->validationAttribute(__('validation.attributes.title')),
                                 RichEditor::make('content')
                                     ->label(__('post.fields.content'))
-                                    ->aboveContent(new HtmlString('<p class="text-sm text-gray-500 mb-2">' . __('post.fields.content_help') . '</p>'))
+                                    ->aboveContent(new HtmlString('<p class="text-sm text-gray-500 mb-2">'.__('post.fields.content_help').'</p>'))
                                     ->placeholder(__('post.fields.content_placeholder'))
                                     ->toolbarButtons([
                                         ['bold', 'italic', 'underline', 'strike', 'link', 'subscript', 'superscript', 'attachFiles', 'highlight', 'textColor', 'grid'],
@@ -72,7 +72,7 @@ class PostForm
                                         ...TextColor::getDefaults(),
                                     ])
                                     ->fileAttachmentsDisk('public')
-                                    ->fileAttachmentsDirectory('posts/images/' . date('Y/m'))
+                                    ->fileAttachmentsDirectory('posts/images/'.date('Y/m'))
                                     ->fileAttachmentsVisibility('public')
                                     ->required()
                                     ->validationAttribute(__('validation.attributes.content')),
@@ -111,8 +111,8 @@ class PostForm
                                 };
                             })
                             ->visibility('public')
-                            ->getUploadedFileNameForStorageUsing(fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
-                                ->prepend('poster_' . date('U') . '_'))
+                            ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
+                                ->prepend('poster_'.date('U').'_'))
                             ->validationAttribute(__('validation.attributes.image')),
                     ])->columnSpan(1),
             ])->columns(['lg' => 3]);
