@@ -244,6 +244,7 @@ return [
         'Delete Mission' => 'Delete:Mission',
         'Publish Posts' => 'Publish:Posts',
         'Archive Posts' => 'Archive:Posts',
+        'Review Writtens' => 'Review:Writtens',
     ],
 
     /*

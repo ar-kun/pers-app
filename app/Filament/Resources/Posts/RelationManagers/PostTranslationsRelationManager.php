@@ -53,6 +53,7 @@ class PostTranslationsRelationManager extends RelationManager
                 TextEntry::make('content')
                     ->label(__('post.relations.content'))
                     ->html()
+                    ->prose()
                     ->columnSpanFull(),
             ]);
     }

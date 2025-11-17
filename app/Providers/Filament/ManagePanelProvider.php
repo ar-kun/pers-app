@@ -35,6 +35,7 @@ class ManagePanelProvider extends PanelProvider
             // ->topNavigation()
             // ->topbar(false)
             ->sidebarCollapsibleOnDesktop()
+            ->databaseNotifications()
             ->colors([
                 'primary' => Color::Blue,
             ])

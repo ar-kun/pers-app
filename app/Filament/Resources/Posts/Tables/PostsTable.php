@@ -118,6 +118,7 @@ class PostsTable
                         ->hidden(fn($record) => $record->status_id === \App\Models\Status::PUBLISHED)
                         ->action(function ($record) {
                             $record->status_id = \App\Models\Status::PUBLISHED;
+                            $record->published_at = now();
                             $record->save();
                         })
                         ->visible(auth()->user()->can('publish_posts')),

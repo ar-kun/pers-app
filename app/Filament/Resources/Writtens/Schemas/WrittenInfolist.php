@@ -16,6 +16,12 @@ class WrittenInfolist
     {
         return $schema
             ->components([
+                Section::make(__('written.sections.note_from_admin_reviewer'))
+                    ->schema([
+                        TextEntry::make('note')
+                            ->hiddenLabel()
+                            ->html(),
+                    ])->visible(fn($record) => !empty($record->note))->columns(1)->columnSpanFull(),
                 Section::make(__('written.sections.info'))
                     ->description(__('written.sections.info_description'))
                     ->schema([
@@ -42,6 +48,7 @@ class WrittenInfolist
                         TextEntry::make('content')
                             ->label(__('written.columns.content'))
                             ->html()
+                            ->prose()
                             ->columnSpanFull(),
                         ImageEntry::make('featured_image')
                             ->label(__('written.columns.image'))
