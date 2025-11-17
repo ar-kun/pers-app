@@ -9,6 +9,7 @@ return [
   'sections' => [
     'post_translations' => 'Terjemahan Postingan',
     'post_translations_description' => 'Satu bagian ini hanya untuk satu bahasa. Jika postingan memiliki lebih dari satu bahasa, silahkan klik tombol "Tambah Bahasa" di bawah.',
+    'info' => 'Informasi Postingan',
   ],
   'columns' => [
     'title' => 'Judul',

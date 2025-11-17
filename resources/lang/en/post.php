@@ -9,6 +9,7 @@ return [
   'sections' => [
     'post_translations' => 'Post Translations',
     'post_translations_description' => 'This section is for one language only. If the post has more than one language, please click the "Add Language" button below.',
+    'info' => 'Post Information',
   ],
   'columns' => [
     'title' => 'Title',

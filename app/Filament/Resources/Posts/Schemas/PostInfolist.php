@@ -15,7 +15,7 @@ class PostInfolist
     {
         return $schema
             ->components([
-                Section::make('Information')
+                Section::make(__('post.sections.info'))
                     ->schema([
                         TextEntry::make('created_at')
                             ->label(__('stamp.created_at'))
