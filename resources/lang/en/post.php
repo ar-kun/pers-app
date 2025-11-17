@@ -23,4 +23,8 @@ return [
   'buttons' => [
     'add_language' => 'Add Language',
   ],
+  'actions' => [
+    'publish' => 'Publish',
+    'archive' => 'Archive',
+  ],
 ];
