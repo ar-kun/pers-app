@@ -1,0 +1,41 @@
+<?php
+
+return [
+    'name' => [
+        'singular' => 'Anggota UPM',
+        'plural' => 'Anggota UPM',
+        'navigation' => 'Anggota UPM',
+    ],
+    'field' => [
+        'name' => 'Nama',
+        'email' => 'Alamat Email',
+        'phone' => 'Nomor Telepon',
+        'date_of_birth' => 'Tanggal Lahir',
+        'position' => 'Posisi / Jabatan',
+        'department' => 'Unit Kerja',
+        'is_active' => 'Status Aktif',
+        'social_instagram' => 'Instagram',
+        'social_twitter' => 'Twitter',
+        'social_linkedin' => 'LinkedIn',
+        'bio' => 'Biografi',
+        'bio_en' => 'Biografi (Bahasa Inggris)',
+        'photo' => 'Foto',
+        'active' => 'Aktif',
+        'inactive' => 'Tidak Aktif',
+    ],
+    'column' => [
+        'name' => 'Nama',
+        'email' => 'Alamat Email',
+        'phone' => 'Nomor Telepon',
+        'date_of_birth' => 'Tanggal Lahir',
+        'position' => 'Posisi / Jabatan',
+        'department' => 'Unit Kerja',
+        'is_active' => 'Status Aktif',
+        'social_instagram' => 'Instagram',
+        'social_twitter' => 'Twitter',
+        'social_linkedin' => 'LinkedIn',
+        'bio' => 'Biografi',
+        'bio_en' => 'Biografi (Bahasa Inggris)',
+        'photo' => 'Foto',
+    ],
+];
