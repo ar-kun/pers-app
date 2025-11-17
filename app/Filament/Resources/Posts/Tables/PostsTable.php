@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Posts\Tables;
 
 use App\Models\Status;
 use App\Models\Type;
+use App\Models\User;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
@@ -120,6 +121,24 @@ class PostsTable
                             $record->status_id = \App\Models\Status::PUBLISHED;
                             $record->published_at = now();
                             $record->save();
+
+                            if ($record->written) {
+                                $record->written->status_id = Status::PUBLISHED;
+                                $record->written->published_at = now();
+                                $record->written->save();
+
+                                \Filament\Notifications\Notification::make()
+                                    ->title(__('post.notifications.published_title'))
+                                    ->body(__('post.notifications.published_body'))
+                                    ->success()
+                                    ->sendToDatabase(User::where('id', $record->written->user_id)->first());
+                            }
+
+                            \Filament\Notifications\Notification::make()
+                                ->title(__('post.notifications.published_title'))
+                                ->body(__('post.notifications.published_body'))
+                                ->success()
+                                ->send();
                         })
                         ->visible(auth()->user()->can('publish_posts')),
                     Action::make('archive')

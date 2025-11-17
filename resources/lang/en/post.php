@@ -52,4 +52,8 @@ return [
     'language' => 'Language',
     'content' => 'Content',
   ],
+  'notifications' => [
+    'published_title' => 'Post Published',
+    'published_body' => 'The post has been published by the admin. You can view it in the posts list.',
+  ],
 ];

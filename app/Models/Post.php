@@ -109,4 +109,9 @@ class Post extends Model
     {
         return $this->hasMany(PostTranslation::class);
     }
+
+    public function written()
+    {
+        return $this->belongsTo(Written::class);
+    }
 }
