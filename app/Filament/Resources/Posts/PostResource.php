@@ -27,8 +27,6 @@ class PostResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'slug';
 
-    protected static ?int $navigationSort = -4;
-
     public static function getNavigationGroup(): ?string
     {
         return __('navigation.navigation_group.content_management');

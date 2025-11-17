@@ -36,8 +36,6 @@ class CompanyView extends Page
 
     protected static ?string $slug = 'company-profile';
 
-    protected static ?int $navigationSort = -3;
-
     public static function getNavigationGroup(): ?string
     {
         return __('navigation.navigation_group.content_management');
