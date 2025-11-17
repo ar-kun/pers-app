@@ -40,8 +40,6 @@ class RoleResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
-    protected static ?int $navigationSort = 99;
-
     public static function form(Schema $schema): Schema
     {
         return $schema

@@ -40,7 +40,7 @@ class UserResource extends Resource
         return __('user.name.plural');
     }
 
-    protected static ?int $navigationSort = 98;
+    protected static ?int $navigationSort = 99;
 
     public static function form(Schema $schema): Schema
     {
