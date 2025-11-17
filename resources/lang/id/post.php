@@ -46,4 +46,9 @@ return [
   'placeholders' => [
     'unpublished' => 'Belum diterbitkan',
   ],
+  'relations' => [
+    'post_translations' => 'Terjemahan Postingan',
+    'language' => 'Bahasa',
+    'content' => 'Konten',
+  ],
 ];

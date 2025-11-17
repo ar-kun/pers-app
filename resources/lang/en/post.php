@@ -46,4 +46,9 @@ return [
   'placeholders' => [
     'unpublished' => 'Unpublished',
   ],
+  'relations' => [
+    'post_translations' => 'Post Translations',
+    'language' => 'Language',
+    'content' => 'Content',
+  ],
 ];
