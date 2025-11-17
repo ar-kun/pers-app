@@ -14,7 +14,7 @@ class ViewUser extends ViewRecord
     {
         return [
             EditAction::make()
-                ->icon('heroicon-o-pencil'),
+                ->icon('heroicon-o-pencil-square'),
         ];
     }
 }

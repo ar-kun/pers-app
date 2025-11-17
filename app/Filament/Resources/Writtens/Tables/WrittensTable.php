@@ -1,0 +1,79 @@
+<?php
+
+namespace App\Filament\Resources\Writtens\Tables;
+
+use App\Models\Status;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
+use Filament\Actions\ForceDeleteBulkAction;
+use Filament\Actions\RestoreBulkAction;
+use Filament\Actions\ViewAction;
+use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\TrashedFilter;
+use Filament\Tables\Table;
+
+class WrittensTable
+{
+    public static function configure(Table $table): Table
+    {
+        return $table
+            ->columns([
+                TextColumn::make('user.name')
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('title')
+                    ->limit(20)
+                    ->searchable(),
+                TextColumn::make('published_at')
+                    ->badge()
+                    ->color(fn($record) => $record->published_at ? 'success' : 'gray')
+                    ->date()
+                    ->placeholder('Belum diterbitkan')
+                    ->sortable(),
+                TextColumn::make('status.name')
+                    ->badge()
+                    ->color(fn($record) => match ($record->status->id) {
+                        \App\Models\Status::DRAFT => 'gray',
+                        \App\Models\Status::PENDING => 'warning',
+                        \App\Models\Status::REVISION_NEEDED => 'danger',
+                        \App\Models\Status::APPROVED => 'info',
+                        \App\Models\Status::PUBLISHED => 'success',
+                        \App\Models\Status::REJECTED => 'danger',
+                        \App\Models\Status::ARCHIVED => 'gray',
+                        default => 'primary',
+                    })
+                    ->sortable(),
+                TextColumn::make('created_at')
+                    ->since()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('updated_at')
+                    ->visible(fn() => auth()->user()?->hasRole('super_admin'))
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('deleted_at')
+                    ->visible(fn() => auth()->user()?->hasRole('super_admin'))
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+            ])
+            ->filters([
+                TrashedFilter::make(),
+            ])
+            ->recordActions([
+                ViewAction::make(),
+                EditAction::make()
+                    ->visible(fn($record) => in_array($record->status_id, [Status::DRAFT, Status::REVISION_NEEDED])),
+            ])
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
+                    ForceDeleteBulkAction::make(),
+                    RestoreBulkAction::make(),
+                ]),
+            ]);
+    }
+}
