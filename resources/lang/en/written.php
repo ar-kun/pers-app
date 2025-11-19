@@ -52,6 +52,7 @@ return [
         'approve' => 'Approve Written',
         'reject' => 'Reject / Request Revision Written',
         'add_another_language' => 'Add Another Language',
+        'download_image' => 'Download Image',
     ],
     'options' => [
         'no' => 'No, Do not add',

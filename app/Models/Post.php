@@ -79,6 +79,7 @@ class Post extends Model
         'category_id',
         'type_id',
         'status_id',
+        'written_id',
         'created_by',
         'updated_by',
         'deleted_by',

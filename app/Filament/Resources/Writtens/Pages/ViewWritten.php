@@ -18,6 +18,7 @@ use Filament\Schemas\Components\Utilities\Get;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 class ViewWritten extends ViewRecord
 {
@@ -34,6 +35,17 @@ class ViewWritten extends ViewRecord
                 ->requiresConfirmation()
                 ->modalWidth('2xl')
                 ->schema([
+                    Forms\Components\FileUpload::make('image')
+                        ->label(__('post.fields.image'))
+                        ->required()
+                        ->image()
+                        ->maxSize(5120)
+                        ->directory('post/post-written-work')
+                        ->visibility('public')
+                        ->getUploadedFileNameForStorageUsing(fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
+                            ->prepend('poster_' . date('U') . '_'))
+                        ->validationAttribute(__('validation.attributes.image')),
+
                     Forms\Components\ToggleButtons::make('add_another_language')
                         ->label(__('written.actions.add_another_language'))
                         ->options([
@@ -85,9 +97,17 @@ class ViewWritten extends ViewRecord
                     DB::transaction(function () use ($record, $data) {
                         $slug = Str::slug($record->title);
 
+                        $originalSlug = $slug;
+                        $counter = 1;
+                        while (Post::where('slug', $slug)->exists()) {
+                            $slug = $originalSlug . '-' . $counter;
+                            $counter++;
+                        }
+
                         $post = Post::create([
+                            'written_id' => $record->id,
                             'slug' => $slug,
-                            'image' => $record->featured_image,
+                            'image' => $data['image'],
                             'category_id' => 1,
                             'type_id' => \App\Models\Type::WRITTEN_WORK,
                             'status_id' => Status::APPROVED,

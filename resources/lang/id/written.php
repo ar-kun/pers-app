@@ -52,6 +52,7 @@ return [
         'approve' => 'Setujui Karya Tulis',
         'reject' => 'Tolak / Minta Revisi Karya Tulis',
         'add_another_language' => 'Tambahkan Bahasa Lain',
+        'download_image' => 'Unduh Gambar',
     ],
     'options' => [
         'no' => 'Tidak, Jangan tambah',
