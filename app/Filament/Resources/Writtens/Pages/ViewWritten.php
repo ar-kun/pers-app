@@ -30,7 +30,7 @@ class ViewWritten extends ViewRecord
                 ->label(__('written.actions.approve'))
                 ->icon('heroicon-o-check-circle')
                 ->color('success')
-                ->visible(fn ($record) => $record->status_id === Status::PENDING)
+                ->visible(fn($record) => $record->status_id === Status::PENDING)
                 ->requiresConfirmation()
                 ->modalWidth('2xl')
                 ->schema([
@@ -45,23 +45,23 @@ class ViewWritten extends ViewRecord
                         ->live(),
 
                     Forms\Components\Select::make('language_id')->label(__('post.fields.language'))
-                        ->options(fn () => Language::pluck('name', 'id')->toArray())
+                        ->options(fn() => Language::pluck('name', 'id')->toArray())
                         ->native(false)
-                        ->required(fn (Get $get) => $get('add_another_language') == 1)
+                        ->required(fn(Get $get) => $get('add_another_language') == 1)
                         ->default(Language::EN)
                         ->disabled()
                         ->dehydrated()
                         ->validationAttribute(__('validation.attributes.language_id'))
-                        ->visible(fn (Get $get) => $get('add_another_language') == 1),
+                        ->visible(fn(Get $get) => $get('add_another_language') == 1),
                     Forms\Components\TextInput::make('title')
                         ->label(__('post.fields.title'))
                         ->placeholder(__('post.fields.title_placeholder'))
-                        ->required(fn (Get $get) => $get('add_another_language') == 1)
+                        ->required(fn(Get $get) => $get('add_another_language') == 1)
                         ->validationAttribute(__('validation.attributes.title'))
-                        ->visible(fn (Get $get) => $get('add_another_language') == 1),
+                        ->visible(fn(Get $get) => $get('add_another_language') == 1),
                     RichEditor::make('content')
                         ->label(__('post.fields.content'))
-                        ->aboveContent(new HtmlString('<p class="text-sm text-gray-500 mb-2">'.__('post.fields.content_help').'</p>'))
+                        ->aboveContent(new HtmlString('<p class="text-sm text-gray-500 mb-2">' . __('post.fields.content_help') . '</p>'))
                         ->placeholder(__('post.fields.content_placeholder'))
                         ->toolbarButtons([
                             ['bold', 'italic', 'underline', 'strike', 'link', 'subscript', 'superscript', 'attachFiles', 'highlight', 'textColor', 'grid'],
@@ -75,11 +75,11 @@ class ViewWritten extends ViewRecord
                             ...TextColor::getDefaults(),
                         ])
                         ->fileAttachmentsDisk('public')
-                        ->fileAttachmentsDirectory('posts/images/'.date('Y/m'))
+                        ->fileAttachmentsDirectory('posts/images/' . date('Y/m'))
                         ->fileAttachmentsVisibility('public')
-                        ->required(fn (Get $get) => $get('add_another_language') == 1)
+                        ->required(fn(Get $get) => $get('add_another_language') == 1)
                         ->validationAttribute(__('validation.attributes.content'))
-                        ->visible(fn (Get $get) => $get('add_another_language') == 1),
+                        ->visible(fn(Get $get) => $get('add_another_language') == 1),
                 ])
                 ->action(function ($record, $data) {
                     DB::transaction(function () use ($record, $data) {
@@ -125,13 +125,13 @@ class ViewWritten extends ViewRecord
                         ->sendToDatabase(User::where('id', $record->user_id)->first())
                         ->send();
                 })
-                ->disabled(fn ($record) => $record->status_id === Status::APPROVED || $record->status_id === Status::REJECTED)
-                ->visible(fn ($record) => auth()->user()->can('review_writtens') && $record->status_id !== Status::REVISION_NEEDED),
+                ->disabled(fn($record) => $record->status_id === Status::APPROVED || $record->status_id === Status::REJECTED || $record->status_id === Status::PUBLISHED)
+                ->visible(fn($record) => auth()->user()->can('review_writtens') && ($record->status_id !== Status::DRAFT && $record->status_id !== Status::REVISION_NEEDED)),
             Action::make('reject')
                 ->label(__('written.actions.reject'))
                 ->icon('heroicon-o-x-circle')
                 ->color('danger')
-                ->visible(fn ($record) => $record->status_id === Status::PENDING)
+                ->visible(fn($record) => $record->status_id === Status::PENDING)
                 ->requiresConfirmation()
                 ->schema([
                     Forms\Components\Select::make('status_id')
@@ -159,12 +159,12 @@ class ViewWritten extends ViewRecord
                         ->sendToDatabase(User::where('id', $record->user_id)->first())
                         ->send();
                 })
-                ->disabled(fn ($record) => $record->status_id === Status::APPROVED || $record->status_id === Status::REJECTED)
-                ->visible(fn ($record) => auth()->user()->can('review_writtens') && $record->status_id !== Status::REVISION_NEEDED),
+                ->disabled(fn($record) => $record->status_id === Status::APPROVED || $record->status_id === Status::REJECTED || $record->status_id === Status::PUBLISHED)
+                ->visible(fn($record) => auth()->user()->can('review_writtens') && ($record->status_id !== Status::DRAFT && $record->status_id !== Status::REVISION_NEEDED)),
             Action::make('submit')
                 ->label(__('written.actions.submit_for_review'))
                 ->icon('heroicon-o-rocket-launch')
-                ->visible(fn ($record) => in_array($record->status_id, [Status::DRAFT, Status::REVISION_NEEDED]) && auth()->user()->id === $record->user_id)
+                ->visible(fn($record) => in_array($record->status_id, [Status::DRAFT, Status::REVISION_NEEDED]) && auth()->user()->id === $record->user_id)
                 ->requiresConfirmation()
                 ->action(function ($record) {
                     $record->status_id = Status::PENDING;
@@ -173,11 +173,11 @@ class ViewWritten extends ViewRecord
             EditAction::make()
                 ->icon('heroicon-o-pencil-square')
                 ->color('warning')
-                ->visible(fn ($record) => in_array($record->status_id, [Status::DRAFT, Status::REVISION_NEEDED]) && auth()->user()->id === $record->user_id),
+                ->visible(fn($record) => in_array($record->status_id, [Status::DRAFT, Status::REVISION_NEEDED]) && auth()->user()->id === $record->user_id),
             DeleteAction::make()
                 ->icon('heroicon-o-trash')
                 ->requiresConfirmation()
-                ->visible(fn ($record) => in_array($record->status_id, [Status::DRAFT, Status::REVISION_NEEDED]) && auth()->user()->id === $record->user_id),
+                ->visible(fn($record) => in_array($record->status_id, [Status::DRAFT, Status::REVISION_NEEDED]) && auth()->user()->id === $record->user_id),
         ];
     }
 
