@@ -17,11 +17,19 @@ class LanguageSeeder extends Seeder
                 'id' => 1,
                 'name' => 'English',
                 'code' => 'en',
+                'created_at' => now(),
+                'updated_at' => now(),
+                'created_by' => 1,
+                'updated_by' => 1,
             ],
             [
                 'id' => 2,
                 'name' => 'Indonesian',
                 'code' => 'id',
+                'created_at' => now(),
+                'updated_at' => now(),
+                'created_by' => 1,
+                'updated_by' => 1,
             ],
         ]);
     }

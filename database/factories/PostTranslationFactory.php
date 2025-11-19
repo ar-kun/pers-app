@@ -18,7 +18,7 @@ class PostTranslationFactory extends Factory
     {
         return [
             'post_id' => \App\Models\Post::whereDoesntHave('postTranslations')->inRandomOrder()->first()?->id ?? \App\Models\Post::factory(),
-            'language_id' => \App\Models\Language::where('code', \App\Models\Language::ENGLISH)->first()->id ?? \App\Models\Language::factory(),
+            'language_id' => \App\Models\Language::where('code', \App\Models\Language::INDONESIAN)->first()->id ?? \App\Models\Language::factory(),
             'title' => $this->faker->sentence(),
             'content' => $this->faker->paragraphs(3, true),
         ];

@@ -31,6 +31,20 @@ class Status extends Model
 {
     use HasFactory, SoftDeletes, Userstamps;
 
+    public const DRAFT = 1;
+
+    public const PENDING = 2;
+
+    public const REVISION_NEEDED = 3;
+
+    public const APPROVED = 4;
+
+    public const PUBLISHED = 5;
+
+    public const REJECTED = 6;
+
+    public const ARCHIVED = 7;
+
     protected $table = 'statuses';
 
     protected $casts = [

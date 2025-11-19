@@ -35,6 +35,7 @@ class ManagePanelProvider extends PanelProvider
             // ->topNavigation()
             // ->topbar(false)
             ->sidebarCollapsibleOnDesktop()
+            ->databaseNotifications()
             ->colors([
                 'primary' => Color::Blue,
             ])
@@ -60,7 +61,8 @@ class ManagePanelProvider extends PanelProvider
                 DispatchServingFilamentEvent::class,
             ])
             ->plugins([
-                FilamentShieldPlugin::make(),
+                FilamentShieldPlugin::make()
+                    ->localizePermissionLabels(),
             ])
             ->authMiddleware([
                 Authenticate::class,

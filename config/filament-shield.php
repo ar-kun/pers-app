@@ -154,7 +154,7 @@ return [
     */
 
     'localization' => [
-        'enabled' => false,
+        'enabled' => true,
         'key' => 'filament-shield::filament-shield',
     ],
 
@@ -242,6 +242,9 @@ return [
         'Create Mission' => 'Create:Mission',
         'Update Mission' => 'Update:Mission',
         'Delete Mission' => 'Delete:Mission',
+        'Publish Posts' => 'Publish:Posts',
+        'Archive Posts' => 'Archive:Posts',
+        'Review Writtens' => 'Review:Writtens',
     ],
 
     /*

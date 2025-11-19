@@ -36,11 +36,9 @@ class CompanyView extends Page
 
     protected static ?string $slug = 'company-profile';
 
-    protected static ?int $navigationSort = -3;
-
     public static function getNavigationGroup(): ?string
     {
-        return __('navigation.navigation_group.profile');
+        return __('navigation.navigation_group.content_management');
     }
 
     public static function getNavigationLabel(): string
@@ -86,7 +84,7 @@ class CompanyView extends Page
     {
         return Action::make('editVision')
             ->label(__('company_profile.buttons.vision.edit'))
-            ->icon('heroicon-o-pencil')
+            ->icon('heroicon-o-pencil-square')
             ->color('warning')
             ->modalHeading(__('company_profile.buttons.vision.edit'))
             ->modalWidth('2xl')
@@ -159,7 +157,7 @@ class CompanyView extends Page
     {
         return Action::make('editMission')
             ->label(__('company_profile.buttons.mission.edit'))
-            ->icon('heroicon-o-pencil')
+            ->icon('heroicon-o-pencil-square')
             ->color('warning')
             ->modalHeading(__('company_profile.buttons.mission.edit'))
             ->modalWidth('2xl')

@@ -53,6 +53,12 @@ class Written extends Model
         'featured_image',
         'published_at',
         'status_id',
+        'author_name',
+        'pseudonym',
+        'institution',
+        'instagram_author',
+        'twitter_author',
+        'linkedin_author',
         'created_by',
         'updated_by',
         'deleted_by',
@@ -66,5 +72,10 @@ class Written extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function posts()
+    {
+        return $this->hasMany(Post::class);
     }
 }

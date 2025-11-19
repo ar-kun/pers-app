@@ -1,0 +1,41 @@
+<?php
+
+return [
+    'name' => [
+        'singular' => 'Member of UPM',
+        'plural' => 'Members of UPM',
+        'navigation' => 'Members of UPM',
+    ],
+    'field' => [
+        'name' => 'Name',
+        'email' => 'Email Address',
+        'phone' => 'Phone Number',
+        'date_of_birth' => 'Date of Birth',
+        'position' => 'Position',
+        'department' => 'Department',
+        'is_active' => 'Active Status',
+        'social_instagram' => 'Instagram',
+        'social_twitter' => 'Twitter',
+        'social_linkedin' => 'LinkedIn',
+        'bio' => 'Biography',
+        'bio_en' => 'Biography (English)',
+        'photo' => 'Photo',
+        'active' => 'Active',
+        'inactive' => 'Inactive',
+    ],
+    'column' => [
+        'name' => 'Name',
+        'email' => 'Email Address',
+        'phone' => 'Phone Number',
+        'date_of_birth' => 'Date of Birth',
+        'position' => 'Position',
+        'department' => 'Department',
+        'is_active' => 'Active Status',
+        'social_instagram' => 'Instagram',
+        'social_twitter' => 'Twitter',
+        'social_linkedin' => 'LinkedIn',
+        'bio' => 'Biography',
+        'bio_en' => 'Biography (English)',
+        'photo' => 'Photo',
+    ],
+];
