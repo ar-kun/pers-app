@@ -108,7 +108,7 @@ class ViewWritten extends ViewRecord
                             'written_id' => $record->id,
                             'slug' => $slug,
                             'image' => $data['image'],
-                            'category_id' => 1,
+                            'category_id' => \App\Models\Category::KARYA_TULIS,
                             'type_id' => \App\Models\Type::WRITTEN_WORK,
                             'status_id' => Status::APPROVED,
                             'published_at' => null,

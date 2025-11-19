@@ -31,7 +31,6 @@ class DevelopmentSeeder extends Seeder
             VisionSeeder::class,
             MissionSeeder::class,
 
-            CategorySeeder::class,
             PostSeeder::class,
             PostTranslationSeeder::class,
             WrittenSeeder::class,

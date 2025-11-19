@@ -31,6 +31,12 @@ class Category extends Model
 {
     use HasFactory, SoftDeletes, Userstamps;
 
+    public const INTERNAL = 1;
+    public const MITRA_MEDIA = 2;
+    public const ORGANISASI = 3;
+    public const UNIVERSITAS = 4;
+    public const KARYA_TULIS = 5;
+
     protected $table = 'categories';
 
     protected $casts = [
