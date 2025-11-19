@@ -26,8 +26,6 @@ class WrittenResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'title';
 
-    protected static ?int $navigationSort = -5;
-
     public static function getNavigationGroup(): ?string
     {
         return __('navigation.navigation_group.content_management');
