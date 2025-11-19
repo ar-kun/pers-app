@@ -5,6 +5,53 @@
 @source '../../../../vendor/bezhansalleh/filament-language-switch/resources/views/**/*.blade.php';
 
 @layer components {
+    /* Top bar */
+    .fi-topbar {
+        @apply bg-[#2F4D65] dark:bg-[#27282b];
+    }
+    /*  Side bar */
+    .fi-sidebar-nav {
+        @apply bg-[#2F4D65] dark:bg-[#27282b];
+    }
+    .fi-sidebar-nav-groups {
+        @apply gap-3;
+    }
+    /* .fi-sidebar-item-btn {
+        @apply hover:!bg-transparent;
+    } */
+    .fi-sidebar-item-label {
+        @apply text-white;
+    }
+    .fi-global-search .fi-input-wrp {
+        @apply bg-transparent border border-white/30;
+    }
+    /* Notification Icon Button */
+    .fi-topbar button[aria-label*="notif" i],
+    .fi-topbar button[aria-label*="notification" i] {
+        @apply bg-white/10 hover:bg-white/20 border-white/20;
+        @apply text-white transition-all duration-300;
+        @apply rounded-lg w-10 h-10 flex items-center justify-center;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+    /* .fi-topbar .fi-icon-btn:hover, */
+    .fi-topbar button[aria-label*="notif" i]:hover,
+    .fi-topbar button[aria-label*="notification" i]:hover {
+        @apply scale-105 shadow-lg;
+        box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+    }
+    .fi-topbar .fi-icon-btn svg {
+        @apply text-white w-5 h-5;
+    }
+    /* Notification Badge */
+    .fi-topbar .fi-icon-btn-badge {
+        @apply bg-red-500 text-white;
+        @apply shadow-lg;
+        box-shadow: 0 0 10px rgba(239, 68, 68, 0.6);
+        -webkit-animation: pulse-notification 2s ease-in-out infinite;
+        animation: pulse-notification 2s ease-in-out infinite;
+    }
+
     /* Modern Company Profile Styles */
     .company-profile-container {
         @apply space-y-8;
@@ -662,4 +709,16 @@
     .company-empty-description {
         @apply text-gray-600 dark:text-gray-400 text-lg leading-relaxed;
     }
+}
+
+.language-switch-trigger {
+    @apply bg-white/10 hover:bg-white/20 border-white/20;
+    @apply text-white transition-all duration-300;
+    @apply rounded-lg w-10 h-10 flex items-center justify-center;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.language-switch-trigger {
+    @apply scale-105 shadow-lg;
 }

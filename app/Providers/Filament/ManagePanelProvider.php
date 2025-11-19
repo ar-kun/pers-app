@@ -32,8 +32,6 @@ class ManagePanelProvider extends PanelProvider
             ->id('manage')
             ->path('manage')
             ->login()
-            // ->topNavigation()
-            // ->topbar(false)
             ->sidebarCollapsibleOnDesktop()
             ->databaseNotifications()
             ->colors([
