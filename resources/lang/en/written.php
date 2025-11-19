@@ -40,7 +40,7 @@ return [
             'Name' => 'Full Name',
             'Pseudonym' => 'Pseudonym / Pen Name',
             'social_media_helpertext' => 'e.g.: https://instagram.com/username',
-        ]
+        ],
     ],
     'tabs' => [
         'your_writtens' => 'Your Writtens',

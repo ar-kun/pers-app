@@ -40,7 +40,7 @@ return [
             'Name' => 'Nama Lengkap',
             'Pseudonym' => 'Pseudonim / Nama Pena',
             'social_media_helpertext' => 'contoh: https://instagram.com/username',
-        ]
+        ],
     ],
     'tabs' => [
         'your_writtens' => 'Karya Tulis Anda',

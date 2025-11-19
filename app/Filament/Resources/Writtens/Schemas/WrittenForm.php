@@ -9,11 +9,11 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\ToggleButtons;
 use Filament\Schemas\Components\Fieldset;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\HtmlString;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
-use Filament\Schemas\Components\Utilities\Get;
 
 class WrittenForm
 {
@@ -33,9 +33,9 @@ class WrittenForm
                             ->afterStateHydrated(function ($component, $state) {
                                 $record = $component->getLivewire()->record;
                                 if ($record) {
-                                    if (!empty($record->author_name)) {
+                                    if (! empty($record->author_name)) {
                                         $component->state(0);
-                                    } elseif (!empty($record->pseudonym)) {
+                                    } elseif (! empty($record->pseudonym)) {
                                         $component->state(1);
                                     }
                                 }
@@ -48,12 +48,13 @@ class WrittenForm
                             ->placeholder(__('written.columns.author_information.author_name_placeholder'))
                             ->required()
                             ->validationAttribute(__('validation.attributes.author_name'))
-                            ->visible(fn(Get $get) => $get('name_or_pseudonym') == 0)
+                            ->visible(fn (Get $get) => $get('name_or_pseudonym') == 0)
                             ->default(function () {
                                 $user = Auth::user();
                                 if ($user && $user->hasRole('user')) {
                                     return $user->name;
                                 }
+
                                 return null;
                             })
                             ->afterStateHydrated(function ($component, $state) {
@@ -62,7 +63,7 @@ class WrittenForm
                                     $component->state($user->name);
                                 }
                             })
-                            ->disabled(fn() => Auth::user()?->hasRole('user'))
+                            ->disabled(fn () => Auth::user()?->hasRole('user'))
                             ->dehydrated()
                             ->columnSpan(2),
                         TextInput::make('pseudonym')
@@ -70,7 +71,7 @@ class WrittenForm
                             ->required()
                             ->placeholder(__('written.columns.author_information.pseudonym_placeholder'))
                             ->validationAttribute(__('validation.attributes.pseudonym'))
-                            ->visible(fn(Get $get) => $get('name_or_pseudonym') == 1)
+                            ->visible(fn (Get $get) => $get('name_or_pseudonym') == 1)
                             ->columnSpan(2),
                         TextInput::make('institution')
                             ->label(__('written.columns.author_information.institution'))
@@ -107,13 +108,13 @@ class WrittenForm
                             ->visibility('public')
                             ->image()
                             ->directory('writtens/featured-images')
-                            ->getUploadedFileNameForStorageUsing(fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
-                                ->prepend('poster_' . date('U') . '_'))
+                            ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
+                                ->prepend('poster_'.date('U').'_'))
                             ->columnSpanFull()
                             ->validationAttribute(__('validation.attributes.image')),
                         RichEditor::make('content')
                             ->label(__('post.fields.content'))
-                            ->aboveContent(new HtmlString('<p class="text-sm text-gray-500 mb-2">' . __('post.fields.content_help') . '</p>'))
+                            ->aboveContent(new HtmlString('<p class="text-sm text-gray-500 mb-2">'.__('post.fields.content_help').'</p>'))
                             ->placeholder(__('post.fields.content_placeholder'))
                             ->toolbarButtons([
                                 ['bold', 'italic', 'underline', 'strike', 'link', 'subscript', 'superscript', 'attachFiles', 'highlight', 'textColor', 'grid'],
@@ -127,7 +128,7 @@ class WrittenForm
                                 ...TextColor::getDefaults(),
                             ])
                             ->fileAttachmentsDisk('public')
-                            ->fileAttachmentsDirectory('writtens/images/' . date('Y/m'))
+                            ->fileAttachmentsDirectory('writtens/images/'.date('Y/m'))
                             ->fileAttachmentsVisibility('public')
                             ->required()
                             ->validationAttribute(__('validation.attributes.content')),
