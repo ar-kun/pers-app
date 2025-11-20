@@ -23,6 +23,8 @@ class WrittenFactory extends Factory
             'featured_image' => $this->faker->optional()->imageUrl(),
             'published_at' => $this->faker->optional()->date(),
             'status_id' => \App\Models\Status::inRandomOrder()->first()->id ?? \App\Models\Status::factory(),
+            'created_by' => \App\Models\User::inRandomOrder()->first()->id ?? \App\Models\User::factory(),
+            'updated_by' => \App\Models\User::inRandomOrder()->first()->id ?? \App\Models\User::factory(),
         ];
     }
 }

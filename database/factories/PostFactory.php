@@ -24,6 +24,8 @@ class PostFactory extends Factory
             'category_id' => \App\Models\Category::inRandomOrder()->first()->id ?? \App\Models\Category::factory(),
             'type_id' => \App\Models\Type::inRandomOrder()->first()->id ?? \App\Models\Type::factory(),
             'status_id' => \App\Models\Status::whereIn('id', [Status::APPROVED, Status::PUBLISHED, Status::ARCHIVED, Status::PENDING])->inRandomOrder()->first()->id ?? \App\Models\Status::factory(),
+            'created_by' => \App\Models\User::inRandomOrder()->first()->id ?? \App\Models\User::factory(),
+            'updated_by' => \App\Models\User::inRandomOrder()->first()->id ?? \App\Models\User::factory(),
         ];
     }
 }

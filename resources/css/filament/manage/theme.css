@@ -5,9 +5,12 @@
 @source '../../../../vendor/bezhansalleh/filament-language-switch/resources/views/**/*.blade.php';
 
 @layer components {
+    .fi-panel-manage {
+        @apply bg-[#fefefd];
+    }
     /* Top bar */
     .fi-topbar {
-        @apply bg-[#2F4D65] dark:bg-[#27282b];
+        @apply bg-[#2F4D65] dark:bg-[#27282b] border-b border-white/20 shadow-md;
     }
     /*  Side bar */
     .fi-sidebar-nav {
@@ -16,14 +19,26 @@
     .fi-sidebar-nav-groups {
         @apply gap-3;
     }
-    /* .fi-sidebar-item-btn {
-        @apply hover:!bg-transparent;
-    } */
     .fi-sidebar-item-label {
         @apply text-white;
     }
     .fi-global-search .fi-input-wrp {
         @apply bg-transparent border border-white/30;
+    }
+    .fi-global-search .fi-input-wrp .fi-input-wrp-content-ctn .fi-input {
+        @apply text-white placeholder:text-white/70;
+    }
+    .fi-sidebar-nav-groups .fi-sidebar-group-btn .fi-sidebar-group-label {
+        @apply text-white/70;
+    }
+    .fi-sidebar-group-items .fi-sidebar-item .fi-sidebar-item-btn {
+        background-color: unset;
+        @apply hover:bg-white/20 border-white/20 focus-visible:bg-blue-50 dark:hover:bg-blue-900/20 dark:focus-visible:bg-blue-900/20 
+           rounded-xl transition-all duration-300 transform hover:scale-105 hover:shadow-md;
+    }
+    .fi-sidebar-group-items .fi-sidebar-item.fi-active .fi-sidebar-item-btn {
+        @apply bg-white/20 border-white/20 
+           rounded-xl transition-all duration-300 shadow-md *:text-white ease-in-out;
     }
     /* Notification Icon Button */
     .fi-topbar button[aria-label*="notif" i],
