@@ -737,3 +737,22 @@
 .language-switch-trigger {
     @apply scale-105 shadow-lg;
 }
+
+/* header top bar */
+.site-header__brand {
+    @apply flex items-center space-x-3;
+}
+.site-header__logo {
+    @apply w-10 h-10 rounded-xl flex items-center justify-center;
+}
+
+.site-header__content {
+    @apply flex flex-col -space-y-0.5;
+}
+.site-header__title {
+    @apply text-sm text-slate-200 dark:text-blue-200 transition-colors font-semibold;
+}
+
+.site-header__subtitle {
+    @apply text-xs text-slate-300 dark:text-blue-400 transition-colors italic;
+}

@@ -34,6 +34,8 @@ class ManagePanelProvider extends PanelProvider
             ->login()
             ->sidebarCollapsibleOnDesktop()
             ->databaseNotifications()
+            ->brandLogo(fn () => view('filament.partials.logo'))
+            ->favicon(asset('assets/images/logo-ummi.png'))
             ->colors([
                 'primary' => Color::Blue,
             ])
