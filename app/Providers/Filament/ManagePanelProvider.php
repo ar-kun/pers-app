@@ -36,6 +36,9 @@ class ManagePanelProvider extends PanelProvider
             ->databaseNotifications()
             ->brandLogo(fn () => view('filament.partials.logo'))
             ->favicon(asset('assets/images/logo-ummi.png'))
+            ->passwordReset()
+            ->registration()
+            ->emailVerification()
             ->colors([
                 'primary' => Color::Blue,
             ])

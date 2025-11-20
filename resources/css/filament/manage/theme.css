@@ -6,7 +6,7 @@
 
 @layer components {
     .fi-panel-manage {
-        @apply bg-[#fefefd];
+        @apply bg-[#fefefd] dark:bg-[#161618];
     }
     /* Top bar */
     .fi-topbar {
