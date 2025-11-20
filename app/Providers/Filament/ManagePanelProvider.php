@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Auth\EmailVerification\EmailVerificationPrompt;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -38,7 +39,7 @@ class ManagePanelProvider extends PanelProvider
             ->favicon(asset('assets/images/logo-ummi.png'))
             ->passwordReset()
             ->registration()
-            ->emailVerification()
+            ->emailVerification(EmailVerificationPrompt::class)
             ->colors([
                 'primary' => Color::Blue,
             ])
