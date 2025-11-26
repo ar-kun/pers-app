@@ -88,13 +88,37 @@
                 transform: translateX(-50%);
             }
         }
+
+        /* Scroll Styles */
+        .left-section-scroll {
+            max-height: 100vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .left-section-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .left-section-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .left-section-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        .left-section-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
     </style>
 
     <div class="login-container">
         <div class="min-h-screen flex">
             <!-- Left Section - Password Reset Request Card -->
-            <div class="flex-1 flex items-center justify-center p-4 md:p-8">
-                <div class="max-w-md w-full smooth-fade">
+            <div class="flex-1 left-section-scroll p-4 md:p-8">
+                <div class="max-w-md w-full mx-auto smooth-fade py-8">
                     <!-- Logo -->
                     <div class="text-center mb-6">
                         <div class="w-16 h-16 bg-sky-500 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
@@ -133,7 +157,7 @@
             </div>
 
             <!-- Right Section - Visual -->
-            <div class="hidden lg:flex flex-1 sky-gradient wave-bg items-center justify-center p-8 relative">
+            <div class="hidden lg:flex flex-1 sky-gradient wave-bg items-center justify-center p-8 relative sticky top-0 h-screen">
                 <div class="text-center text-white max-w-lg relative z-10">
                     <!-- Main Visual -->
                     <div class="mb-8 relative">

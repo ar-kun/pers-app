@@ -90,9 +90,27 @@
         }
 
         /* Email Verification Specific Styles */
-        .verification-content {
-            max-height: 600px;
+        .left-section-scroll {
+            max-height: 100vh;
             overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .left-section-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .left-section-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .left-section-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        .left-section-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
         }
 
         .info-box {
@@ -222,8 +240,8 @@
         <div class="login-container">
             <div class="min-h-screen flex">
                 <!-- Left Section - Email Verification Card -->
-                <div class="flex-1 flex items-center justify-center p-4 md:p-8">
-                    <div class="max-w-md w-full smooth-fade">
+                <div class="flex-1 left-section-scroll p-4 md:p-8">
+                    <div class="max-w-md w-full mx-auto smooth-fade py-8">
                         <!-- Logo -->
                         <div class="text-center mb-6">
                             <div class="w-16 h-16 bg-sky-500 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
@@ -290,6 +308,17 @@
                                         </div>
                                     </div>
                                 </div>
+                                
+                                <!-- Logout Button -->
+                                <div class="pt-2">
+                                    <form method="POST" action="{{ filament()->getLogoutUrl() }}">
+                                        @csrf
+                                        <button type="submit" class="w-full bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-semibold py-2.5 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2">
+                                            <i class="fas fa-sign-out-alt"></i>
+                                            <span>Keluar dari Akun</span>
+                                        </button>
+                                    </form>
+                                </div>
 
                                 <!-- Tips -->
                                 <div>
@@ -323,7 +352,7 @@
                 </div>
 
                 <!-- Right Section - Visual -->
-                <div class="hidden lg:flex flex-1 sky-gradient wave-bg items-center justify-center p-8 relative">
+                <div class="hidden lg:flex flex-1 sky-gradient wave-bg items-center justify-center p-8 relative sticky top-0 h-screen">
                     <div class="text-center text-white max-w-lg relative z-10">
                         <!-- Main Visual -->
                         <div class="mb-8 relative">
