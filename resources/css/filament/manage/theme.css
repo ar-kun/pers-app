@@ -6,15 +6,15 @@
 
 @layer components {
     .fi-panel-manage {
-        @apply bg-[#fefefd] dark:bg-[#161618];
+        @apply bg-[#e0f2fe] dark:bg-[#161618];
     }
     /* Top bar */
     .fi-topbar {
-        @apply bg-[#2F4D65] dark:bg-[#27282b] border-b border-white/20 shadow-md;
+        @apply bg-[#36454F] dark:bg-[#27282b] border-b border-white/20 shadow-md;
     }
     /*  Side bar */
     .fi-sidebar-nav {
-        @apply bg-[#2F4D65] dark:bg-[#27282b];
+        @apply bg-[#36454F] dark:bg-[#27282b];
     }
     .fi-sidebar-nav-groups {
         @apply gap-3;
@@ -1169,3 +1169,160 @@
         @apply flex-col;
     }
 }
+
+/* auth style start */
+/* Override Filament container */
+.fi-simple-page {
+    max-width: 100% !important;
+    padding: 0 !important;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+}
+
+.login-container {
+    position: fixed;
+    inset: 0;
+    background-color: #e0f2fe;
+    background-image: radial-gradient(
+            circle at 25% 25%,
+            rgba(14, 165, 233, 0.1) 0%,
+            transparent 50%
+        ),
+        radial-gradient(
+            circle at 75% 75%,
+            rgba(14, 165, 233, 0.08) 0%,
+            transparent 50%
+        );
+}
+
+.smooth-fade {
+    -webkit-animation: smoothFade 0.7s ease-out;
+    animation: smoothFade 0.7s ease-out;
+}
+
+@-webkit-keyframes smoothFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes smoothFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.sky-gradient {
+    background: linear-gradient(135deg, #36454f 0%, #36454f 100%);
+}
+
+.card-hover {
+    transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px rgba(14, 165, 233, 0.15);
+}
+
+.float-animation {
+    -webkit-animation: floating 3s ease-in-out infinite;
+    animation: floating 3s ease-in-out infinite;
+}
+
+@-webkit-keyframes floating {
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes floating {
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.wave-bg {
+    position: relative;
+    overflow: hidden;
+}
+
+.wave-bg::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0.1) 0%,
+        rgba(255, 255, 255, 0.2) 50%,
+        rgba(255, 255, 255, 0.1) 100%
+    );
+    -webkit-animation: wave 10s linear infinite;
+    animation: wave 10s linear infinite;
+}
+
+@-webkit-keyframes wave {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes wave {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* Scroll Styles */
+.left-section-scroll {
+    max-height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.left-section-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.left-section-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.left-section-scroll::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+.left-section-scroll::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+/* end style auth */
