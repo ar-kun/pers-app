@@ -2,6 +2,11 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Auth\EmailVerification\EmailVerificationPrompt;
+use App\Filament\Pages\Auth\Login;
+use App\Filament\Pages\Auth\PasswordReset\RequestPasswordReset;
+use App\Filament\Pages\Auth\PasswordReset\ResetPassword;
+use App\Filament\Pages\Auth\Register;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -31,11 +36,14 @@ class ManagePanelProvider extends PanelProvider
             ->default()
             ->id('manage')
             ->path('manage')
-            ->login()
-            // ->topNavigation()
-            // ->topbar(false)
+            ->login(Login::class)
             ->sidebarCollapsibleOnDesktop()
             ->databaseNotifications()
+            ->brandLogo(fn() => view('filament.partials.logo'))
+            ->favicon(asset('assets/images/logo-ummi.png'))
+            ->passwordReset(RequestPasswordReset::class, ResetPassword::class)
+            ->registration(Register::class)
+            ->emailVerification(EmailVerificationPrompt::class)
             ->colors([
                 'primary' => Color::Blue,
             ])

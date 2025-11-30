@@ -26,6 +26,12 @@ class WrittenResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'title';
 
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery()
+            ->where('user_id', auth()->id());
+    }
+
     public static function getNavigationGroup(): ?string
     {
         return __('navigation.navigation_group.content_management');

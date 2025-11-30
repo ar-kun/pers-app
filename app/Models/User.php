@@ -6,13 +6,14 @@ namespace App\Models;
 
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Mattiverse\Userstamps\Traits\Userstamps;
 use Spatie\Permission\Traits\HasRoles;
 
-class User extends Authenticatable implements FilamentUser
+class User extends Authenticatable implements FilamentUser, MustVerifyEmail
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, HasRoles, Notifiable, Userstamps;
@@ -54,16 +55,18 @@ class User extends Authenticatable implements FilamentUser
     public function canAccessPanel(Panel $panel): bool
     {
         $verify = $this->hasVerifiedEmail();
-        if (! $verify) {
+        if (! $verify && ! session()->has('email_verification_notified')) {
             \Filament\Notifications\Notification::make()
                 ->title('Akun belum diverifikasi')
                 ->body('Silakan verifikasi email Anda sebelum masuk.')
                 ->danger()
                 ->persistent()
                 ->send();
+
+            session()->put('email_verification_notified', true);
         }
 
-        return $verify;
+        return true;
     }
 
     public function canImpersonate()
