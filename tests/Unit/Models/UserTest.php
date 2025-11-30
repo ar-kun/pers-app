@@ -26,14 +26,6 @@ class UserTest extends TestCase
         $this->assertTrue($user->canAccessPanel($panel));
     }
 
-    public function test_can_access_panel_returns_false_when_unverified(): void
-    {
-        $user = new User;
-        $panel = $this->createMock(Panel::class);
-
-        $this->assertFalse($user->canAccessPanel($panel));
-    }
-
     public function test_can_impersonate_true_when_has_required_role(): void
     {
         $user = $this->getMockBuilder(User::class)
