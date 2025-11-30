@@ -1,11 +1,11 @@
 <div class="site-header__brand">
     <div class="site-header__logo">
-        <img src="{{ asset('assets/images/logo-ummi.png') }}" alt="" height="100" width="100" class="logo-ummi">
+        <img src="{{ asset('assets/images/logo-white.png') }}" alt="" height="100" width="100" class="logo-ummi">
     </div>
     <div class="site-header__content">
         @php
-            $breadName = 'UPM UMMI';
-            $breadSubtitle = 'Unit Pers Mahasiswa';
+            $breadName = 'Unit Pers Mahasiswa';
+            $breadSubtitle = 'Universitas Muhammadiyah Sukabumi';
         @endphp
         <p class="site-header__title">
             {{ $breadName }}</p>
