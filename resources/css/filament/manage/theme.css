@@ -1,5 +1,6 @@
 @import "../../../../vendor/filament/filament/resources/css/theme.css";
-
+@source '../../../../resources/views/components/**/*';
+@source '../../../../resources/views/**/*';
 @source '../../../../app/Filament/**/*';
 @source '../../../../resources/views/filament/**/*';
 @source '../../../../vendor/bezhansalleh/filament-language-switch/resources/views/**/*.blade.php';
@@ -757,229 +758,106 @@
     @apply text-xs text-slate-300 dark:text-blue-400 transition-colors italic;
 }
 
-/* Email Verification Page Styles */
-.email-verification-container {
-    @apply max-w-3xl mx-auto py-8 px-4 space-y-8;
+/* Email Verification Styles - Used Classes Only */
+.verification-content {
+    @apply space-y-6;
 }
 
-/* Animated Email Icon */
-.email-verification-icon-wrapper {
-    @apply flex justify-center mb-8;
+.info-box {
+    @apply bg-blue-50 border border-blue-200 rounded-xl p-4 space-y-3 flex items-center flex-col;
 }
 
-.email-icon-pulse {
-    @apply relative w-32 h-32 flex items-center justify-center;
-    -webkit-animation: pulseGlow 3s ease-in-out infinite;
-    animation: pulseGlow 3s ease-in-out infinite;
+.info-box-dark {
+    @apply bg-blue-900/20 border-blue-700/50;
 }
 
-.email-icon {
-    @apply w-full h-full text-primary-500 dark:text-primary-400;
-    -webkit-filter: drop-shadow(0 10px 20px rgba(59, 130, 246, 0.3));
-    filter: drop-shadow(0 10px 20px rgba(59, 130, 246, 0.3));
+.email-badge {
+    @apply inline-flex items-center gap-2 px-4 py-2 bg-white rounded-lg border-2 border-blue-400 font-semibold text-gray-900;
 }
 
-.email-envelope-animation {
-    @apply absolute inset-0 flex items-center justify-center;
-    -webkit-animation: bounce 2s ease-in-out infinite;
-    animation: bounce 2s ease-in-out infinite;
+.email-badge-dark {
+    @apply bg-gray-700 border-blue-500 text-white;
 }
 
-.envelope-check {
-    @apply w-12 h-12 text-green-500 bg-white dark:bg-gray-900 rounded-full p-2;
-    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4);
+/* Steps Container */
+.steps-container {
+    @apply flex items-center justify-center py-6 gap-2;
 }
 
-/* Title Section */
-.email-verification-title {
-    @apply text-center space-y-2 mb-8;
-}
-
-.verification-main-title {
-    @apply text-3xl lg:text-4xl font-extrabold text-gray-900 dark:text-white;
-    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.verification-subtitle {
-    @apply text-gray-600 dark:text-gray-400 text-lg;
-}
-
-/* Message Card */
-.email-verification-message-card {
-    @apply bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-2xl shadow-lg border border-blue-200 dark:border-blue-700/50 p-6 lg:p-8;
-    -webkit-animation: slideInUp 0.6s ease-out;
-    animation: slideInUp 0.6s ease-out;
-}
-
-.message-card-content {
-    @apply flex gap-4 items-start;
-}
-
-.message-icon-wrapper {
-    @apply shrink-0 w-12 h-12 rounded-xl bg-blue-500 dark:bg-blue-600 flex items-center justify-center shadow-lg;
-    -webkit-animation: rotateIn 0.8s ease-out;
-    animation: rotateIn 0.8s ease-out;
-}
-
-.message-icon {
-    @apply w-6 h-6 text-white;
-}
-
-.message-text-wrapper {
-    @apply flex-1 space-y-4;
-}
-
-.message-text {
-    @apply text-gray-700 dark:text-gray-300 text-base leading-relaxed;
-}
-
-.email-address-badge {
-    @apply inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white dark:bg-gray-800 border-2 border-blue-300 dark:border-blue-600 shadow-md;
-    -webkit-animation: scaleIn 0.5s ease-out 0.3s both;
-    animation: scaleIn 0.5s ease-out 0.3s both;
-}
-
-.email-badge-icon {
-    @apply w-5 h-5 text-blue-600 dark:text-blue-400;
-}
-
-.email-address-text {
-    @apply font-semibold text-gray-900 dark:text-white text-sm lg:text-base break-all;
-}
-
-.message-instruction {
-    @apply text-gray-600 dark:text-gray-400 text-sm leading-relaxed;
-}
-
-/* Progress Steps */
-.verification-steps-wrapper {
-    @apply flex items-center justify-center gap-4 px-4 py-6;
-}
-
-.verification-step {
+.step {
     @apply flex flex-col items-center gap-2;
 }
 
-.step-icon-wrapper {
-    @apply w-12 h-12 rounded-full flex items-center justify-center border-2 transition-all duration-300;
+.step-circle {
+    @apply w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg transition-all duration-300;
 }
 
-.verification-step.completed .step-icon-wrapper {
-    @apply bg-green-500 border-green-500 shadow-lg;
+.step-completed {
+    @apply bg-green-500 text-white shadow-lg;
     box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4);
 }
 
-.verification-step.active .step-icon-wrapper {
-    @apply bg-blue-500 border-blue-500 shadow-lg;
+.step-active {
+    @apply bg-blue-500 text-white shadow-lg;
     box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
     -webkit-animation: pulse 2s ease-in-out infinite;
     animation: pulse 2s ease-in-out infinite;
 }
 
-.verification-step:not(.completed):not(.active) .step-icon-wrapper {
-    @apply bg-gray-200 dark:bg-gray-700 border-gray-300 dark:border-gray-600;
+.step-pending {
+    @apply bg-gray-200 text-gray-600 border-2 border-gray-300;
 }
 
-.step-icon {
-    @apply w-6 h-6 text-white;
+.step-pending-dark {
+    @apply bg-gray-700 text-gray-400 border-gray-600;
 }
 
-.step-number {
-    @apply text-white dark:text-gray-400 font-bold text-lg;
+.step-line {
+    @apply h-0.5 w-8 lg:w-16 bg-gray-300 transition-all duration-300;
 }
 
-.step-label {
-    @apply text-sm font-medium text-gray-700 dark:text-gray-300;
+.step-line-dark {
+    @apply bg-gray-600;
 }
 
-.verification-step.completed .step-label,
-.verification-step.active .step-label {
-    @apply text-gray-900 dark:text-white font-semibold;
-}
-
-.step-connector {
-    @apply h-0.5 w-16 lg:w-24 bg-gray-300 dark:bg-gray-600 transition-all duration-500;
-}
-
-.step-connector.active {
+.step-line-active {
     @apply bg-gradient-to-r from-green-500 to-blue-500;
     -webkit-animation: progressLine 2s ease-in-out infinite;
     animation: progressLine 2s ease-in-out infinite;
 }
 
 /* Resend Section */
-.email-resend-section {
-    @apply mt-8;
+.resend-section {
+    @apply bg-amber-50 border border-amber-200 rounded-xl p-4;
 }
 
-.resend-card {
-    @apply bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 p-6 flex flex-col lg:flex-row items-center justify-between gap-4;
-    -webkit-animation: fadeInUp 0.6s ease-out 0.4s both;
-    animation: fadeInUp 0.6s ease-out 0.4s both;
+.resend-section-dark {
+    @apply bg-amber-900/20 border-amber-700/50;
 }
 
-.resend-content {
-    @apply flex items-center gap-4;
-}
-
-.resend-icon {
-    @apply w-12 h-12 text-amber-500 dark:text-amber-400 shrink-0;
-    -webkit-animation: spin 4s linear infinite;
-    animation: spin 4s linear infinite;
-}
-
-.resend-text-wrapper {
-    @apply space-y-1;
-}
-
-.resend-question {
-    @apply text-gray-900 dark:text-white font-semibold text-base;
-}
-
-.resend-hint {
-    @apply text-gray-600 dark:text-gray-400 text-sm;
-}
-
-.resend-action-wrapper {
-    @apply flex items-center;
-}
-
-/* Verification Tips */
-.verification-tips {
-    @apply bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 rounded-2xl shadow-lg border border-amber-200 dark:border-amber-700/50 p-6;
-    -webkit-animation: fadeInUp 0.6s ease-out 0.6s both;
-    animation: fadeInUp 0.6s ease-out 0.6s both;
-}
-
-.tips-header {
-    @apply flex items-center gap-3 mb-4;
-}
-
-.tips-icon {
-    @apply w-8 h-8 text-amber-600 dark:text-amber-400;
-}
-
-.tips-title {
-    @apply text-lg font-bold text-gray-900 dark:text-white;
-}
-
+/* Tips List */
 .tips-list {
-    @apply space-y-3;
+    @apply space-y-2;
 }
 
-.tip-item {
-    @apply flex items-start gap-3 text-gray-700 dark:text-gray-300 text-sm;
+.tips-list-dark {
+    @apply space-y-2;
 }
 
-.tip-check-icon {
-    @apply w-5 h-5 text-green-500 dark:text-green-400 shrink-0 mt-0.5;
+.tips-list li {
+    @apply flex items-start gap-2 text-sm text-gray-700;
 }
 
-/* Animations */
-@-webkit-keyframes pulseGlow {
+.tips-list-dark li {
+    @apply text-gray-300;
+}
+
+.tips-list li i {
+    @apply text-green-500 mt-0.5 shrink-0;
+}
+
+/* Pulse animation for active elements */
+@-webkit-keyframes pulse {
     0%,
     100% {
         transform: scale(1);
@@ -991,7 +869,7 @@
     }
 }
 
-@keyframes pulseGlow {
+@keyframes pulse {
     0%,
     100% {
         transform: scale(1);
@@ -1000,173 +878,6 @@
     50% {
         transform: scale(1.05);
         opacity: 0.9;
-    }
-}
-
-@-webkit-keyframes bounce {
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-10px);
-    }
-}
-
-@keyframes bounce {
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-10px);
-    }
-}
-
-@-webkit-keyframes slideInUp {
-    0% {
-        transform: translateY(30px);
-        opacity: 0;
-    }
-    100% {
-        transform: translateY(0);
-        opacity: 1;
-    }
-}
-
-@keyframes slideInUp {
-    0% {
-        transform: translateY(30px);
-        opacity: 0;
-    }
-    100% {
-        transform: translateY(0);
-        opacity: 1;
-    }
-}
-
-@-webkit-keyframes rotateIn {
-    0% {
-        transform: rotate(-90deg) scale(0);
-        opacity: 0;
-    }
-    100% {
-        transform: rotate(0) scale(1);
-        opacity: 1;
-    }
-}
-
-@keyframes rotateIn {
-    0% {
-        transform: rotate(-90deg) scale(0);
-        opacity: 0;
-    }
-    100% {
-        transform: rotate(0) scale(1);
-        opacity: 1;
-    }
-}
-
-@-webkit-keyframes scaleIn {
-    0% {
-        transform: scale(0.8);
-        opacity: 0;
-    }
-    100% {
-        transform: scale(1);
-        opacity: 1;
-    }
-}
-
-@keyframes scaleIn {
-    0% {
-        transform: scale(0.8);
-        opacity: 0;
-    }
-    100% {
-        transform: scale(1);
-        opacity: 1;
-    }
-}
-
-@-webkit-keyframes progressLine {
-    0%,
-    100% {
-        opacity: 1;
-    }
-    50% {
-        opacity: 0.6;
-    }
-}
-
-@keyframes progressLine {
-    0%,
-    100% {
-        opacity: 1;
-    }
-    50% {
-        opacity: 0.6;
-    }
-}
-
-@-webkit-keyframes spin {
-    0% {
-        transform: rotate(0deg);
-    }
-    100% {
-        transform: rotate(360deg);
-    }
-}
-
-@keyframes spin {
-    0% {
-        transform: rotate(0deg);
-    }
-    100% {
-        transform: rotate(360deg);
-    }
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-    .email-verification-container {
-        @apply px-3 py-6;
-    }
-
-    .verification-main-title {
-        @apply text-2xl;
-    }
-
-    .email-icon-pulse {
-        @apply w-24 h-24;
-    }
-
-    .email-verification-message-card {
-        @apply p-4;
-    }
-
-    .message-card-content {
-        @apply flex-col items-center text-center;
-    }
-
-    .verification-steps-wrapper {
-        @apply gap-2;
-    }
-
-    .step-connector {
-        @apply w-8;
-    }
-
-    .step-label {
-        @apply text-xs;
-    }
-
-    .resend-card {
-        @apply p-4 text-center;
-    }
-
-    .resend-content {
-        @apply flex-col;
     }
 }
 

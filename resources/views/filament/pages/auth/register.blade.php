@@ -10,13 +10,7 @@
             <div class="flex-1 left-section-scroll p-4 md:p-8">
                 <div class="max-w-md w-full mx-auto smooth-fade py-8">
                     <!-- Logo -->
-                    <div class="text-center mb-6">
-                        <div class="w-16 h-16 bg-sky-500 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
-                            <img src="{{ asset('assets/images/logo-ummi.png') }}" alt="Logo UMMI" class="h-12 w-12 object-contain">
-                        </div>
-                        <h1 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">UPM UMMI</h1>
-                        <p class="text-gray-600 dark:text-gray-400 mt-2 text-sm">Unit Pers Mahasiswa</p>
-                    </div>
+                    <x-auth-logo-section />
 
                     <!-- Register Card -->
                     <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 md:p-8 card-hover">
