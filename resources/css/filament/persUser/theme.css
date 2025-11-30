@@ -4,15 +4,23 @@
 @source '../../../../app/Filament/PersUser/**/*';
 @source '../../../../resources/views/filament/pers-user/**/*';
 @source '../../../../vendor/bezhansalleh/filament-language-switch/resources/views/**/*.blade.php';
+@import "../../../../resources/css/app.css";
 
 body {
     font-family: "Playfair", serif;
     font-optical-sizing: auto;
 }
 
+.fi-main.fi-width-7xl {
+    @apply max-w-9/10;
+}
+.fi-panel-persUser > .fi-topbar-ctn {
+    background-color: #f9f8fd !important;
+    @apply lg:px-28 lg:m-auto border-b-2 border-[#2F4D65] shadow-md;
+}
 .fi-panel-persUser > .fi-topbar-ctn > .fi-topbar {
     background-color: #f9f8fd !important;
-    @apply lg:px-28 lg:max-w-[1580px] lg:m-auto border-b-2 border-[#2F4D65] shadow-md;
+    @apply max-w-9/10  shadow-none ring-0;
 }
 
 .fi-panel-persUser .fi-layout {

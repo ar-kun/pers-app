@@ -28,6 +28,8 @@ class PersUserPanelProvider extends PanelProvider
             ->path('')
             ->spa()
             ->topNavigation()
+            ->brandLogo(fn() => view('filament.partials.logo'))
+            ->favicon(asset('assets/images/logo-ummi.png'))
             ->colors([
                 'primary' => Color::Amber,
             ])
