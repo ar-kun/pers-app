@@ -57,7 +57,7 @@
 
     <!-- News Carousel Section -->
     <section id="news" class="w-full">
-        <div class="flex items-center justify-between mb-4">
+        <div class="flex flex-col md:flex-row items-center justify-between mb-4">
             <div class="">
                 <h2 class="text-xl md:text-2xl font-bold text-[#2F4D65]"><span class="border-b-2 border-[#b1f0f5]">Berita</span> Terbaru</h2>
                 <p class="text-sm text-gray-600">Dapatkan informasi terkini seputar berita dan artikel menarik.</p>
