@@ -233,4 +233,19 @@
             </div>
         </div>
     </section>
+
+    <!-- Write Work -->
+    <section id="write-work" class="mb-10 w-full bg-[#D5EEF0]/50 rounded-3xl p-10 flex flex-col md:flex-row items-center justify-between gap-10">
+        <div class="w-1/2 hidden md:block">
+            <img src="assets/images/write-work.png" alt="">
+        </div>
+        <div class="w-full md:w-1/2 flex flex-col gap-5">
+            <h2 class="text-3xl font-bold text-[#2F4D65]">Bagikan Karya, Sebarkan Inspirasi</h2>
+            <p class="text-lg text-gray-700">Apakah kamu seorang penulis yang ingin karyamu dibaca oleh lebih banyak orang? Di sini, kamu bisa membagikan puisi, cerpen, atau karya tulis lainnya dengan mudah. Kami menyediakan platform untuk mengekspresikan kreativitasmu. Jangan ragu untuk mengunggah karyamu dan tunjukkan bakatmu sekarang!</p>
+            <div class="">
+                <a href="#" class="text-md py-2 px-5 bg-[#D5EEF0] rounded-full border border-[#2F4D65] custom-button-shadow text-[#2F4D65]">Kirim Sekarang</a>
+                {{-- <a href="#" class="text-lg py-3 px-8 bg-[#2F4D65] rounded-full border border-[#2F4D65] text-white custom-button-shadow">Kirim Sekarang</a> --}}
+            </div>
+        </div>
+    </section>
 </x-filament-panels::page>
