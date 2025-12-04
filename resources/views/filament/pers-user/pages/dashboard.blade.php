@@ -609,7 +609,7 @@
             <button 
                 @click="loadMore()"
                 :disabled="loading"
-                class="group relative inline-flex items-center gap-3 px-8 py-4 bg-[#D5EEF0] rounded-2xl border-2 border-[#2F4D65] text-[#2F4D65] font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none">
+                class="group relative inline-flex items-center gap-3 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none  text-md py-2 px-5 bg-[#D5EEF0] rounded-xl border border-[#2F4D65] custom-button-shadow text-[#2F4D65]">
                 
                 <!-- Loading Spinner -->
                 <svg 
@@ -633,18 +633,11 @@
                         </span>
                     </template>
                     <template x-if="currentLimit < maxLimit">
-                        <span>Lihat Lebih Banyak (+10)</span>
+                        <span>Lihat Lebih Banyak</span>
                     </template>
                 </span>
                 
                 <span x-show="loading">Memuat...</span>
-                
-                <!-- Counter Badge -->
-                <span 
-                    x-show="!loading && currentLimit < maxLimit"
-                    class="absolute -top-2 -right-2 bg-[#2F4D65] text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-lg"
-                    x-text="`${currentLimit}/${maxLimit}`">
-                </span>
             </button>
         </div>
 
