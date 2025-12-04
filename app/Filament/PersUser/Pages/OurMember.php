@@ -54,10 +54,7 @@ class OurMember extends Page
 
     public function getMembersNames()
     {
-        $memberNames = Member::select('name')->orderBy('name')->get();
-        $departmentNames = \App\Models\Department::select('name')->orderBy('name')->get();
-
-        // dd($memberNames->shuffle());
+        $memberNames = Member::select('name')->orderBy('name')->limit(50)->latest()->get();
         return $memberNames->shuffle();
     }
 }
