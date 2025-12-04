@@ -6,5 +6,5 @@ use Filament\Auth\Pages\PasswordReset\RequestPasswordReset as BaseRequestPasswor
 
 class RequestPasswordReset extends BaseRequestPasswordReset
 {
-  protected string $view = 'filament.pages.auth.password-reset.request-password-reset';
+    protected string $view = 'filament.pages.auth.password-reset.request-password-reset';
 }
