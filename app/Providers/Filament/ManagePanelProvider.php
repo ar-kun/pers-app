@@ -39,7 +39,7 @@ class ManagePanelProvider extends PanelProvider
             ->login(Login::class)
             ->sidebarCollapsibleOnDesktop()
             ->databaseNotifications()
-            ->brandLogo(fn() => view('filament.partials.logo'))
+            ->brandLogo(fn () => view('filament.partials.logo'))
             ->favicon(asset('assets/images/logo-ummi.png'))
             ->passwordReset(RequestPasswordReset::class, ResetPassword::class)
             ->registration(Register::class)

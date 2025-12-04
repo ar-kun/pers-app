@@ -11,17 +11,16 @@ use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\View\PanelsRenderHook;
 use Filament\Widgets\AccountWidget;
 use Filament\Widgets\FilamentInfoWidget;
+use Illuminate\Contracts\View\View;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
-use Filament\Support\Facades\FilamentView;
-use Filament\View\PanelsRenderHook;
-use Illuminate\Contracts\View\View;
 
 class PersUserPanelProvider extends PanelProvider
 {
@@ -32,7 +31,7 @@ class PersUserPanelProvider extends PanelProvider
             ->path('')
             ->spa()
             ->topNavigation()
-            ->brandLogo(fn() => view('filament.partials.logo'))
+            ->brandLogo(fn () => view('filament.partials.logo'))
             ->favicon(asset('assets/images/logo-ummi.png'))
             ->colors([
                 'primary' => Color::Amber,
@@ -61,13 +60,12 @@ class PersUserPanelProvider extends PanelProvider
             ->authMiddleware([
                 // Authenticate::class,
             ])
+            ->renderHook(
+                PanelsRenderHook::BODY_END,
+                fn (): View => view('filament.partials.footer', [
+                    'company' => Company::select('address', 'email', 'phone')->first(),
+                ]),
+            )
             ->viteTheme('resources/css/filament/persUser/theme.css');
     }
 }
-
-FilamentView::registerRenderHook(
-    PanelsRenderHook::BODY_END,
-    fn(): View => view('filament.partials.footer', [
-        'company' => Company::select('address', 'email', 'phone')->first()
-    ]),
-);

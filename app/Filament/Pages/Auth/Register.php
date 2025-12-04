@@ -7,5 +7,5 @@ use Filament\Auth\Pages\Register as BaseRegister;
 
 class Register extends BaseRegister
 {
-  protected string $view = 'filament.pages.auth.register';
+    protected string $view = 'filament.pages.auth.register';
 }
