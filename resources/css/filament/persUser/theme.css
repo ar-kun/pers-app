@@ -36,3 +36,212 @@ body {
 .custom-button-shadow:hover {
     @apply shadow-none;
 }
+
+/** FOOTER STYLES */
+.modern-footer {
+    @apply w-full mt-auto;
+    background: linear-gradient(135deg, #2f4d65 0%, #1a2f3d 100%);
+    color: #ffffff;
+}
+
+.footer-container {
+    @apply max-w-9/10 mx-auto px-6 lg:px-28;
+}
+
+.footer-content {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 py-12;
+}
+
+.footer-about {
+    @apply md:col-span-2;
+}
+
+/* Footer Sections */
+.footer-section {
+    @apply flex flex-col space-y-4;
+}
+
+.footer-title {
+    @apply text-xl font-bold mb-4 relative pb-2;
+    font-family: "Playfair", serif;
+}
+
+.footer-title::after {
+    content: "";
+    @apply absolute bottom-0 left-0 h-1 bg-linear-to-r from-blue-400 to-sky-500 rounded-full;
+    width: 50px;
+    transition: width 0.3s ease;
+}
+
+.footer-section:hover .footer-title::after {
+    width: 80px;
+}
+
+.footer-description {
+    @apply text-gray-300 text-sm leading-relaxed;
+}
+
+/* Social Links */
+.footer-social {
+    @apply flex space-x-4 mt-2;
+}
+
+.social-link {
+    @apply w-10 h-10 rounded-full flex items-center justify-center;
+    @apply bg-white/10 backdrop-blur-sm;
+    @apply transition-all duration-300 transform;
+    @apply hover:bg-linear-to-r hover:from-blue-400 hover:to-sky-500;
+    @apply hover:scale-110 hover:-translate-y-1;
+    @apply hover:shadow-md hover:shadow-sky-500/30;
+}
+
+.social-icon {
+    @apply w-5 h-5;
+    transition: transform 0.3s ease;
+}
+
+.social-link:hover .social-icon {
+    @apply scale-110;
+}
+
+/* Footer Links */
+.footer-list {
+    @apply space-y-3;
+}
+
+.footer-link {
+    @apply text-gray-300 text-sm inline-block;
+    @apply transition-all duration-300;
+    @apply hover:text-white hover:translate-x-2;
+    position: relative;
+}
+
+.footer-link::before {
+    content: "→";
+    @apply absolute -left-5 opacity-0;
+    transition: opacity 0.3s ease;
+}
+
+.footer-link:hover::before {
+    @apply opacity-100;
+}
+
+/* Contact Section */
+.footer-contact-list {
+    @apply space-y-4;
+}
+
+.contact-item {
+    @apply flex items-start space-x-3 text-gray-300 text-sm;
+    @apply transition-all duration-300;
+    @apply hover:text-white hover:translate-x-2;
+}
+
+.contact-icon {
+    @apply w-5 h-5 flex-shrink-0 mt-0.5;
+    @apply text-blue-400;
+    transition: all 0.3s ease;
+}
+
+.contact-item:hover .contact-icon {
+    @apply text-sky-400 scale-110;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    @apply border-t border-white/10 py-6;
+}
+
+.footer-bottom-content {
+    @apply flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0;
+}
+
+.footer-copyright {
+    @apply text-gray-400 text-sm;
+}
+
+.footer-bottom-links {
+    @apply flex items-center space-x-4 text-sm;
+}
+
+.footer-bottom-link {
+    @apply text-gray-400 text-center;
+    @apply transition-all duration-300;
+    @apply hover:text-white hover:underline;
+}
+
+.footer-divider {
+    @apply text-gray-600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .footer-content {
+        @apply grid-cols-1 gap-8;
+    }
+
+    .footer-section {
+        @apply text-center;
+    }
+
+    .footer-title::after {
+        @apply left-1/2 transform -translate-x-1/2;
+    }
+
+    .footer-social {
+        @apply justify-center;
+    }
+
+    .footer-link::before {
+        @apply hidden;
+    }
+
+    .footer-link:hover,
+    .contact-item:hover {
+        @apply translate-x-0;
+    }
+}
+
+/* Animation for footer entrance */
+@-webkit-keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.footer-section {
+    -webkit-animation: fadeInUp 0.6s ease-out;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.footer-section:nth-child(1) {
+    -webkit-animation-delay: 0.1s;
+    animation-delay: 0.1s;
+}
+.footer-section:nth-child(2) {
+    -webkit-animation-delay: 0.2s;
+    animation-delay: 0.2s;
+}
+.footer-section:nth-child(3) {
+    -webkit-animation-delay: 0.3s;
+    animation-delay: 0.3s;
+}
+.footer-section:nth-child(4) {
+    -webkit-animation-delay: 0.4s;
+    animation-delay: 0.4s;
+}
