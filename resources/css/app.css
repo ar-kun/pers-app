@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -6,6 +6,34 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+}
+
+/* header top bar */
+.site-header__brand {
+    @apply flex items-center space-x-3;
+}
+.site-header__logo {
+    @apply w-20 h-20 rounded-xl flex items-center justify-center;
+}
+
+.site-header__content {
+    @apply flex flex-col -space-y-0.5;
+}
+.site-header__title {
+    @apply text-base text-slate-200 dark:text-blue-200 transition-colors font-semibold;
+}
+
+.site-header__subtitle {
+    @apply text-xs text-slate-300 dark:text-blue-400 transition-colors italic;
+}
+
+.site-header__title_front {
+    @apply text-base text-slate-600 dark:text-blue-200 transition-colors font-semibold;
+}
+
+.site-header__subtitle_front {
+    @apply text-xs text-slate-500 dark:text-blue-400 transition-colors italic;
 }

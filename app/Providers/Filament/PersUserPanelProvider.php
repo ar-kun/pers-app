@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use App\Filament\PersUser\Pages\Dashboard;
+use App\Models\Company;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -18,6 +19,9 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Filament\Support\Facades\FilamentView;
+use Filament\View\PanelsRenderHook;
+use Illuminate\Contracts\View\View;
 
 class PersUserPanelProvider extends PanelProvider
 {
@@ -28,6 +32,8 @@ class PersUserPanelProvider extends PanelProvider
             ->path('')
             ->spa()
             ->topNavigation()
+            ->brandLogo(fn() => view('filament.partials.logo'))
+            ->favicon(asset('assets/images/logo-ummi.png'))
             ->colors([
                 'primary' => Color::Amber,
             ])
@@ -58,3 +64,10 @@ class PersUserPanelProvider extends PanelProvider
             ->viteTheme('resources/css/filament/persUser/theme.css');
     }
 }
+
+FilamentView::registerRenderHook(
+    PanelsRenderHook::BODY_END,
+    fn(): View => view('filament.partials.footer', [
+        'company' => Company::select('address', 'email', 'phone')->first()
+    ]),
+);

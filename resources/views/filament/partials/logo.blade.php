@@ -1,15 +1,20 @@
 <div class="site-header__brand">
-    <div class="site-header__logo">
-        <img src="{{ asset('assets/images/logo-white.png') }}" alt="" height="100" width="100" class="logo-ummi">
-    </div>
-    <div class="site-header__content">
-        @php
+    @php
             $breadName = 'Unit Pers Mahasiswa';
             $breadSubtitle = 'Universitas Muhammadiyah Sukabumi';
+            $isPersUserPanel = filament()->getCurrentPanel()?->getId() === 'persUser';
+            $titleClass = $isPersUserPanel ? 'site-header__title_front' : 'site-header__title';
+            $subtitleClass = $isPersUserPanel ? 'site-header__subtitle_front' : 'site-header__subtitle';
+
+            $imageSrc = $isPersUserPanel ? 'assets/images/logo.png' : 'assets/images/logo-white.png';
         @endphp
-        <p class="site-header__title">
+    <div class="site-header__logo">
+        <img src="{{ asset($imageSrc) }}" alt="" height="100" width="100" class="logo-ummi">
+    </div>
+    <div class="site-header__content">
+        <p class="{{ $titleClass }}">
             {{ $breadName }}</p>
-        <p class="site-header__subtitle">
+        <p class="{{ $subtitleClass }}">
             {{ $breadSubtitle }}</p>
     </div>
 </div>
