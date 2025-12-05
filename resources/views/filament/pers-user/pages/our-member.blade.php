@@ -1406,60 +1406,72 @@
 
                     &::before {
                         order: 0;
-                        inline-size: 25cqi;
+                        inline-size: 10cqi;
                     }
 
                     &::after {
-                        order: 11;
-                        inline-size: 80cqi;
+                        order: 9999;
+                        inline-size: 20cqi;
                     }
 
                     .item-spacer-team {
                         scroll-snap-align: start;
 
+                        /* Set order from first to last (correct order) */
                         &:nth-child(1) {
-                            order: 10;
-                            z-index: 1;
+                            order: 1;
+                            z-index: 10;
                         }
 
                         &:nth-child(2) {
-                            order: 9;
-                            z-index: 2;
+                            order: 2;
+                            z-index: 9;
                         }
 
                         &:nth-child(3) {
-                            order: 8;
-                            z-index: 3;
-                        }
-
-                        &:nth-child(4) {
-                            order: 7;
-                            z-index: 4;
-                        }
-
-                        &:nth-child(5) {
-                            order: 6;
-                            z-index: 5;
-                        }
-
-                        &:nth-child(6) {
-                            order: 5;
-                            z-index: 6;
-                        }
-
-                        &:nth-child(7) {
-                            order: 4;
-                            z-index: 7;
-                        }
-
-                        &:nth-child(8) {
                             order: 3;
                             z-index: 8;
                         }
 
+                        &:nth-child(4) {
+                            order: 4;
+                            z-index: 7;
+                        }
+
+                        &:nth-child(5) {
+                            order: 5;
+                            z-index: 6;
+                        }
+
+                        &:nth-child(6) {
+                            order: 6;
+                            z-index: 5;
+                        }
+
+                        &:nth-child(7) {
+                            order: 7;
+                            z-index: 4;
+                        }
+
+                        &:nth-child(8) {
+                            order: 8;
+                            z-index: 3;
+                        }
+
                         &:nth-child(9) {
-                            order: 2;
-                            z-index: 9;
+                            order: 9;
+                            z-index: 2;
+                        }
+
+                        &:nth-child(10) {
+                            order: 10;
+                            z-index: 1;
+                        }
+
+                        /* For departments with more than 10 members */
+                        &:nth-child(n+11) {
+                            order: 999;
+                            z-index: 1;
                         }
                     }
 
