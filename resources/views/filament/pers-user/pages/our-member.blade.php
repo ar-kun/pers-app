@@ -172,9 +172,10 @@
                     transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
                 }
 
-                .ourteam-member-card:hover .ourteam-member-photo {
+                .ourteam-member-card:hover .ourteam-member-photo,
+                .item-image-team:hover .ourteam-member-photo {
                     transform: scale(1.15);
-                    filter: brightness(1.1) saturate(1.2);
+                    filter: brightness(1.05);
                 }
 
                 .ourteam-level-badge {
@@ -196,7 +197,8 @@
                     transition: all 0.3s ease;
                 }
 
-                .ourteam-member-card:hover .ourteam-level-badge {
+                .ourteam-member-card:hover .ourteam-level-badge,
+                .item-image-team:hover .ourteam-level-badge {
                     background: #2f4d65;
                     color: #ffffff;
                     transform: scale(1.05);
@@ -1477,7 +1479,7 @@
                         background: light-dark(#ccc, #444);
                         box-shadow: var(--shadow-5);
                         border-radius: 20px;
-                        overflow: clip;
+                        overflow: hidden;
 
                         display: flex;
 
@@ -1492,6 +1494,11 @@
                             block-size: 100%;
                             -o-object-fit: cover;
                             object-fit: cover;
+                            transition: transform 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+                        }
+
+                        &:hover>img {
+                            transform: scale(1.15);
                         }
                     }
                 }
