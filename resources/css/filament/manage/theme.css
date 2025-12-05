@@ -12,11 +12,20 @@
     }
     /* Top bar */
     .fi-topbar {
-        @apply bg-[#36454F] dark:bg-[#27282b] border-b border-white/20 shadow-md;
+        @apply border-b border-white/20 shadow-md;
+        background: linear-gradient(135deg, #2f4d65 0%, #1a2f3d 100%);
+    }
+
+    .dark .fi-topbar {
+        background: #27282b;
     }
     /*  Side bar */
     .fi-sidebar-nav {
-        @apply bg-[#36454F] dark:bg-[#27282b];
+        background: linear-gradient(135deg, #2f4d65 0%, #1a2f3d 100%);
+    }
+
+    .dark .fi-sidebar-nav {
+        background: #27282b;
     }
     .fi-sidebar-nav-groups {
         @apply gap-3;
@@ -918,7 +927,7 @@ body {
 }
 
 .sky-gradient {
-    background: linear-gradient(135deg, #36454f 0%, #36454f 100%);
+    background: linear-gradient(135deg, #2f4d65 0%, #1a2f3d 100%);
 }
 
 .card-hover {

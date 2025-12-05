@@ -13,7 +13,7 @@ return [
 
     'access_token' => env('INSTAGRAM_ACCESS_TOKEN', ''),
     'user_id' => env('INSTAGRAM_USER_ID', ''),
-    'username' => env('INSTAGRAM_USERNAME', ''),
+    'username' => env('INSTAGRAM_USERNAME', 'upm.ummi'),
     'profile_url' => env('INSTAGRAM_PROFILE_URL', 'https://www.instagram.com/'),
 
     /*
