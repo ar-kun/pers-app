@@ -497,10 +497,10 @@
                 /* scrollytelling text */
                 @-webkit-keyframes zoom-in {
                     0% {
-                        transform: translateZ(-1000px);
+                        transform: translateZ(-800px);
                         opacity: 0;
-                        -webkit-filter: blur(5px);
-                        filter: blur(5px);
+                        -webkit-filter: blur(2px);
+                        filter: blur(2px);
                     }
 
                     50% {
@@ -511,19 +511,19 @@
                     }
 
                     100% {
-                        transform: translateZ(1000px);
+                        transform: translateZ(800px);
                         opacity: 0;
-                        -webkit-filter: blur(5px);
-                        filter: blur(5px);
+                        -webkit-filter: blur(2px);
+                        filter: blur(2px);
                     }
                 }
 
                 @keyframes zoom-in {
                     0% {
-                        transform: translateZ(-1000px);
+                        transform: translateZ(-800px);
                         opacity: 0;
-                        -webkit-filter: blur(5px);
-                        filter: blur(5px);
+                        -webkit-filter: blur(2px);
+                        filter: blur(2px);
                     }
 
                     50% {
@@ -534,10 +534,10 @@
                     }
 
                     100% {
-                        transform: translateZ(1000px);
+                        transform: translateZ(800px);
                         opacity: 0;
-                        -webkit-filter: blur(5px);
-                        filter: blur(5px);
+                        -webkit-filter: blur(2px);
+                        filter: blur(2px);
                     }
                 }
 
@@ -784,6 +784,206 @@
                             animation-range: 6% 16%;
                         }
 
+                        &:nth-of-type(51) {
+                            animation-range: 14% 24%;
+                        }
+
+                        &:nth-of-type(52) {
+                            animation-range: 68% 78%;
+                        }
+
+                        &:nth-of-type(53) {
+                            animation-range: 35% 45%;
+                        }
+
+                        &:nth-of-type(54) {
+                            animation-range: 72% 82%;
+                        }
+
+                        &:nth-of-type(55) {
+                            animation-range: 18% 28%;
+                        }
+
+                        &:nth-of-type(56) {
+                            animation-range: 55% 65%;
+                        }
+
+                        &:nth-of-type(57) {
+                            animation-range: 9% 19%;
+                        }
+
+                        &:nth-of-type(58) {
+                            animation-range: 81% 91%;
+                        }
+
+                        &:nth-of-type(59) {
+                            animation-range: 28% 38%;
+                        }
+
+                        &:nth-of-type(60) {
+                            animation-range: 64% 74%;
+                        }
+
+                        &:nth-of-type(61) {
+                            animation-range: 17% 27%;
+                        }
+
+                        &:nth-of-type(62) {
+                            animation-range: 76% 86%;
+                        }
+
+                        &:nth-of-type(63) {
+                            animation-range: 41% 51%;
+                        }
+
+                        &:nth-of-type(64) {
+                            animation-range: 5% 15%;
+                        }
+
+                        &:nth-of-type(65) {
+                            animation-range: 54% 64%;
+                        }
+
+                        &:nth-of-type(66) {
+                            animation-range: 24% 34%;
+                        }
+
+                        &:nth-of-type(67) {
+                            animation-range: 69% 79%;
+                        }
+
+                        &:nth-of-type(68) {
+                            animation-range: 36% 46%;
+                        }
+
+                        &:nth-of-type(69) {
+                            animation-range: 82% 92%;
+                        }
+
+                        &:nth-of-type(70) {
+                            animation-range: 19% 29%;
+                        }
+
+                        &:nth-of-type(71) {
+                            animation-range: 58% 68%;
+                        }
+
+                        &:nth-of-type(72) {
+                            animation-range: 27% 37%;
+                        }
+
+                        &:nth-of-type(73) {
+                            animation-range: 73% 83%;
+                        }
+
+                        &:nth-of-type(74) {
+                            animation-range: 43% 53%;
+                        }
+
+                        &:nth-of-type(75) {
+                            animation-range: 2% 12%;
+                        }
+
+                        &:nth-of-type(76) {
+                            animation-range: 65% 75%;
+                        }
+
+                        &:nth-of-type(77) {
+                            animation-range: 32% 42%;
+                        }
+
+                        &:nth-of-type(78) {
+                            animation-range: 85% 95%;
+                        }
+
+                        &:nth-of-type(79) {
+                            animation-range: 21% 31%;
+                        }
+
+                        &:nth-of-type(80) {
+                            animation-range: 60% 70%;
+                        }
+
+                        &:nth-of-type(81) {
+                            animation-range: 29% 39%;
+                        }
+
+                        &:nth-of-type(82) {
+                            animation-range: 71% 81%;
+                        }
+
+                        &:nth-of-type(83) {
+                            animation-range: 46% 56%;
+                        }
+
+                        &:nth-of-type(84) {
+                            animation-range: 1% 11%;
+                        }
+
+                        &:nth-of-type(85) {
+                            animation-range: 67% 77%;
+                        }
+
+                        &:nth-of-type(86) {
+                            animation-range: 34% 44%;
+                        }
+
+                        &:nth-of-type(87) {
+                            animation-range: 86% 96%;
+                        }
+
+                        &:nth-of-type(88) {
+                            animation-range: 25% 35%;
+                        }
+
+                        &:nth-of-type(89) {
+                            animation-range: 56% 66%;
+                        }
+
+                        &:nth-of-type(90) {
+                            animation-range: 38% 48%;
+                        }
+
+                        &:nth-of-type(91) {
+                            animation-range: 79% 89%;
+                        }
+
+                        &:nth-of-type(92) {
+                            animation-range: 47% 57%;
+                        }
+
+                        &:nth-of-type(93) {
+                            animation-range: 15% 25%;
+                        }
+
+                        &:nth-of-type(94) {
+                            animation-range: 70% 80%;
+                        }
+
+                        &:nth-of-type(95) {
+                            animation-range: 40% 50%;
+                        }
+
+                        &:nth-of-type(96) {
+                            animation-range: 83% 93%;
+                        }
+
+                        &:nth-of-type(97) {
+                            animation-range: 30% 40%;
+                        }
+
+                        &:nth-of-type(98) {
+                            animation-range: 53% 63%;
+                        }
+
+                        &:nth-of-type(99) {
+                            animation-range: 20% 30%;
+                        }
+
+                        &:nth-of-type(100) {
+                            animation-range: 77% 87%;
+                        }
+
                         @supports (animation-timeline: scroll()) {
                             &:nth-of-type(1) {
                                 grid-area: 1/1;
@@ -991,6 +1191,198 @@
 
                             &:nth-of-type(52) {
                                 grid-area: 3/4;
+                            }
+
+                            &:nth-of-type(53) {
+                                grid-area: 1/1;
+                            }
+
+                            &:nth-of-type(54) {
+                                grid-area: 1/2;
+                            }
+
+                            &:nth-of-type(55) {
+                                grid-area: 1/3;
+                            }
+
+                            &:nth-of-type(56) {
+                                grid-area: 1/4;
+                            }
+
+                            &:nth-of-type(57) {
+                                grid-area: 2/1;
+                            }
+
+                            &:nth-of-type(58) {
+                                grid-area: 2/2;
+                            }
+
+                            &:nth-of-type(59) {
+                                grid-area: 2/3;
+                            }
+
+                            &:nth-of-type(60) {
+                                grid-area: 2/4;
+                            }
+
+                            &:nth-of-type(61) {
+                                grid-area: 3/1;
+                            }
+
+                            &:nth-of-type(62) {
+                                grid-area: 3/2;
+                            }
+
+                            &:nth-of-type(63) {
+                                grid-area: 3/3;
+                            }
+
+                            &:nth-of-type(64) {
+                                grid-area: 3/4;
+                            }
+
+                            &:nth-of-type(65) {
+                                grid-area: 4/1;
+                            }
+
+                            &:nth-of-type(66) {
+                                grid-area: 4/2;
+                            }
+
+                            &:nth-of-type(67) {
+                                grid-area: 4/3;
+                            }
+
+                            &:nth-of-type(68) {
+                                grid-area: 4/4;
+                            }
+
+                            &:nth-of-type(69) {
+                                grid-area: 1/1;
+                            }
+
+                            &:nth-of-type(70) {
+                                grid-area: 1/2;
+                            }
+
+                            &:nth-of-type(71) {
+                                grid-area: 1/3;
+                            }
+
+                            &:nth-of-type(72) {
+                                grid-area: 1/4;
+                            }
+
+                            &:nth-of-type(73) {
+                                grid-area: 2/1;
+                            }
+
+                            &:nth-of-type(74) {
+                                grid-area: 2/2;
+                            }
+
+                            &:nth-of-type(75) {
+                                grid-area: 2/3;
+                            }
+
+                            &:nth-of-type(76) {
+                                grid-area: 2/4;
+                            }
+
+                            &:nth-of-type(77) {
+                                grid-area: 3/1;
+                            }
+
+                            &:nth-of-type(78) {
+                                grid-area: 3/2;
+                            }
+
+                            &:nth-of-type(79) {
+                                grid-area: 3/3;
+                            }
+
+                            &:nth-of-type(80) {
+                                grid-area: 3/4;
+                            }
+
+                            &:nth-of-type(81) {
+                                grid-area: 4/1;
+                            }
+
+                            &:nth-of-type(82) {
+                                grid-area: 4/2;
+                            }
+
+                            &:nth-of-type(83) {
+                                grid-area: 4/3;
+                            }
+
+                            &:nth-of-type(84) {
+                                grid-area: 4/4;
+                            }
+
+                            &:nth-of-type(85) {
+                                grid-area: 1/1;
+                            }
+
+                            &:nth-of-type(86) {
+                                grid-area: 1/2;
+                            }
+
+                            &:nth-of-type(87) {
+                                grid-area: 1/3;
+                            }
+
+                            &:nth-of-type(88) {
+                                grid-area: 1/4;
+                            }
+
+                            &:nth-of-type(89) {
+                                grid-area: 2/1;
+                            }
+
+                            &:nth-of-type(90) {
+                                grid-area: 2/2;
+                            }
+
+                            &:nth-of-type(91) {
+                                grid-area: 2/3;
+                            }
+
+                            &:nth-of-type(92) {
+                                grid-area: 2/4;
+                            }
+
+                            &:nth-of-type(93) {
+                                grid-area: 3/1;
+                            }
+
+                            &:nth-of-type(94) {
+                                grid-area: 3/2;
+                            }
+
+                            &:nth-of-type(95) {
+                                grid-area: 3/3;
+                            }
+
+                            &:nth-of-type(96) {
+                                grid-area: 3/4;
+                            }
+
+                            &:nth-of-type(97) {
+                                grid-area: 4/1;
+                            }
+
+                            &:nth-of-type(98) {
+                                grid-area: 4/2;
+                            }
+
+                            &:nth-of-type(99) {
+                                grid-area: 4/3;
+                            }
+
+                            &:nth-of-type(100) {
+                                grid-area: 4/4;
                             }
                         }
                     }

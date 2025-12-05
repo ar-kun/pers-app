@@ -27,18 +27,15 @@ class OurMember extends Page
 
     public function getGroupedMembers()
     {
-        // Fetch active members with relationships to avoid N+1 problem
         $members = Member::with(['position', 'department'])
             ->where('is_active', true)
             ->orderBy('position_id')
             ->orderBy('name')
             ->get();
 
-        // Group members by department
         return $members->groupBy(function ($member) {
             return $member->department->id;
         })->map(function ($departmentMembers) {
-            // Sort members within each department by position level (hierarchy)
             return $departmentMembers->sortBy(function ($member) {
                 return $member->position->level;
             });
@@ -54,7 +51,7 @@ class OurMember extends Page
 
     public function getMembersNames()
     {
-        $memberNames = Member::select('name')->orderBy('name')->limit(50)->latest()->get();
+        $memberNames = Member::select('name')->orderBy('name')->limit(100)->latest()->get();
         return $memberNames->shuffle();
     }
 }
