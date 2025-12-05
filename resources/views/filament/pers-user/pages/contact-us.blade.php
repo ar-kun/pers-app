@@ -143,7 +143,7 @@
         <section class="map-section">
             <div class="map-container">
                 <div class="map-wrapper">
-                    <div class="map-container fade-in" style="animation-delay: 0.6s;">
+                    <div class="map-container">
                         <iframe
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.7643442645253!2d106.93151787587594!3d-6.918751867719516!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e683633fcd15215%3A0x261f558445241e0c!2sUniversitas%20Muhammadiyah%20Sukabumi!5e0!3m2!1sid!2sid!4v1764924667386!5m2!1sid!2sid"
                             width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
@@ -333,7 +333,7 @@
 
                             <!-- Submit Button -->
                             <button type="submit"
-                                class="text-md py-2 px-5 bg-[#D5EEF0] rounded-xl border border-[#2F4D65] custom-button-shadow text-[#2F4D65] w-full"
+                                class="text-md py-2 px-5 bg-[#D5EEF0] rounded-xl border border-[#2F4D65] text-[#2F4D65] w-full"
                                 :class="{ 'opacity-75 cursor-not-allowed': submitted }" :disabled="submitted">
                                 <span x-show="!submitted">Kirim</span>
                                 <span x-show="submitted" class="flex items-center gap-2">
@@ -499,18 +499,6 @@
                 overflow: hidden;
             }
 
-            @keyframes gradientShift {
-
-                0%,
-                100% {
-                    background-position: 0% 50%;
-                }
-
-                50% {
-                    background-position: 100% 50%;
-                }
-            }
-
             .company-header {
                 display: flex;
                 gap: 2rem;
@@ -647,273 +635,6 @@
                 color: #2d3748;
                 line-height: 1.5;
                 word-break: break-word;
-            }
-
-            /* Contact Info Card */
-            .contact-info-card {
-                background: white;
-                border-radius: 24px;
-                padding: 3rem;
-                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
-                border: 1px solid rgba(47, 77, 101, 0.1);
-            }
-
-            .contact-info-header {
-                margin-bottom: 2.5rem;
-            }
-
-            .contact-info-title {
-                font-size: 2rem;
-                font-weight: 700;
-                color: #2f4d65;
-                margin-bottom: 0.75rem;
-                font-family: "Playfair", serif;
-            }
-
-            .contact-info-subtitle {
-                color: #718096;
-                font-size: 1.1rem;
-                line-height: 1.6;
-            }
-
-            .contact-info-items {
-                display: flex;
-                flex-direction: column;
-                gap: 2rem;
-                margin-bottom: 3rem;
-            }
-
-            .contact-info-item {
-                display: flex;
-                gap: 1.5rem;
-                align-items: flex-start;
-                padding: 1.5rem;
-                border-radius: 16px;
-                transition: all 0.3s ease;
-                cursor: pointer;
-            }
-
-            .contact-info-item:hover {
-                background: #f8fafc;
-                transform: translateY(-2px);
-                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-            }
-
-            .contact-info-icon {
-                width: 50px;
-                height: 50px;
-                background: linear-gradient(135deg, #2f4d65, #1a2f3d);
-                border-radius: 12px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                color: white;
-                flex-shrink: 0;
-                transition: all 0.3s ease;
-            }
-
-            .contact-info-icon svg {
-                width: 24px;
-                height: 24px;
-            }
-
-            .contact-info-item:hover .contact-info-icon {
-                transform: scale(1.1);
-            }
-
-            .contact-info-label {
-                font-size: 1rem;
-                font-weight: 600;
-                color: #2f4d65;
-                margin-bottom: 0.5rem;
-            }
-
-            .contact-info-text {
-                color: #4a5568;
-                line-height: 1.6;
-            }
-
-            /* Social Media */
-            .contact-social-section {
-                border-top: 1px solid #e2e8f0;
-                padding-top: 2rem;
-            }
-
-            .contact-social-title {
-                font-size: 1.25rem;
-                font-weight: 600;
-                color: #2f4d65;
-                margin-bottom: 1.5rem;
-            }
-
-            .contact-social-links {
-                display: flex;
-                gap: 1rem;
-            }
-
-            .contact-social-link {
-                width: 50px;
-                height: 50px;
-                border-radius: 12px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                color: white;
-                text-decoration: none;
-                transition: all 0.3s ease;
-                position: relative;
-                overflow: hidden;
-            }
-
-            .contact-social-link svg {
-                width: 24px;
-                height: 24px;
-                position: relative;
-                z-index: 2;
-            }
-
-            .contact-social-link:hover {
-                transform: translateY(-3px);
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            }
-
-            .contact-social-link.instagram {
-                background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-            }
-
-            .contact-social-link.facebook {
-                background: #1877f2;
-            }
-
-            .contact-social-link.twitter {
-                background: #1da1f2;
-            }
-
-            .contact-social-link.youtube {
-                background: #ff0000;
-            }
-
-            /* Contact Form Card */
-            .contact-form-card {
-                background: white;
-                border-radius: 24px;
-                padding: 3rem;
-                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
-                border: 1px solid rgba(47, 77, 101, 0.1);
-            }
-
-            .contact-form-header {
-                margin-bottom: 2.5rem;
-            }
-
-            .contact-form-title {
-                font-size: 2rem;
-                font-weight: 700;
-                color: #2f4d65;
-                margin-bottom: 0.75rem;
-                font-family: "Playfair", serif;
-            }
-
-            .contact-form-subtitle {
-                color: #718096;
-                font-size: 1.1rem;
-                line-height: 1.6;
-            }
-
-            /* Form Styles */
-            .contact-form {
-                display: flex;
-                flex-direction: column;
-                gap: 1.5rem;
-            }
-
-            .form-grid {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 1.5rem;
-            }
-
-            .form-group {
-                display: flex;
-                flex-direction: column;
-                gap: 0.5rem;
-            }
-
-            .form-label {
-                font-weight: 600;
-                color: #2d3748;
-                font-size: 0.95rem;
-            }
-
-            .form-input,
-            .form-select,
-            .form-textarea {
-                padding: 1rem 1.25rem;
-                border: 2px solid #e2e8f0;
-                border-radius: 12px;
-                font-size: 1rem;
-                transition: all 0.3s ease;
-                background: white;
-            }
-
-            .form-input:focus,
-            .form-select:focus,
-            .form-textarea:focus {
-                outline: none;
-                border-color: #2f4d65;
-                box-shadow: 0 0 0 3px rgba(47, 77, 101, 0.1);
-            }
-
-            .form-textarea {
-                resize: vertical;
-                min-height: 120px;
-                font-family: inherit;
-            }
-
-            .submit-btn {
-                background: linear-gradient(135deg, #2f4d65, #1a2f3d);
-                color: white;
-                border: none;
-                padding: 1.25rem 2rem;
-                border-radius: 12px;
-                font-size: 1.1rem;
-                font-weight: 600;
-                cursor: pointer;
-                transition: all 0.3s ease;
-                position: relative;
-                overflow: hidden;
-                margin-top: 1rem;
-            }
-
-            .submit-btn:hover {
-                transform: translateY(-2px);
-                box-shadow: 0 15px 35px rgba(47, 77, 101, 0.3);
-            }
-
-            .submit-btn:active {
-                transform: translateY(0);
-            }
-
-            .submit-btn-loading {
-                display: none;
-                align-items: center;
-                gap: 0.75rem;
-            }
-
-            .submit-spinner {
-                width: 20px;
-                height: 20px;
-                animation: spin 1s linear infinite;
-            }
-
-            @keyframes spin {
-                from {
-                    transform: rotate(0deg);
-                }
-
-                to {
-                    transform: rotate(360deg);
-                }
             }
 
             /* Organization Info Section */
@@ -1069,16 +790,6 @@
                 z-index: 3;
             }
 
-            .interactive-map {
-                width: 100%;
-                height: 450px;
-                background: #e2e8f0;
-                position: relative;
-                border-radius: 24px;
-                overflow: hidden;
-                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-            }
-
             .map-wrapper iframe {
                 width: 100%;
                 height: 450px;
@@ -1145,11 +856,6 @@
                 box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
             }
 
-            /* FAQ Section */
-            .faq-section {
-                padding: 5rem 2rem;
-            }
-
             .faq-container {
                 max-width: 800px;
                 margin: 0 auto;
@@ -1172,74 +878,6 @@
                 font-size: 1.25rem;
                 color: #718096;
                 line-height: 1.6;
-            }
-
-            .faq-list {
-                display: flex;
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            .faq-item {
-                border: 1px solid #e2e8f0;
-                border-radius: 16px;
-                overflow: hidden;
-                transition: all 0.3s ease;
-            }
-
-            .faq-item:hover {
-                border-color: #cbd5e0;
-                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-            }
-
-            .faq-question {
-                width: 100%;
-                padding: 1.5rem 2rem;
-                background: white;
-                border: none;
-                text-align: left;
-                font-size: 1.1rem;
-                font-weight: 600;
-                color: #2d3748;
-                cursor: pointer;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                gap: 1rem;
-                transition: all 0.3s ease;
-            }
-
-            .faq-question:hover {
-                background: #f8fafc;
-            }
-
-            .faq-icon {
-                width: 20px;
-                height: 20px;
-                color: #718096;
-                transition: transform 0.3s ease;
-                flex-shrink: 0;
-            }
-
-            .faq-item.active .faq-icon {
-                transform: rotate(180deg);
-            }
-
-            .faq-answer {
-                max-height: 0;
-                overflow: hidden;
-                transition: max-height 0.3s ease;
-            }
-
-            .faq-item.active .faq-answer {
-                max-height: 200px;
-            }
-
-            .faq-answer p {
-                padding: 0 2rem 1.5rem;
-                color: #4a5568;
-                line-height: 1.7;
-                margin: 0;
             }
 
             /* Responsive Design */
@@ -1293,15 +931,6 @@
                     grid-template-columns: 1fr;
                 }
 
-                .contact-info-card,
-                .contact-form-card {
-                    padding: 2rem;
-                }
-
-                .form-grid {
-                    grid-template-columns: 1fr;
-                }
-
                 .org-info-grid {
                     grid-template-columns: 1fr;
                 }
@@ -1329,8 +958,7 @@
                     padding: 1.5rem;
                 }
 
-                .org-info-section,
-                .faq-section {
+                .org-info-section {
                     padding: 3rem 1rem;
                     margin: 0;
                 }
@@ -1395,26 +1023,7 @@
                     font-size: 0.95rem;
                 }
 
-                .contact-info-card,
-                .contact-form-card {
-                    padding: 1.5rem;
-                }
-
-                .contact-social-links {
-                    justify-content: center;
-                }
-
-                .faq-question {
-                    padding: 1rem 1.5rem;
-                    font-size: 1rem;
-                }
-
-                .faq-answer p {
-                    padding: 0 1.5rem 1rem;
-                }
-
-                .org-info-section,
-                .faq-section {
+                .org-info-section {
                     padding: 2.5rem 0.75rem;
                 }
 
@@ -1455,66 +1064,6 @@
 
     @push('scripts')
         <script>
-            // Initialize map
-            function initMap() {
-                // UMMI coordinates
-                const ummiLocation = {
-                    lat: -6.9175,
-                    lng: 106.9344
-                };
-
-                // Check if Google Maps is available
-                if (typeof google !== 'undefined' && google.maps) {
-                    const map = new google.maps.Map(document.getElementById("map"), {
-                        zoom: 15,
-                        center: ummiLocation,
-                        styles: [{
-                            featureType: "poi",
-                            elementType: "labels",
-                            stylers: [{
-                                visibility: "off"
-                            }]
-                        }]
-                    });
-
-                    const marker = new google.maps.Marker({
-                        position: ummiLocation,
-                        map: map,
-                        title: "Universitas Muhammadiyah Sukabumi",
-                        animation: google.maps.Animation.DROP
-                    });
-
-                    const infoWindow = new google.maps.InfoWindow({
-                        content: `
-                            <div style="padding: 10px;">
-                                <h3 style="margin: 0 0 10px 0; color: #2f4d65;">Universitas Muhammadiyah Sukabumi</h3>
-                                <p style="margin: 0; color: #666;">Jl. R. Syamsudin S.H. No.50<br>Cikole, Sukabumi, Jawa Barat 43113</p>
-                            </div>
-                        `
-                    });
-
-                    marker.addListener("click", () => {
-                        infoWindow.open(map, marker);
-                    });
-                } else {
-                    // Fallback for when Google Maps is not available
-                    const mapElement = document.getElementById("map");
-                    mapElement.innerHTML = `
-                        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; background: linear-gradient(135deg, #2f4d65, #1a2f3d); color: white; text-align: center; padding: 2rem;">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" fill="currentColor" viewBox="0 0 24 24" style="margin-bottom: 1rem; opacity: 0.8;">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                            </svg>
-                            <h3 style="margin: 0 0 1rem 0; font-size: 1.5rem;">Universitas Muhammadiyah Sukabumi</h3>
-                            <p style="margin: 0; opacity: 0.9;">Jl. R. Syamsudin S.H. No.50, Cikole, Sukabumi, Jawa Barat 43113</p>
-                            <a href="https://maps.google.com/?q=-6.9175,106.9344" target="_blank" style="display: inline-block; margin-top: 1.5rem; padding: 0.75rem 1.5rem; background: rgba(255,255,255,0.2); color: white; text-decoration: none; border-radius: 8px; backdrop-filter: blur(10px); transition: all 0.3s ease;">
-                                {{ __('Open in Google Maps') }}
-                            </a>
-                        </div>
-                    `;
-                }
-            }
-
             // Get directions function
             function getDirections() {
                 if (navigator.geolocation) {
@@ -1535,55 +1084,6 @@
                 }
             }
 
-            // FAQ toggle function
-            function toggleFaq(button) {
-                const faqItem = button.closest('.faq-item');
-                const isActive = faqItem.classList.contains('active');
-
-                // Close all FAQ items
-                document.querySelectorAll('.faq-item').forEach(item => {
-                    item.classList.remove('active');
-                });
-
-                // Open clicked FAQ item if it wasn't active
-                if (!isActive) {
-                    faqItem.classList.add('active');
-                }
-            }
-
-            // Contact form submission
-            document.getElementById('contactForm').addEventListener('submit', function(e) {
-                e.preventDefault();
-
-                const submitBtn = this.querySelector('.submit-btn');
-                const submitBtnText = submitBtn.querySelector('.submit-btn-text');
-                const submitBtnLoading = submitBtn.querySelector('.submit-btn-loading');
-
-                // Show loading state
-                submitBtnText.style.display = 'none';
-                submitBtnLoading.style.display = 'flex';
-                submitBtn.disabled = true;
-
-                // Simulate form submission (replace with actual form handling)
-                setTimeout(function() {
-                    // Reset form
-                    document.getElementById('contactForm').reset();
-
-                    // Show success message
-                    alert('{{ __("Thank you for your message! We\'ll get back to you soon.") }}');
-
-                    // Reset button state
-                    submitBtnText.style.display = 'block';
-                    submitBtnLoading.style.display = 'none';
-                    submitBtn.disabled = false;
-                }, 2000);
-            });
-
-            // Initialize map when page loads
-            document.addEventListener('DOMContentLoaded', function() {
-                initMap();
-            });
-
             // Add smooth scrolling for anchor links
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 anchor.addEventListener('click', function(e) {
@@ -1598,8 +1098,5 @@
                 });
             });
         </script>
-
-        <!-- Google Maps API (Optional - add your API key) -->
-        <!--<script async defer src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap"></script>-->
     @endpush
 </x-filament-panels::page>
