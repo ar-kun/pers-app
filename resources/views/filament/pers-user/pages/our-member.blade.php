@@ -12,7 +12,6 @@
                 /* Page Container */
                 .ourteam-main-container {
                     padding: 2rem 0;
-                    background: linear-gradient(180deg, #f9f8fd 0%, #ffffff 100%);
                     min-height: 100vh;
                     position: relative;
                     z-index: 10;
@@ -21,6 +20,7 @@
                 /* Department Section */
                 .ourteam-dept-section {
                     margin-bottom: 4rem;
+                    overflow: hidden;
                 }
 
                 .ourteam-dept-header {
@@ -28,10 +28,7 @@
                     background: linear-gradient(135deg, #2f4d65 0%, #1a2f3d 50%, #2f4d65 100%);
                     padding: 2rem 2.5rem;
                     border-radius: 24px;
-                    margin-bottom: 3rem;
-                    box-shadow:
-                        0 20px 40px rgba(47, 77, 101, 0.15),
-                        0 8px 16px rgba(47, 77, 101, 0.1);
+                    margin-bottom: 1rem;
                     transform: translateY(0);
                     transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
                     overflow: hidden;
@@ -44,7 +41,6 @@
                     left: 0;
                     right: 0;
                     bottom: 0;
-                    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%, rgba(255, 255, 255, 0.05) 100%);
                     pointer-events: none;
                 }
 
@@ -63,9 +59,6 @@
 
                 .ourteam-dept-header:hover {
                     transform: translateY(-4px) scale(1.01);
-                    box-shadow:
-                        0 30px 60px rgba(47, 77, 101, 0.25),
-                        0 12px 24px rgba(47, 77, 101, 0.15);
                 }
 
                 .ourteam-dept-header:hover::after {
@@ -164,9 +157,7 @@
                 .ourteam-photo-wrapper {
                     position: relative;
                     width: 100%;
-                    height: 30rem;
                     padding-top: 75%;
-                    /* 4:3 Aspect Ratio */
                     overflow: hidden;
                     background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
                 }
@@ -1372,10 +1363,163 @@
                         padding-bottom: 1rem;
                     }
                 }
+
+                /* demo slider image */
+                @-webkit-keyframes slide-in-images-team {
+                    from {
+                        transform: translateX(-100cqi) scale(0.75);
+                    }
+                }
+
+                @keyframes slide-in-images-team {
+                    from {
+                        transform: translateX(-100cqi) scale(0.75);
+                    }
+                }
+
+                .scroll-stack-team-wrapper {
+                    container-type: inline-size;
+                    inline-size: 100cqi;
+
+                    display: grid;
+                    grid-auto-flow: column;
+
+                    overflow-x: auto;
+                    -ms-scroll-snap-type: x mandatory;
+                    scroll-snap-type: x mandatory;
+                    -ms-scroll-chaining: none;
+                    overscroll-behavior: contain;
+                    scrollbar-color: #2f4d65 transparent;
+
+                    gap: 1rem;
+                    padding-inline: 5rem;
+                    scroll-padding-inline: 5rem;
+                    padding-block: 0px 20px;
+
+                    &::before,
+                    &::after {
+                        content: '';
+                        display: block;
+                    }
+
+                    &::before {
+                        order: 0;
+                        inline-size: 25cqi;
+                    }
+
+                    &::after {
+                        order: 11;
+                        inline-size: 80cqi;
+                    }
+
+                    .item-spacer-team {
+                        scroll-snap-align: start;
+
+                        &:nth-child(1) {
+                            order: 10;
+                            z-index: 1;
+                        }
+
+                        &:nth-child(2) {
+                            order: 9;
+                            z-index: 2;
+                        }
+
+                        &:nth-child(3) {
+                            order: 8;
+                            z-index: 3;
+                        }
+
+                        &:nth-child(4) {
+                            order: 7;
+                            z-index: 4;
+                        }
+
+                        &:nth-child(5) {
+                            order: 6;
+                            z-index: 5;
+                        }
+
+                        &:nth-child(6) {
+                            order: 5;
+                            z-index: 6;
+                        }
+
+                        &:nth-child(7) {
+                            order: 4;
+                            z-index: 7;
+                        }
+
+                        &:nth-child(8) {
+                            order: 3;
+                            z-index: 8;
+                        }
+
+                        &:nth-child(9) {
+                            order: 2;
+                            z-index: 9;
+                        }
+                    }
+
+                    .item-image-team {
+                        @supports (animation-timeline: view()) {
+                            @media (prefers-reduced-motion: no-preference) {
+                                -webkit-animation: slide-in-images-team linear both;
+                                animation: slide-in-images-team linear both;
+                                animation-timeline: view(x);
+                                animation-range: cover -75cqi contain 20cqi;
+                            }
+                        }
+
+                        flex-shrink: 0;
+                        block-size: 60cqb;
+                        aspect-ratio: 9/16;
+                        background: light-dark(#ccc, #444);
+                        box-shadow: var(--shadow-5);
+                        border-radius: 20px;
+                        overflow: clip;
+
+                        display: flex;
+
+                        @container (width < 480px)
+
+                            {
+                            block-size: 50cqb;
+                        }
+
+                        >img {
+                            inline-size: 100%;
+                            block-size: 100%;
+                            -o-object-fit: cover;
+                            object-fit: cover;
+                        }
+                    }
+                }
+
+                @layer support {
+                    .scroll-stack-team-wrapper {
+                        scrollbar-width: thin;
+                        scrollbar-color: #2f4d65 transparent;
+                        margin-left: -10px;
+                    }
+
+                    .scroll-stack-team-wrapper::-webkit-scrollbar {
+                        height: 8px;
+                    }
+
+                    .scroll-stack-team-wrapper::-webkit-scrollbar-track {
+                        background: transparent;
+
+                    }
+
+                    .scroll-stack-team-wrapper::-webkit-scrollbar-thumb {
+                        background-color: #2f4d65;
+                        border-radius: 4px;
+                    }
+                }
             </style>
         @endpush
 
-        <!-- Single root container to fix Livewire multiple root elements error -->
         <div class="ourteam-content-wrapper">
             <div class="ourteam-page-wrapper">
                 <div class="ourteam-scrollytelling-text">
@@ -1433,7 +1577,8 @@
                                     </h2>
                                 </div>
 
-                                <div class="ourteam-members-grid">
+                                <div class="scroll-stack-team-wrapper">
+
                                     @foreach ($departmentMembers as $member)
                                         @php
                                             $memberData = [
@@ -1453,77 +1598,80 @@
                                                 'social_linkedin' => $member->social_linkedin ?? '',
                                             ];
                                         @endphp
-                                        <div class="ourteam-member-card ourteam-fade-up"
-                                            onclick='openMemberModal(@json($memberData))'>
-                                            <div class="ourteam-photo-wrapper">
-                                                @if ($member->photo)
-                                                    <img src="{{ Storage::url($member->photo) }}"
-                                                        alt="{{ $member->name }}" class="ourteam-member-photo">
-                                                @else
-                                                    <div class="ourteam-photo-placeholder">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                            viewBox="0 0 24 24" stroke="currentColor"
-                                                            style="width: 80px; height: 80px;">
-                                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                                stroke-width="1.5"
-                                                                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                                                        </svg>
+                                        <div class="item-spacer-team">
+                                            <figure class="item-image-team"
+                                                onclick='openMemberModal(@json($memberData))'>
+                                                <div class="ourteam-photo-wrapper">
+                                                    @if ($member->photo)
+                                                        <img src="{{ Storage::url($member->photo) }}"
+                                                            alt="{{ $member->name }}" class="ourteam-member-photo">
+                                                    @else
+                                                        <div class="ourteam-photo-placeholder">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                                viewBox="0 0 24 24" stroke="currentColor"
+                                                                style="width: 80px; height: 80px;">
+                                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                                    stroke-width="1.5"
+                                                                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                                                            </svg>
+                                                        </div>
+                                                    @endif
+                                                    <div class="ourteam-level-badge">
+                                                        {{ $member->position->name }}
                                                     </div>
-                                                @endif
-                                                <div class="ourteam-level-badge">
-                                                    {{ $member->position->name }}
-                                                </div>
-                                            </div>
-
-                                            <div class="ourteam-member-details">
-                                                <div
-                                                    class="w-1/2 h-0.5 bg-white mx-auto -mt-10 absolute left-1/2 -translate-x-1/2 hidden md:block">
                                                 </div>
 
-                                                @if ($member->social_instagram || $member->social_twitter || $member->social_linkedin)
-                                                    <div class="ourteam-social-container"
-                                                        onclick="event.stopPropagation()">
-                                                        @if ($member->social_instagram)
-                                                            <a href="{{ $member->social_instagram }}" target="_blank"
-                                                                class="ourteam-social-btn ourteam-instagram"
-                                                                title="Instagram">
-                                                                <svg xmlns="http://www.w3.org/2000/svg" width="20"
-                                                                    height="20" viewBox="0 0 24 24"
-                                                                    fill="currentColor">
-                                                                    <path
-                                                                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                                                                </svg>
-                                                            </a>
-                                                        @endif
-
-                                                        @if ($member->social_twitter)
-                                                            <a href="{{ $member->social_twitter }}" target="_blank"
-                                                                class="ourteam-social-btn ourteam-twitter"
-                                                                title="Twitter">
-                                                                <svg xmlns="http://www.w3.org/2000/svg" width="20"
-                                                                    height="20" viewBox="0 0 24 24"
-                                                                    fill="currentColor">
-                                                                    <path
-                                                                        d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
-                                                                </svg>
-                                                            </a>
-                                                        @endif
-
-                                                        @if ($member->social_linkedin)
-                                                            <a href="{{ $member->social_linkedin }}" target="_blank"
-                                                                class="ourteam-social-btn ourteam-linkedin"
-                                                                title="LinkedIn">
-                                                                <svg xmlns="http://www.w3.org/2000/svg" width="20"
-                                                                    height="20" viewBox="0 0 24 24"
-                                                                    fill="currentColor">
-                                                                    <path
-                                                                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                                                                </svg>
-                                                            </a>
-                                                        @endif
+                                                <div class="ourteam-member-details">
+                                                    <div
+                                                        class="w-1/2 h-0.5 bg-white mx-auto -mt-10 absolute left-1/2 -translate-x-1/2 hidden md:block">
                                                     </div>
-                                                @endif
-                                            </div>
+
+                                                    @if ($member->social_instagram || $member->social_twitter || $member->social_linkedin)
+                                                        <div class="ourteam-social-container"
+                                                            onclick="event.stopPropagation()">
+                                                            @if ($member->social_instagram)
+                                                                <a href="{{ $member->social_instagram }}"
+                                                                    target="_blank"
+                                                                    class="ourteam-social-btn ourteam-instagram"
+                                                                    title="Instagram">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                                                        width="20" height="20"
+                                                                        viewBox="0 0 24 24" fill="currentColor">
+                                                                        <path
+                                                                            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                                                                    </svg>
+                                                                </a>
+                                                            @endif
+
+                                                            @if ($member->social_twitter)
+                                                                <a href="{{ $member->social_twitter }}" target="_blank"
+                                                                    class="ourteam-social-btn ourteam-twitter"
+                                                                    title="Twitter">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                                                        width="20" height="20"
+                                                                        viewBox="0 0 24 24" fill="currentColor">
+                                                                        <path
+                                                                            d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+                                                                    </svg>
+                                                                </a>
+                                                            @endif
+
+                                                            @if ($member->social_linkedin)
+                                                                <a href="{{ $member->social_linkedin }}" target="_blank"
+                                                                    class="ourteam-social-btn ourteam-linkedin"
+                                                                    title="LinkedIn">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                                                        width="20" height="20"
+                                                                        viewBox="0 0 24 24" fill="currentColor">
+                                                                        <path
+                                                                            d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                                                                    </svg>
+                                                                </a>
+                                                            @endif
+                                                        </div>
+                                                    @endif
+                                                </div>
+                                            </figure>
                                         </div>
                                     @endforeach
                                 </div>
