@@ -1435,8 +1435,26 @@
 
                                 <div class="ourteam-members-grid">
                                     @foreach ($departmentMembers as $member)
+                                        @php
+                                            $memberData = [
+                                                'id' => $member->id,
+                                                'name' => $member->name,
+                                                'position' => ['name' => $member->position->name],
+                                                'department' => ['name' => $member->department->name],
+                                                'bio' =>
+                                                    app()->getLocale() === 'en'
+                                                        ? $member->bio_en ?? ($member->bio ?? '')
+                                                        : $member->bio ?? '',
+                                                'bio_en' => $member->bio_en ?? '',
+                                                'email' => $member->email ?? '',
+                                                'photo' => $member->photo ? Storage::url($member->photo) : '',
+                                                'social_instagram' => $member->social_instagram ?? '',
+                                                'social_twitter' => $member->social_twitter ?? '',
+                                                'social_linkedin' => $member->social_linkedin ?? '',
+                                            ];
+                                        @endphp
                                         <div class="ourteam-member-card ourteam-fade-up"
-                                            onclick="openMemberModal({{ $member }})">
+                                            onclick='openMemberModal(@json($memberData))'>
                                             <div class="ourteam-photo-wrapper">
                                                 @if ($member->photo)
                                                     <img src="{{ Storage::url($member->photo) }}"
@@ -1576,36 +1594,10 @@
 
         </div> <!-- Close ourteam-content-wrapper -->
 
-        {{-- @dd($groupedMembers) --}}
         @push('scripts')
             <script>
-                // Members data (SAFE JSON)
-                const membersData = {!! json_encode(
-                    $groupedMembers->flatMap(function ($members) {
-                        return $members->mapWithKeys(function ($m) {
-                            return [
-                                (string) $m->id => [
-                                    'id' => $m->id,
-                                    'name' => $m->name,
-                                    'position' => $m->position->name,
-                                    'department' => $m->department->name,
-                                    'bio' => app()->getLocale() === 'en' ? $m->bio_en ?? ($m->bio ?? '') : $m->bio ?? '',
-                                    'email' => $m->email ?? '',
-                                    'photo' => $m->photo ? Storage::url($m->photo) : '',
-                                    'social_instagram' => $m->social_instagram ?? '',
-                                    'social_twitter' => $m->social_twitter ?? '',
-                                    'social_linkedin' => $m->social_linkedin ?? '',
-                                ],
-                            ];
-                        });
-                    }),
-                    JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE,
-                ) !!};
-
                 // Open modal
                 function openMemberModal(member) {
-                    console.log(member);
-                    console.log(member.id);
                     if (!member) return;
 
                     const modal = document.getElementById('memberModal');
