@@ -52,6 +52,7 @@ class OurMember extends Page
     public function getMembersNames()
     {
         $memberNames = Member::select('name')->orderBy('name')->limit(100)->latest()->get();
+
         return $memberNames->shuffle();
     }
 }
