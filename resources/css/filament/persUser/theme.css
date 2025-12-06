@@ -2223,3 +2223,18 @@ body {
     }
 }
 /** Our Member End */
+
+/* badge */
+.post-badge {
+    @apply inline-flex items-center rounded-md px-2 py-1 text-xs font-medium inset-ring mb-2;
+}
+.post-badge.news {
+    @apply bg-green-50 text-green-700 inset-ring-green-600/20;
+}
+.post-badge.announcement {
+    @apply bg-yellow-50 text-yellow-800 inset-ring-yellow-600/20;
+}
+.post-badge.default {
+    @apply bg-gray-50 text-gray-700 inset-ring-gray-600/20;
+}
+/* end badge */
