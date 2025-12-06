@@ -811,12 +811,6 @@
                 transition: all 0.3s ease;
             }
 
-            .tag:hover {
-                background: #2f4d65;
-                color: white;
-                transform: translateY(-2px);
-            }
-
             .tag svg {
                 width: 1rem;
                 height: 1rem;
@@ -826,12 +820,24 @@
                 background: linear-gradient(135deg, #2f4d65, #1a2f3d);
                 color: white;
                 border-color: #2f4d65;
+                box-shadow: 2px 2px 2px 0px rgba(47, 77, 101, 0.5);
+            }
+
+            .category-tag:hover {
+                background: linear-gradient(135deg, #4b6e85, #2a3f4e);
+                box-shadow: 0 0 0 0 rgba(47, 77, 101, 0);
             }
 
             .type-tag {
                 background: linear-gradient(135deg, #059669, #047857);
                 color: white;
                 border-color: #059669;
+                box-shadow: 2px 2px 2px 0px rgba(5, 150, 105, 0.5);
+            }
+
+            .type-tag:hover {
+                background: linear-gradient(135deg, #20c697, #0f9f76);
+                box-shadow: 0 0 0 0 rgba(5, 150, 105, 0);
             }
 
             /* Article Actions */
