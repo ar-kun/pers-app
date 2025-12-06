@@ -2,11 +2,10 @@
 
 namespace App\Filament\PersUser\Pages;
 
-use App\Models\Post as PostModel;
 use App\Models\Category;
-use App\Models\Type;
-use App\Models\Language;
+use App\Models\Post as PostModel;
 use App\Models\Status;
+use App\Models\Type;
 use Filament\Pages\Page;
 use Illuminate\Contracts\Support\Htmlable;
 use Livewire\WithPagination;
@@ -18,8 +17,11 @@ class Post extends Page
     protected string $view = 'filament.pers-user.pages.post';
 
     public $search = '';
+
     public $selectedCategory = '';
+
     public $selectedType = '';
+
     public $sortBy = 'latest';
 
     protected $queryString = [
@@ -78,8 +80,8 @@ class Post extends Page
         // Search functionality
         if ($this->search) {
             $query->whereHas('postTranslation', function ($q) {
-                $q->where('title', 'like', '%' . $this->search . '%')
-                    ->orWhere('content', 'like', '%' . $this->search . '%');
+                $q->where('title', 'like', '%'.$this->search.'%')
+                    ->orWhere('content', 'like', '%'.$this->search.'%');
             });
         }
 

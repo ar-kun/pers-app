@@ -333,7 +333,8 @@
 
                             <!-- Submit Button -->
                             <button type="submit"
-                                class="text-md py-2 px-5 bg-[#D5EEF0] rounded-xl border border-[#2F4D65] text-[#2F4D65] w-full"
+                                class="text-md py-2 px-5 rounded-xl border border-[#2F4D65] custom-button-shadow text-white w-full"
+                                style="background: linear-gradient(135deg, #2f4d65, #1a2f3d);"
                                 :class="{ 'opacity-75 cursor-not-allowed': submitted }" :disabled="submitted">
                                 <span x-show="!submitted">Kirim</span>
                                 <span x-show="submitted" class="flex items-center gap-2">
@@ -841,8 +842,8 @@
             }
 
             .map-btn:not(.secondary) {
-                background: linear-gradient(135deg, #bbd6d8, #d0eff1);
-                color: #2f4d65;
+                background: linear-gradient(135deg, #2f4d65, #1a2f3d);
+                color: #e0e0e0;
             }
 
             .map-btn.secondary {
