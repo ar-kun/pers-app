@@ -8,7 +8,8 @@
                 sekarang untuk menikmati pengalaman membaca yang lebih cepat dan lebih nyaman.</p>
             <div class="" x-data="{ open: false }" @keydown.escape.window="open = false">
                 <a href="#" @click.prevent="open = true"
-                    class="text-lg py-3 px-8 bg-[#D5EEF0] rounded-full border border-[#2F4D65] custom-button-shadow">Unduh
+                    class="text-lg py-3 px-8 rounded-full border border-[#2F4D65] text-white custom-button-shadow"
+                    style="background: linear-gradient(135deg, #2f4d65, #1a2f3d);">Unduh
                     Sekarang</a>
 
                 <!-- Modal -->
@@ -59,11 +60,12 @@
         <div class="flex flex-col md:flex-row items-center justify-between mb-4">
             <div class="">
                 <h2 class="text-xl md:text-2xl font-bold text-[#2F4D65]"><span
-                        class="border-b-2 border-[#b1f0f5]">Berita</span> Terbaru</h2>
+                        class="border-b-2 border-[#2f4d65]">Berita</span> Terbaru</h2>
                 <p class="text-sm text-gray-600">Dapatkan informasi terkini seputar berita dan artikel menarik.</p>
             </div>
             <a href="#"
-                class="text-md py-2 px-5 bg-[#D5EEF0] rounded-full border border-[#2F4D65] custom-button-shadow text-[#2F4D65]">Lihat
+                class="text-md py-2 px-5 rounded-full border border-[#2F4D65] custom-button-shadow text-white"
+                style="background: linear-gradient(135deg, #2f4d65, #1a2f3d);">Lihat
                 Semua Berita</a>
         </div>
         <div x-data="{
@@ -254,7 +256,8 @@
                 tunjukkan bakatmu sekarang!</p>
             <div class="">
                 <a href="#"
-                    class="text-md py-2 px-5 bg-[#D5EEF0] rounded-full border border-[#2F4D65] custom-button-shadow text-[#2F4D65]">Kirim
+                    class="text-md py-2 px-5 rounded-full border border-[#2F4D65] custom-button-shadow text-white"
+                    style="background: linear-gradient(135deg, #2f4d65, #1a2f3d);">Kirim
                     Sekarang</a>
                 {{-- <a href="#" class="text-lg py-3 px-8 bg-[#2F4D65] rounded-full border border-[#2F4D65] text-white custom-button-shadow">Kirim Sekarang</a> --}}
             </div>
@@ -266,7 +269,7 @@
         <div class="flex flex-col md:flex-row items-center justify-between mb-4">
             <div class="">
                 <h2 class="text-xl md:text-2xl font-bold text-[#2F4D65]"><span
-                        class="border-b-2 border-[#b1f0f5]">Hubungi</span> kami untuk pertanyaan lainnya!</h2>
+                        class="border-b-2 border-[#2f4d65]">Hubungi</span> kami untuk pertanyaan lainnya!</h2>
             </div>
         </div>
         <div class="flex flex-col lg:flex-row gap-8">
@@ -426,7 +429,8 @@
 
                         <!-- Submit Button -->
                         <button type="submit"
-                            class="text-md py-2 px-5 bg-[#D5EEF0] rounded-xl border border-[#2F4D65] custom-button-shadow text-[#2F4D65] w-full"
+                            class="text-md py-2 px-5 rounded-xl border border-[#2F4D65] custom-button-shadow text-white w-full"
+                            style="background: linear-gradient(135deg, #2f4d65, #1a2f3d);"
                             :class="{ 'opacity-75 cursor-not-allowed': submitted }" :disabled="submitted">
                             <span x-show="!submitted">Kirim</span>
                             <span x-show="submitted" class="flex items-center gap-2">
@@ -511,7 +515,7 @@
         <div class="flex flex-col md:flex-row items-center justify-between mb-6">
             <div>
                 <h2 class="text-xl md:text-2xl font-bold text-[#2F4D65]">
-                    <span class="border-b-2 border-[#b1f0f5]">Instagram</span> Kami
+                    <span class="border-b-2 border-[#2f4d65]">Instagram</span> Kami
                 </h2>
                 <p class="text-sm text-gray-600">Ikuti journey kami di Instagram dan lihat konten terbaru!</p>
             </div>
@@ -615,7 +619,8 @@
         <!-- Load More / Visit Instagram Button -->
         <div x-show="posts.length > 0" x-transition class="flex justify-center">
             <button @click="loadMore()" :disabled="loading"
-                class="group relative inline-flex items-center gap-3 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none  text-md py-2 px-5 bg-[#D5EEF0] rounded-xl border border-[#2F4D65] custom-button-shadow text-[#2F4D65]">
+                class="group relative inline-flex items-center gap-3 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none  text-md py-2 px-5 rounded-xl border border-[#2F4D65] custom-button-shadow text-white"
+                style="background: linear-gradient(135deg, #2f4d65, #1a2f3d);">
 
                 <!-- Loading Spinner -->
                 <svg x-show="loading" class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none"
