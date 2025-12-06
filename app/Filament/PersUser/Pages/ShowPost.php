@@ -2,10 +2,9 @@
 
 namespace App\Filament\PersUser\Pages;
 
-use App\Models\Post;
 use App\Models\Category;
+use App\Models\Post;
 use App\Models\Status;
-use App\Models\Type;
 use Filament\Pages\Page;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -19,7 +18,9 @@ class ShowPost extends Page
     protected static bool $shouldRegisterNavigation = false;
 
     public $post;
+
     public $relatedPosts;
+
     public $randomPosts;
 
     public function getTitle(): string|Htmlable
@@ -49,7 +50,7 @@ class ShowPost extends Page
             $this->relatedPosts = Post::with([
                 'postTranslation',
                 'category',
-                'type'
+                'type',
             ])
                 ->where('category_id', $this->post->category_id)
                 ->where('id', '!=', $this->post->id)
@@ -62,7 +63,7 @@ class ShowPost extends Page
             $this->randomPosts = Post::with([
                 'postTranslation',
                 'category',
-                'type'
+                'type',
             ])
                 ->where('id', '!=', $this->post->id)
                 ->where('status_id', Status::PUBLISHED)
@@ -88,7 +89,7 @@ class ShowPost extends Page
     // Helper methods for the view
     public function getReadingTime(): string
     {
-        if (!$this->post || !$this->post->postTranslation) {
+        if (! $this->post || ! $this->post->postTranslation) {
             return '5 min';
         }
 
@@ -96,7 +97,7 @@ class ShowPost extends Page
         $wordCount = str_word_count($content);
         $readingTime = max(1, ceil($wordCount / 200)); // Average reading speed: 200 words per minute
 
-        return $readingTime . ' min';
+        return $readingTime.' min';
     }
 
     public function getFormattedDate(): string
