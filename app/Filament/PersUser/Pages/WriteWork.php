@@ -76,8 +76,8 @@ class WriteWork extends Page
         // Search functionality
         if ($this->search) {
             $query->whereHas('postTranslation', function ($q) {
-                $q->where('title', 'like', '%' . $this->search . '%')
-                    ->orWhere('content', 'like', '%' . $this->search . '%');
+                $q->where('title', 'like', '%'.$this->search.'%')
+                    ->orWhere('content', 'like', '%'.$this->search.'%');
             });
         }
 
@@ -110,6 +110,7 @@ class WriteWork extends Page
     public function getReadingTime($content): int
     {
         $wordCount = str_word_count(strip_tags($content ?? ''));
+
         return max(1, ceil($wordCount / 200)); // Average reading speed: 200 words per minute
     }
 
