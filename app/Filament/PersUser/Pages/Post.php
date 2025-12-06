@@ -74,6 +74,8 @@ class Post extends Page
         $query = PostModel::with(['postTranslation', 'category', 'type'])
             ->whereHas('postTranslation')
             ->where('status_id', Status::PUBLISHED)
+            ->where('category_id', '!=', Category::KARYA_TULIS)
+            ->where('type_id', '!=', Type::WRITTEN_WORK)
             ->whereNotNull('published_at')
             ->where('published_at', '<=', now());
 
@@ -114,12 +116,12 @@ class Post extends Page
 
     public function getCategories()
     {
-        return Category::orderBy('name')->get();
+        return Category::select('id', 'name', 'name_en')->where('id', '!=', Category::KARYA_TULIS)->orderBy('name')->get();
     }
 
     public function getTypes()
     {
-        return Type::orderBy('name')->get();
+        return Type::select('id', 'name', 'name_en')->where('id', '!=', Type::WRITTEN_WORK)->orderBy('name')->get();
     }
 
     public static function getNavigationIcon(): ?string
