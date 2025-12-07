@@ -11,6 +11,87 @@ body {
     font-optical-sizing: auto;
 }
 
+@layer components {
+    .fi-panel-persUser .fi-topbar-ctn .fi-topbar .fi-topbar-nav-groups {
+        @apply lg:pt-2;
+    }
+    .fi-panel-persUser
+        .fi-topbar-ctn
+        .fi-topbar
+        .fi-topbar-nav-groups
+        .fi-topbar-item
+        a {
+        @apply duration-700 after:block after:origin-left after:scale-x-0 after:border-b-2 after:border-[#2F4D65] after:pb-2 after:transition-all after:content-[''] hover:after:scale-x-100 inline-block hover:bg-transparent;
+    }
+    .fi-panel-persUser
+        .fi-topbar-ctn
+        .fi-topbar
+        .fi-topbar-nav-groups
+        .fi-topbar-item.fi-active
+        a {
+        background-color: unset;
+        @apply after:block after:origin-left after:border-b-2 after:border-[#2F4D65] after:pb-1 after:transition-all after:content-[''] after:scale-x-100 inline-block;
+    }
+
+    .fi-panel-persUser
+        .fi-topbar-ctn
+        .fi-topbar
+        .fi-topbar-nav-groups
+        .fi-topbar-item.fi-active
+        a
+        .fi-topbar-item-label {
+        @apply text-[#2F4D65];
+    }
+
+    .fi-panel-persUser
+        .fi-topbar-ctn
+        .fi-topbar
+        .fi-topbar-nav-groups
+        .fi-dropdown
+        .fi-dropdown-trigger
+        .fi-topbar-item
+        .fi-topbar-item-btn {
+        @apply duration-700 after:block after:origin-left after:scale-x-0 after:border-b-2 after:border-[#2F4D65] after:pb-2 after:transition-all after:content-[''] hover:after:scale-x-100 inline-block hover:bg-transparent;
+    }
+
+    .fi-panel-persUser
+        .fi-topbar-ctn
+        .fi-topbar
+        .fi-topbar-nav-groups
+        .fi-dropdown
+        .fi-dropdown-trigger
+        .fi-topbar-item.fi-active
+        .fi-topbar-item-btn {
+        background-color: unset;
+        @apply after:block after:origin-left after:border-b-2 after:border-[#2F4D65] after:pb-1 after:transition-all after:content-[''] after:scale-x-100 inline-block;
+    }
+
+    .fi-panel-persUser
+        .fi-topbar-ctn
+        .fi-topbar
+        .fi-topbar-nav-groups
+        .fi-dropdown
+        .fi-dropdown-trigger
+        .fi-topbar-item.fi-active
+        .fi-topbar-item-btn
+        .fi-topbar-item-label,
+    .fi-panel-persUser
+        .fi-topbar-ctn
+        .fi-topbar
+        .fi-topbar-nav-groups
+        .fi-dropdown
+        .fi-dropdown-trigger
+        .fi-topbar-item.fi-active
+        .fi-topbar-item-btn
+        .fi-topbar-group-toggle-icon {
+        @apply text-[#2F4D65] inline;
+    }
+
+    .fi-panel-persUser .fi-sidebar .fi-sidebar-nav .fi-sidebar-nav-groups {
+        @apply gap-0;
+    }
+}
+
 .fi-main.fi-width-7xl {
     @apply max-w-9/10;
 }
