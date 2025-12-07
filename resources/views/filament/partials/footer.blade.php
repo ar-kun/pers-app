@@ -46,9 +46,12 @@
             <div class="footer-section footer-links">
                 <h3 class="footer-title">Situs Terkait</h3>
                 <ul class="footer-list">
-                    <li><a href="#" class="footer-link">Ekspresikan Kreativitasmu!</a></li>
-                    <li><a href="#" class="footer-link">Menjadi Bagian dari Kami!</a></li>
-                    <li><a href="#" class="footer-link">Menjadi Media Partner UPM UMMI</a></li>
+                    <li><a target="_blank" href="{{ route('filament.manage.resources.writtens.index') }}"
+                            class="footer-link">Ekspresikan Kreativitasmu!</a></li>
+                    <li><a href="#" class="footer-link" onclick="openDevModal(event)">Menjadi Bagian dari
+                            Kami!</a></li>
+                    <li><a href="#" class="footer-link" onclick="openDevModal(event)">Menjadi Media Partner UPM
+                            UMMI</a></li>
                     <li><a href="https://ummi.ac.id/" class="footer-link" target="_blank">Universitas Muhammadiyah
                             Sukabumi</a></li>
                     <li><a href="https://pmb.ummi.ac.id/" class="footer-link" target="_blank">PMB UMMI</a></li>
@@ -100,13 +103,74 @@
                         class="underline text-blue-500">@arkun</a>. All rights reserved.
                 </p>
                 <div class="footer-bottom-links">
-                    <a href="#" class="footer-bottom-link">Privacy Policy</a>
+                    <a href="#" onclick="openDevModal(event)" class="footer-bottom-link">Privacy Policy</a>
                     <span class="footer-divider">|</span>
-                    <a href="#" class="footer-bottom-link">Terms of Service</a>
+                    <a href="#" onclick="openDevModal(event)" class="footer-bottom-link">Terms of Service</a>
                     <span class="footer-divider">|</span>
-                    <a href="#" class="footer-bottom-link">Cookie Policy</a>
+                    <a href="#" onclick="openDevModal(event)" class="footer-bottom-link">Cookie Policy</a>
                 </div>
             </div>
         </div>
     </div>
 </footer>
+
+<!-- Development Modal -->
+<div id="devModal" class="dev-modal">
+    <div class="dev-modal-overlay" onclick="closeDevModal()"></div>
+    <div class="dev-modal-content">
+        <div class="dev-modal-header">
+            <div class="dev-modal-icon">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="48" height="48">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                </svg>
+            </div>
+            <button class="dev-modal-close" onclick="closeDevModal()" aria-label="Close">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                    </path>
+                </svg>
+            </button>
+        </div>
+        <div class="dev-modal-body">
+            <h3 class="dev-modal-title">
+                {{ app()->getLocale() == 'id' ? 'Fitur Dalam Pengembangan' : 'Feature Under Development' }}</h3>
+            <p class="dev-modal-text">
+                @if (app()->getLocale() == 'id')
+                    Mohon maaf, fitur ini masih dalam tahap pengembangan dan akan segera tersedia.
+                    Terima kasih atas kesabaran Anda.
+                @else
+                    Sorry, this feature is still under development and will be available soon.
+                    Thank you for your patience.
+                @endif
+            </p>
+            <div class="dev-modal-footer">
+                <button onclick="closeDevModal()" class="dev-modal-button">
+                    {{ app()->getLocale() == 'id' ? 'Mengerti' : 'Understood' }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openDevModal(event) {
+        event.preventDefault();
+        const modal = document.getElementById('devModal');
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeDevModal() {
+        const modal = document.getElementById('devModal');
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    // Close modal when pressing Escape key
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            closeDevModal();
+        }
+    });
+</script>

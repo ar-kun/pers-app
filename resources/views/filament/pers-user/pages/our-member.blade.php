@@ -61,6 +61,8 @@
 
                                     @foreach ($departmentMembers as $member)
                                         @php
+                                            $isBirthday = $member->isBirthdayToday();
+                                            $memberAge = $member->getAge();
                                             $memberData = [
                                                 'id' => $member->id,
                                                 'name' => $member->name,
@@ -76,9 +78,24 @@
                                                 'social_instagram' => $member->social_instagram ?? '',
                                                 'social_twitter' => $member->social_twitter ?? '',
                                                 'social_linkedin' => $member->social_linkedin ?? '',
+                                                'is_birthday' => $isBirthday,
+                                                'age' => $memberAge,
                                             ];
                                         @endphp
-                                        <div class="item-spacer-team">
+                                        <div class="item-spacer-team {{ $isBirthday ? 'is-birthday' : '' }}">
+                                            @if ($isBirthday)
+                                                <div class="birthday-decoration"
+                                                    onclick='event.stopPropagation(); openBirthdayModal(@json($memberData))'>
+                                                    <div class="birthday-icon">🎂</div>
+                                                    <div class="birthday-confetti">
+                                                        <div class="confetti"></div>
+                                                        <div class="confetti"></div>
+                                                        <div class="confetti"></div>
+                                                        <div class="confetti"></div>
+                                                        <div class="confetti"></div>
+                                                    </div>
+                                                </div>
+                                            @endif
                                             <figure class="item-image-team"
                                                 onclick='openMemberModal(@json($memberData))'>
                                                 <div class="ourteam-photo-wrapper">
@@ -137,7 +154,8 @@
                                                             @endif
 
                                                             @if ($member->social_linkedin)
-                                                                <a href="{{ $member->social_linkedin }}" target="_blank"
+                                                                <a href="{{ $member->social_linkedin }}"
+                                                                    target="_blank"
                                                                     class="ourteam-social-btn ourteam-linkedin"
                                                                     title="LinkedIn">
                                                                     <svg xmlns="http://www.w3.org/2000/svg"
@@ -159,6 +177,39 @@
                         @endif
                     @endforeach
                 @endif
+            </div>
+
+            <!-- Birthday Modal -->
+            <div id="birthdayModal" class="birthday-modal">
+                <div class="birthday-modal-overlay" onclick="closeBirthdayModal()"></div>
+                <div class="birthday-modal-content">
+                    <button class="birthday-modal-close" onclick="closeBirthdayModal()" aria-label="Close">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24"
+                            height="24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+
+                    <div class="birthday-modal-header">
+                        <div class="birthday-modal-icon">🎉</div>
+                        <div id="birthdayAvatar" class="birthday-modal-avatar-container"></div>
+                        <h2 id="birthdayName" class="birthday-modal-name"></h2>
+                        <div id="birthdayAge" class="birthday-modal-age"></div>
+                    </div>
+
+                    <div class="birthday-modal-body">
+                        <div class="birthday-wishes">
+                            <p id="birthdayMessage" class="birthday-message"></p>
+                        </div>
+                    </div>
+
+                    <div class="birthday-balloons">
+                        <div class="balloon"></div>
+                        <div class="balloon"></div>
+                        <div class="balloon"></div>
+                    </div>
+                </div>
             </div>
 
             <!-- Member Detail Modal -->
@@ -224,6 +275,67 @@
 
         @push('scripts')
             <script>
+                // Birthday wishes generator
+                function getBirthdayWish(name, age, locale = 'id') {
+                    const wishes = {
+                        id: [
+                            `Selamat Ulang Tahun ke-${age}, ${name}! 🎉 Semoga tahun ini membawa lebih banyak kebahagiaan, kesuksesan, dan berkah dalam setiap langkahmu. Terus menginspirasi dan bersinar!`,
+                            `Happy Birthday ${name}! 🎂 Di hari istimewamu yang ke-${age}, semoga semua impian dan harapanmu menjadi kenyataan. Tetap semangat dan terus berkarya!`,
+                            `Selamat merayakan hari spesialmu, ${name}! 🎈 Usia ${age} tahun adalah momen indah untuk merayakan pencapaianmu. Semoga selalu diberkahi kesehatan dan kebahagiaan!`,
+                            `Hore! Hari ini adalah hari istimewa ${name}! 🥳 Selamat ulang tahun yang ke-${age}! Terima kasih telah menjadi bagian penting dari keluarga besar UPM UMMI. Semoga sukses selalu!`,
+                            `${name}, selamat ulang tahun! 🎊 Di usia ${age} tahun ini, semoga kamu terus berkembang dan meraih cita-citamu. Tetaplah menjadi pribadi yang luar biasa!`
+                        ],
+                        en: [
+                            `Happy ${age}th Birthday, ${name}! 🎉 May this year bring you more happiness, success, and blessings in every step. Keep inspiring and shining!`,
+                            `Happy Birthday ${name}! 🎂 On your special ${age}th day, may all your dreams and wishes come true. Stay enthusiastic and keep creating!`,
+                            `Happy birthday, ${name}! 🎈 ${age} years old is a beautiful moment to celebrate your achievements. May you always be blessed with health and happiness!`,
+                            `Hooray! Today is ${name}'s special day! 🥳 Happy ${age}th birthday! Thank you for being an important part of the UPM UMMI family. Wishing you continued success!`,
+                            `${name}, happy birthday! 🎊 At ${age} years old, may you continue to grow and achieve your dreams. Keep being an amazing person!`
+                        ]
+                    };
+
+                    const messages = wishes[locale] || wishes.id;
+                    return messages[Math.floor(Math.random() * messages.length)];
+                }
+
+                function openBirthdayModal(member) {
+                    if (!member || !member.is_birthday) return;
+
+                    const modal = document.getElementById('birthdayModal');
+                    const locale = '{{ app()->getLocale() }}';
+
+                    // Set avatar
+                    const avatarContainer = document.getElementById('birthdayAvatar');
+                    avatarContainer.innerHTML = member.photo ?
+                        `<img src="${member.photo}" class="birthday-avatar">` :
+                        `<div class="birthday-avatar-placeholder">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                            </svg>
+                        </div>`;
+
+                    // Set name and age
+                    document.getElementById('birthdayName').textContent = member.name;
+                    document.getElementById('birthdayAge').textContent = member.age ?
+                        (locale === 'en' ? `Turning ${member.age} today!` : `Berusia ${member.age} tahun hari ini!`) :
+                        (locale === 'en' ? 'Birthday Today!' : 'Ulang Tahun Hari Ini!');
+
+                    // Generate and set birthday message
+                    const message = getBirthdayWish(member.name, member.age || '🎂', locale);
+                    document.getElementById('birthdayMessage').textContent = message;
+
+                    // Show modal
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+
+                function closeBirthdayModal() {
+                    const modal = document.getElementById('birthdayModal');
+                    modal.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+
                 function openMemberModal(member) {
                     if (!member) return;
 
@@ -334,7 +446,17 @@
                 });
 
                 document.addEventListener('keydown', (e) => {
-                    if (e.key === 'Escape') closeMemberModal();
+                    if (e.key === 'Escape') {
+                        closeMemberModal();
+                        closeBirthdayModal();
+                    }
+                });
+
+                // Close birthday modal on overlay click
+                document.getElementById('birthdayModal')?.addEventListener('click', (e) => {
+                    if (e.target === e.currentTarget || e.target.classList.contains('birthday-modal-overlay')) {
+                        closeBirthdayModal();
+                    }
                 });
             </script>
         @endpush
