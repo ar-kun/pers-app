@@ -2336,6 +2336,7 @@ body {
 .dev-modal {
     @apply hidden fixed inset-0;
     z-index: 9999;
+    -webkit-animation: fadeIn 0.3s ease-out;
     animation: fadeIn 0.3s ease-out;
 }
 
@@ -2349,6 +2350,7 @@ body {
 
 .dev-modal-content {
     @apply relative bg-white rounded-2xl max-w-lg w-[90%] shadow-2xl overflow-hidden;
+    -webkit-animation: slideUp 0.3s ease-out;
     animation: slideUp 0.3s ease-out;
 }
 
@@ -2400,12 +2402,32 @@ body {
     @apply translate-y-0;
 }
 
+@-webkit-keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
 @keyframes fadeIn {
     from {
         opacity: 0;
     }
     to {
         opacity: 1;
+    }
+}
+
+@-webkit-keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
     }
 }
 
@@ -2446,3 +2468,481 @@ body {
     }
 }
 /* End Development Modal */
+
+/* Birthday Decoration */
+.item-spacer-team.is-birthday {
+    position: relative;
+    -webkit-animation: birthdayPulse 2s ease-in-out infinite;
+    animation: birthdayPulse 2s ease-in-out infinite;
+}
+
+@-webkit-keyframes birthdayPulse {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+@keyframes birthdayPulse {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+.birthday-decoration {
+    @apply absolute top-5 left-2 cursor-pointer;
+    z-index: 10;
+    -webkit-animation: bounce 1s ease-in-out infinite;
+    animation: bounce 1s ease-in-out infinite;
+}
+
+.birthday-icon {
+    @apply text-4xl filter drop-shadow-lg;
+    -webkit-animation: rotate 3s linear infinite;
+    animation: rotate 3s linear infinite;
+}
+
+@-webkit-keyframes bounce {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes bounce {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@-webkit-keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(-15deg);
+    }
+    50% {
+        transform: rotate(0deg);
+    }
+    75% {
+        transform: rotate(15deg);
+    }
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(-15deg);
+    }
+    50% {
+        transform: rotate(0deg);
+    }
+    75% {
+        transform: rotate(15deg);
+    }
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+.birthday-confetti {
+    @apply absolute inset-0 pointer-events-none;
+}
+
+.confetti {
+    @apply absolute w-2 h-2 rounded-full;
+    -webkit-animation: confettiFall 3s linear infinite;
+    animation: confettiFall 3s linear infinite;
+}
+
+.confetti:nth-child(1) {
+    @apply bg-red-500;
+    left: 10%;
+    -webkit-animation-delay: 0s;
+    animation-delay: 0s;
+}
+
+.confetti:nth-child(2) {
+    @apply bg-blue-500;
+    left: 30%;
+    -webkit-animation-delay: 0.5s;
+    animation-delay: 0.5s;
+}
+
+.confetti:nth-child(3) {
+    @apply bg-yellow-500;
+    left: 50%;
+    -webkit-animation-delay: 1s;
+    animation-delay: 1s;
+}
+
+.confetti:nth-child(4) {
+    @apply bg-green-500;
+    left: 70%;
+    -webkit-animation-delay: 1.5s;
+    animation-delay: 1.5s;
+}
+
+.confetti:nth-child(5) {
+    @apply bg-purple-500;
+    left: 90%;
+    -webkit-animation-delay: 2s;
+    animation-delay: 2s;
+}
+
+@-webkit-keyframes confettiFall {
+    0% {
+        transform: translateY(-100%) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(300%) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-100%) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(300%) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Birthday Modal */
+.birthday-modal {
+    @apply hidden fixed inset-0;
+    z-index: 10000;
+    -webkit-animation: fadeIn 0.3s ease-out;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.birthday-modal.active {
+    @apply flex items-center justify-center;
+}
+
+.birthday-modal-overlay {
+    @apply absolute inset-0 bg-black/80 backdrop-blur-sm;
+}
+
+.birthday-modal-content {
+    @apply relative bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 rounded-3xl max-w-2xl w-[90%] shadow-2xl overflow-hidden;
+    -webkit-animation: slideUpBounce 0.5s ease-out;
+    animation: slideUpBounce 0.5s ease-out;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+}
+
+.birthday-modal-content::before {
+    content: "";
+    @apply absolute inset-0 rounded-3xl;
+    background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+    z-index: -1;
+    -webkit-animation: borderRotate 3s linear infinite;
+    animation: borderRotate 3s linear infinite;
+}
+
+@-webkit-keyframes slideUpBounce {
+    0% {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+    70% {
+        transform: translateY(-10px) scale(1.02);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes slideUpBounce {
+    0% {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+    70% {
+        transform: translateY(-10px) scale(1.02);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@-webkit-keyframes borderRotate {
+    0% {
+        -webkit-filter: hue-rotate(0deg);
+        filter: hue-rotate(0deg);
+    }
+    100% {
+        -webkit-filter: hue-rotate(360deg);
+        filter: hue-rotate(360deg);
+    }
+}
+
+@keyframes borderRotate {
+    0% {
+        -webkit-filter: hue-rotate(0deg);
+        filter: hue-rotate(0deg);
+    }
+    100% {
+        -webkit-filter: hue-rotate(360deg);
+        filter: hue-rotate(360deg);
+    }
+}
+
+.birthday-modal-close {
+    @apply absolute top-4 right-4 bg-white/80 hover:bg-white border-0 text-gray-700 hover:text-gray-900 cursor-pointer p-2 rounded-full transition-all duration-200 flex items-center justify-center shadow-lg;
+    z-index: 10;
+}
+
+.birthday-modal-header {
+    @apply relative px-8 pt-12 pb-6 text-center;
+}
+
+.birthday-modal-icon {
+    @apply text-6xl mb-4;
+    -webkit-animation: iconPop 0.6s ease-out;
+    animation: iconPop 0.6s ease-out;
+}
+
+@-webkit-keyframes iconPop {
+    0% {
+        transform: scale(0);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes iconPop {
+    0% {
+        transform: scale(0);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.birthday-modal-avatar-container {
+    @apply mb-4 flex justify-center;
+}
+
+.birthday-avatar {
+    @apply w-32 h-32 rounded-full object-cover border-4 border-white shadow-xl;
+    -webkit-animation: avatarBounce 1s ease-out;
+    animation: avatarBounce 1s ease-out;
+}
+
+.birthday-avatar-placeholder {
+    @apply w-32 h-32 rounded-full bg-gradient-to-br from-purple-400 to-pink-400 flex items-center justify-center border-4 border-white shadow-xl;
+    -webkit-animation: avatarBounce 1s ease-out;
+    animation: avatarBounce 1s ease-out;
+}
+
+.birthday-avatar-placeholder svg {
+    @apply text-white;
+}
+
+@-webkit-keyframes avatarBounce {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes avatarBounce {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.birthday-modal-name {
+    @apply text-3xl font-bold mb-2;
+    background: linear-gradient(45deg, #667eea, #764ba2, #f093fb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    -webkit-animation: textShine 2s ease-in-out infinite;
+    animation: textShine 2s ease-in-out infinite;
+}
+
+@-webkit-keyframes textShine {
+    0%,
+    100% {
+        -webkit-filter: brightness(1);
+        filter: brightness(1);
+    }
+    50% {
+        -webkit-filter: brightness(1.3);
+        filter: brightness(1.3);
+    }
+}
+
+@keyframes textShine {
+    0%,
+    100% {
+        -webkit-filter: brightness(1);
+        filter: brightness(1);
+    }
+    50% {
+        -webkit-filter: brightness(1.3);
+        filter: brightness(1.3);
+    }
+}
+
+.birthday-modal-age {
+    @apply text-lg font-semibold text-purple-600 mb-4;
+}
+
+.birthday-modal-body {
+    @apply px-8 pb-8 text-center;
+}
+
+.birthday-wishes {
+    @apply bg-white/60 backdrop-blur-sm rounded-2xl p-6 shadow-lg;
+}
+
+.birthday-message {
+    @apply text-gray-700 text-lg leading-relaxed;
+    -webkit-animation: fadeInUp 0.8s ease-out;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.birthday-balloons {
+    @apply absolute -bottom-5 left-0 right-0 flex justify-around px-8 pb-4 pointer-events-none;
+}
+
+.balloon {
+    @apply rounded-full relative;
+    -webkit-animation: floatBalloon 3s ease-in-out infinite;
+    animation: floatBalloon 3s ease-in-out infinite;
+}
+
+.balloon:nth-child(1) {
+    @apply w-12 h-14 bg-red-400;
+    -webkit-animation-delay: 0s;
+    animation-delay: 0s;
+}
+
+.balloon:nth-child(2) {
+    @apply w-10 h-12 bg-yellow-400;
+    -webkit-animation-delay: 0.5s;
+    animation-delay: 0.5s;
+}
+
+.balloon:nth-child(3) {
+    @apply w-12 h-14 bg-blue-400;
+    -webkit-animation-delay: 1s;
+    animation-delay: 1s;
+}
+
+.balloon::after {
+    content: "";
+    @apply absolute bottom-0 left-1/2 w-px h-8 bg-gray-400;
+    transform: translateX(-50%) translateY(100%);
+}
+
+@-webkit-keyframes floatBalloon {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+}
+
+@keyframes floatBalloon {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+}
+
+@media (max-width: 640px) {
+    .birthday-modal-content {
+        @apply m-4 max-w-full;
+    }
+
+    .birthday-modal-header {
+        @apply px-6 pt-8 pb-4;
+    }
+
+    .birthday-modal-body {
+        @apply px-6 pb-6;
+    }
+
+    .birthday-modal-icon {
+        @apply text-5xl;
+    }
+
+    .birthday-modal-name {
+        @apply text-2xl;
+    }
+
+    .birthday-message {
+        @apply text-base;
+    }
+
+    .birthday-avatar,
+    .birthday-avatar-placeholder {
+        @apply w-24 h-24;
+    }
+
+    .birthday-icon {
+        @apply text-3xl;
+    }
+}
+/* End Birthday Decoration */

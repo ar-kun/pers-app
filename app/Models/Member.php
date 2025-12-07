@@ -82,4 +82,31 @@ class Member extends Model
     {
         return $this->belongsTo(Position::class);
     }
+
+    /**
+     * Check if today is member's birthday
+     */
+    public function isBirthdayToday(): bool
+    {
+        if (! $this->date_of_birth) {
+            return false;
+        }
+
+        $today = Carbon::now();
+        $birthday = Carbon::parse($this->date_of_birth);
+
+        return $today->month === $birthday->month && $today->day === $birthday->day;
+    }
+
+    /**
+     * Get member's age
+     */
+    public function getAge(): ?int
+    {
+        if (! $this->date_of_birth) {
+            return null;
+        }
+
+        return Carbon::parse($this->date_of_birth)->age;
+    }
 }
