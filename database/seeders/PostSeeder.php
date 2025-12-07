@@ -117,7 +117,7 @@ class PostSeeder extends Seeder
                 'content_id' => 'Dalam pengembangan teknologi, etika memainkan peran penting untuk memastikan bahwa inovasi yang dihasilkan tidak merugikan masyarakat. Artikel ini membahas berbagai aspek etika yang perlu dipertimbangkan dalam proses pengembangan teknologi.',
                 'content_en' => 'In technology development, ethics plays an important role in ensuring that the innovations produced do not harm society. This article discusses various ethical aspects that need to be considered in the technology development process.',
                 'image' => 'posts/technology-ethics.jpg',
-            ]
+            ],
         ];
 
         $categories = Category::all();
@@ -127,7 +127,7 @@ class PostSeeder extends Seeder
 
         foreach ($samplePosts as $index => $postData) {
             $post = Post::create([
-                'slug' => Str::slug($postData['title_en']) . '-' . time() . '-' . $index,
+                'slug' => Str::slug($postData['title_en']).'-'.time().'-'.$index,
                 'published_at' => now()->subMonths(1)->addDays(rand(0, 30)),
                 'image' => $postData['image'],
                 'category_id' => $categories->random()->id,
@@ -141,16 +141,16 @@ class PostSeeder extends Seeder
                 'post_id' => $post->id,
                 'language_id' => Language::ID, // is Indonesian
                 'title' => $postData['title_id'],
-                'content' => $postData['content_id'] . "\n\n" . $faker->paragraphs(5, true),
+                'content' => $postData['content_id']."\n\n".$faker->paragraphs(5, true),
                 'created_by' => 1,
             ]);
 
             // Create English translation
             PostTranslation::create([
                 'post_id' => $post->id,
-                'language_id' =>  Language::EN, // is English
+                'language_id' => Language::EN, // is English
                 'title' => $postData['title_en'],
-                'content' => $postData['content_en'] . "\n\n" . $faker->paragraphs(5, true),
+                'content' => $postData['content_en']."\n\n".$faker->paragraphs(5, true),
                 'created_by' => 1,
             ]);
         }
