@@ -2,15 +2,22 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\PersUser\Pages\ContactUs;
 use App\Filament\PersUser\Pages\Dashboard;
+use App\Filament\PersUser\Pages\OurMember;
+use App\Filament\PersUser\Pages\Post;
+use App\Filament\PersUser\Pages\WriteWork;
 use App\Models\Company;
+use Filament\Actions\Action;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation;
+use Filament\Navigation\NavigationBuilder;
+use Filament\Navigation\NavigationGroup;
 use Filament\Panel;
 use Filament\PanelProvider;
-use Filament\Support\Colors\Color;
 use Filament\View\PanelsRenderHook;
 use Filament\Widgets\AccountWidget;
 use Filament\Widgets\FilamentInfoWidget;
@@ -31,16 +38,59 @@ class PersUserPanelProvider extends PanelProvider
             ->path('')
             ->spa()
             ->topNavigation()
+            ->darkMode(false)
             ->brandLogo(fn () => view('filament.partials.logo'))
             ->favicon(asset('assets/images/logo-ummi.png'))
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => '#2F4D65',
             ])
             ->discoverResources(in: app_path('Filament/PersUser/Resources'), for: 'App\Filament\PersUser\Resources')
             ->discoverPages(in: app_path('Filament/PersUser/Pages'), for: 'App\Filament\PersUser\Pages')
             ->pages([
                 Dashboard::class,
             ])
+            ->userMenuItems([
+                Action::make('manageAccount')
+                    ->url(fn (): string => route('filament.manage.pages.dashboard'))
+                    ->openUrlInNewTab()
+                    ->label('Dashboard')
+                    ->icon('heroicon-o-squares-2x2'),
+            ])
+            ->navigation(function (NavigationBuilder $builder): NavigationBuilder {
+                return $builder->groups([
+                    NavigationGroup::make('')
+                        ->items([
+                            Navigation\NavigationItem::make('Home')
+                                ->label(fn () => __('navigation.frontend.home'))
+                                ->url(fn (): string => Dashboard::getUrl())
+                                ->isActiveWhen(fn () => request()->is('home*'))
+                                ->icon(null),
+                            Navigation\NavigationItem::make('Berita')
+                                ->label(fn () => __('navigation.frontend.news'))
+                                ->url(fn (): string => Post::getUrl())
+                                ->isActiveWhen(fn () => request()->is('post*'))
+                                ->icon(null),
+                            Navigation\NavigationItem::make('Write Work')
+                                ->label(fn () => __('navigation.frontend.written_works'))
+                                ->url(fn (): string => WriteWork::getUrl())
+                                ->isActiveWhen(fn () => request()->is('write-work*'))
+                                ->icon(null),
+                        ]),
+                    NavigationGroup::make(__('navigation.frontend.about_us'))
+                        ->items([
+                            Navigation\NavigationItem::make('Our Member')
+                                ->label(fn () => __('navigation.frontend.our_members'))
+                                ->url(fn (): string => OurMember::getUrl())
+                                ->isActiveWhen(fn () => request()->is('our-member*'))
+                                ->icon(null),
+                            Navigation\NavigationItem::make('Contact Us')
+                                ->label(fn () => __('navigation.frontend.contact_us'))
+                                ->url(fn (): string => ContactUs::getUrl())
+                                ->isActiveWhen(fn () => request()->is('contact-us*'))
+                                ->icon(null),
+                        ]),
+                ]);
+            })
             ->discoverWidgets(in: app_path('Filament/PersUser/Widgets'), for: 'App\Filament\PersUser\Widgets')
             ->widgets([
                 AccountWidget::class,
