@@ -12,5 +12,5 @@ return [
         'our_members' => 'Anggota Kami',
         'contact_us' => 'Kontak Kami',
         'about_us' => 'Tentang Kami',
-    ]
+    ],
 ];
