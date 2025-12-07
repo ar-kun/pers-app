@@ -15,7 +15,8 @@
                     <!-- Register Card -->
                     <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 md:p-8 card-hover">
                         <div class="mb-6">
-                            <h2 class="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-2">Bergabung dengan Kami</h2>
+                            <h2 class="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-2">Bergabung
+                                dengan Kami</h2>
                             <p class="text-gray-600 dark:text-gray-400 text-sm">Buat akun pers Anda sekarang</p>
                         </div>
 
@@ -27,30 +28,28 @@
                         {{-- Login Link --}}
                         <div class="mt-4 text-center">
                             <span class="text-sm text-gray-600 dark:text-gray-400">Sudah punya akun?</span>
-                            <a href="{{ filament()->getLoginUrl() }}" class="text-sm font-semibold text-sky-500 hover:text-sky-600 dark:text-sky-400 dark:hover:text-sky-300 ml-1">
+                            <a href="{{ filament()->getLoginUrl() }}"
+                                class="text-sm font-semibold text-sky-500 hover:text-sky-600 dark:text-sky-400 dark:hover:text-sky-300 ml-1">
                                 Masuk sekarang
                             </a>
                         </div>
 
                         {{-- Footer inside card --}}
                         <p class="mt-6 text-center text-xs text-gray-600 dark:text-gray-400">
-                            &copy; {{ date('Y') }} UPM UMMI by <a href="https://github.com/ar-kun" class="underline text-blue-500">@arkun</a>. All rights reserved.
+                            &copy; {{ date('Y') }} UPM UMMI by <a href="https://arkun.id"
+                                class="underline text-blue-500">@arkun</a>. All rights reserved.
                         </p>
                     </div>
                 </div>
             </div>
 
-            <x-auth-visual-section 
-                title="Mulai Perjalanan Jurnalistik Anda"
+            <x-auth-visual-section title="Mulai Perjalanan Jurnalistik Anda"
                 description="Daftarkan diri Anda dan mulai berkontribusi dalam menyampaikan informasi terkini dari kampus."
-                icon="user-plus"
-                iconLabel="BERGABUNG"
-                :features="[
+                icon="user-plus" iconLabel="BERGABUNG" :features="[
                     'Akses penuh ke platform pers',
                     'Publikasikan artikel Anda',
-                    'Terhubung dengan tim redaksi'
-                ]"
-            />
+                    'Terhubung dengan tim redaksi',
+                ]" />
         </div>
     </div>
 </x-filament-panels::page.simple>

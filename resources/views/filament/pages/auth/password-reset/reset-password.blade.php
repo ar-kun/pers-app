@@ -15,8 +15,10 @@
                     <!-- Reset Password Card -->
                     <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 md:p-8 card-hover">
                         <div class="mb-6">
-                            <h2 class="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-2">Buat Kata Sandi Baru</h2>
-                            <p class="text-gray-600 dark:text-gray-400 text-sm">Masukkan kata sandi baru untuk akun Anda</p>
+                            <h2 class="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-2">Buat Kata Sandi
+                                Baru</h2>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm">Masukkan kata sandi baru untuk akun Anda
+                            </p>
                         </div>
 
                         {{-- Filament Reset Password Form --}}
@@ -27,35 +29,32 @@
                         {{-- Login Link --}}
                         <div class="mt-4 text-center">
                             <span class="text-sm text-gray-600 dark:text-gray-400">Ingat kata sandi Anda?</span>
-                            <a href="{{ filament()->getLoginUrl() }}" class="text-sm font-semibold text-sky-500 hover:text-sky-600 dark:text-sky-400 dark:hover:text-sky-300 ml-1">
+                            <a href="{{ filament()->getLoginUrl() }}"
+                                class="text-sm font-semibold text-sky-500 hover:text-sky-600 dark:text-sky-400 dark:hover:text-sky-300 ml-1">
                                 Masuk sekarang
                             </a>
                         </div>
 
                         {{-- Footer inside card --}}
                         <p class="mt-6 text-center text-xs text-gray-600 dark:text-gray-400">
-                            &copy; {{ date('Y') }} UPM UMMI by <a href="https://github.com/ar-kun" class="underline text-blue-500">@arkun</a>. All rights reserved.
+                            &copy; {{ date('Y') }} UPM UMMI by <a href="https://arkun.id"
+                                class="underline text-blue-500">@arkun</a>. All rights reserved.
                         </p>
                     </div>
                 </div>
             </div>
 
-            <x-auth-visual-section 
-                title="Amankan Akun Anda Kembali"
+            <x-auth-visual-section title="Amankan Akun Anda Kembali"
                 description="Pilih kata sandi yang kuat dan unik untuk menjaga keamanan akun pers Anda."
-                icon="lock-open"
-                iconLabel="RESET PASSWORD"
-                :features="[
+                icon="lock-open" iconLabel="RESET PASSWORD" :features="[
                     'Gunakan kombinasi huruf & angka',
                     'Minimal 8 karakter panjang',
-                    'Hindari kata sandi yang mudah ditebak'
-                ]"
-                :stats="[
+                    'Hindari kata sandi yang mudah ditebak',
+                ]" :stats="[
                     ['value' => '256bit', 'label' => 'Enkripsi'],
                     ['value' => '100%', 'label' => 'Aman'],
-                    ['value' => '24/7', 'label' => 'Terlindungi']
-                ]"
-            />
+                    ['value' => '24/7', 'label' => 'Terlindungi'],
+                ]" />
         </div>
     </div>
 </x-filament-panels::page.simple>
