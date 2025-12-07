@@ -8,11 +8,11 @@ use App\Filament\Pages\Auth\PasswordReset\RequestPasswordReset;
 use App\Filament\Pages\Auth\PasswordReset\ResetPassword;
 use App\Filament\Pages\Auth\Register;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
+use App\Filament\Pages\Dashboard;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
-use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
@@ -39,7 +39,7 @@ class ManagePanelProvider extends PanelProvider
             ->login(Login::class)
             ->sidebarCollapsibleOnDesktop()
             ->databaseNotifications()
-            ->brandLogo(fn () => view('filament.partials.logo'))
+            ->brandLogo(fn() => view('filament.partials.logo'))
             ->favicon(asset('assets/images/logo-ummi.png'))
             ->passwordReset(RequestPasswordReset::class, ResetPassword::class)
             ->registration(Register::class)

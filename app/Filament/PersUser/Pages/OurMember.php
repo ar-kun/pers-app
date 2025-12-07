@@ -46,12 +46,12 @@ class OurMember extends Page
     {
         return \App\Models\Department::whereHas('members', function ($query) {
             $query->where('is_active', true);
-        })->orderBy('name')->get();
+        })->orderBy('id')->get();
     }
 
     public function getMembersNames()
     {
-        $memberNames = Member::select('name')->orderBy('name')->limit(100)->latest()->get();
+        $memberNames = Member::select('name')->orderBy('created_at')->limit(100)->latest()->get();
 
         return $memberNames->shuffle();
     }

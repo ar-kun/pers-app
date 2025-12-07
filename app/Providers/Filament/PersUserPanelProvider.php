@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Dashboard as ManageDashboard;
 use App\Filament\PersUser\Pages\ContactUs;
 use App\Filament\PersUser\Pages\Dashboard;
 use App\Filament\PersUser\Pages\OurMember;
@@ -39,7 +40,7 @@ class PersUserPanelProvider extends PanelProvider
             ->spa()
             ->topNavigation()
             ->darkMode(false)
-            ->brandLogo(fn () => view('filament.partials.logo'))
+            ->brandLogo(fn() => view('filament.partials.logo'))
             ->favicon(asset('assets/images/logo-ummi.png'))
             ->colors([
                 'primary' => '#2F4D65',
@@ -51,7 +52,7 @@ class PersUserPanelProvider extends PanelProvider
             ])
             ->userMenuItems([
                 Action::make('manageAccount')
-                    ->url(fn (): string => route('filament.manage.pages.dashboard'))
+                    ->url(fn(): string => ManageDashboard::getUrl(panel: 'manage'))
                     ->openUrlInNewTab()
                     ->label('Dashboard')
                     ->icon('heroicon-o-squares-2x2'),
@@ -61,32 +62,32 @@ class PersUserPanelProvider extends PanelProvider
                     NavigationGroup::make('')
                         ->items([
                             Navigation\NavigationItem::make('Home')
-                                ->label(fn () => __('navigation.frontend.home'))
-                                ->url(fn (): string => Dashboard::getUrl())
-                                ->isActiveWhen(fn () => request()->is('home*'))
+                                ->label(fn() => __('navigation.frontend.home'))
+                                ->url(fn(): string => Dashboard::getUrl())
+                                ->isActiveWhen(fn() => request()->is('home*'))
                                 ->icon(null),
                             Navigation\NavigationItem::make('Berita')
-                                ->label(fn () => __('navigation.frontend.news'))
-                                ->url(fn (): string => Post::getUrl())
-                                ->isActiveWhen(fn () => request()->is('post*'))
+                                ->label(fn() => __('navigation.frontend.news'))
+                                ->url(fn(): string => Post::getUrl())
+                                ->isActiveWhen(fn() => request()->is('post*'))
                                 ->icon(null),
                             Navigation\NavigationItem::make('Write Work')
-                                ->label(fn () => __('navigation.frontend.written_works'))
-                                ->url(fn (): string => WriteWork::getUrl())
-                                ->isActiveWhen(fn () => request()->is('write-work*'))
+                                ->label(fn() => __('navigation.frontend.written_works'))
+                                ->url(fn(): string => WriteWork::getUrl())
+                                ->isActiveWhen(fn() => request()->is('write-work*'))
                                 ->icon(null),
                         ]),
                     NavigationGroup::make(__('navigation.frontend.about_us'))
                         ->items([
                             Navigation\NavigationItem::make('Our Member')
-                                ->label(fn () => __('navigation.frontend.our_members'))
-                                ->url(fn (): string => OurMember::getUrl())
-                                ->isActiveWhen(fn () => request()->is('our-member*'))
+                                ->label(fn() => __('navigation.frontend.our_members'))
+                                ->url(fn(): string => OurMember::getUrl())
+                                ->isActiveWhen(fn() => request()->is('our-member*'))
                                 ->icon(null),
                             Navigation\NavigationItem::make('Contact Us')
-                                ->label(fn () => __('navigation.frontend.contact_us'))
-                                ->url(fn (): string => ContactUs::getUrl())
-                                ->isActiveWhen(fn () => request()->is('contact-us*'))
+                                ->label(fn() => __('navigation.frontend.contact_us'))
+                                ->url(fn(): string => ContactUs::getUrl())
+                                ->isActiveWhen(fn() => request()->is('contact-us*'))
                                 ->icon(null),
                         ]),
                 ]);
@@ -112,7 +113,7 @@ class PersUserPanelProvider extends PanelProvider
             ])
             ->renderHook(
                 PanelsRenderHook::BODY_END,
-                fn (): View => view('filament.partials.footer', [
+                fn(): View => view('filament.partials.footer', [
                     'company' => Company::select('address', 'email', 'phone')->first(),
                 ]),
             )

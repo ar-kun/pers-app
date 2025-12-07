@@ -22,7 +22,7 @@ class DatabaseSeeder extends Seeder
         $pers = User::factory()->create([
             'name' => 'UPM UMMI',
             'email' => 'pers@ummi.ac.id',
-            'password' => \Illuminate\Support\Facades\Hash::make('UPM@UMMI2025!'),
+            'password' => \Illuminate\Support\Facades\Hash::make('DEMO@UPM2025'),
         ]);
         $pers->assignRole('super_admin');
 
