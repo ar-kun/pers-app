@@ -10,7 +10,6 @@ use App\Filament\PersUser\Pages\Post;
 use App\Filament\PersUser\Pages\WriteWork;
 use App\Models\Company;
 use Filament\Actions\Action;
-use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
@@ -108,9 +107,7 @@ class PersUserPanelProvider extends PanelProvider
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
             ])
-            ->authMiddleware([
-                // Authenticate::class,
-            ])
+            ->authMiddleware([])
             ->renderHook(
                 PanelsRenderHook::BODY_END,
                 fn (): View => view('filament.partials.footer', [
