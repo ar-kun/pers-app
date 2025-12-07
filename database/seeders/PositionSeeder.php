@@ -14,6 +14,7 @@ class PositionSeeder extends Seeder
     {
         DB::table('positions')->insert([
             [
+                'id' => 1,
                 'name' => 'Ketua',
                 'name_en' => 'Chairperson',
                 'level' => 1,
@@ -23,6 +24,7 @@ class PositionSeeder extends Seeder
                 'updated_by' => 1,
             ],
             [
+                'id' => 2,
                 'name' => 'Wakil Ketua',
                 'name_en' => 'Vice Chairperson',
                 'level' => 2,
@@ -32,6 +34,7 @@ class PositionSeeder extends Seeder
                 'updated_by' => 1,
             ],
             [
+                'id' => 3,
                 'name' => 'Sekretaris',
                 'name_en' => 'Secretary',
                 'level' => 3,
@@ -41,6 +44,7 @@ class PositionSeeder extends Seeder
                 'updated_by' => 1,
             ],
             [
+                'id' => 4,
                 'name' => 'Bendahara',
                 'name_en' => 'Treasurer',
                 'level' => 4,
@@ -50,6 +54,7 @@ class PositionSeeder extends Seeder
                 'updated_by' => 1,
             ],
             [
+                'id' => 5,
                 'name' => 'Ketua Departemen',
                 'name_en' => 'Department Head',
                 'level' => 5,
@@ -59,6 +64,7 @@ class PositionSeeder extends Seeder
                 'updated_by' => 1,
             ],
             [
+                'id' => 6,
                 'name' => 'Anggota',
                 'name_en' => 'Member',
                 'level' => 6,

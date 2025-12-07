@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Dashboard as ManageDashboard;
 use App\Filament\PersUser\Pages\ContactUs;
 use App\Filament\PersUser\Pages\Dashboard;
 use App\Filament\PersUser\Pages\OurMember;
@@ -51,7 +52,7 @@ class PersUserPanelProvider extends PanelProvider
             ])
             ->userMenuItems([
                 Action::make('manageAccount')
-                    ->url(fn (): string => route('filament.manage.pages.dashboard'))
+                    ->url(fn (): string => ManageDashboard::getUrl(panel: 'manage'))
                     ->openUrlInNewTab()
                     ->label('Dashboard')
                     ->icon('heroicon-o-squares-2x2'),

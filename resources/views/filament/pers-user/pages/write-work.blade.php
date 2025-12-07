@@ -713,7 +713,7 @@
                 position: relative;
             }
 
-            .post-card:hover {
+            .wrapper-post-card:hover {
                 transform: translateY(-8px) scale(1.02);
                 box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.15);
                 border-color: #2f4d65;
