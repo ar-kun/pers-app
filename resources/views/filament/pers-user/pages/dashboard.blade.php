@@ -63,7 +63,7 @@
                         class="border-b-2 border-[#2f4d65]">Berita</span> Terbaru</h2>
                 <p class="text-sm text-gray-600">Dapatkan informasi terkini seputar berita dan artikel menarik.</p>
             </div>
-            <a href="#"
+            <a wire:navigate href="{{ \App\Filament\PersUser\Pages\Post::getUrl() }}"
                 class="text-md py-2 px-5 rounded-full border border-[#2F4D65] custom-button-shadow text-white"
                 style="background: linear-gradient(135deg, #2f4d65, #1a2f3d);">Lihat
                 Semua Berita</a>
@@ -255,7 +255,7 @@
                 menyediakan platform untuk mengekspresikan kreativitasmu. Jangan ragu untuk mengunggah karyamu dan
                 tunjukkan bakatmu sekarang!</p>
             <div class="">
-                <a href="#"
+                <a target="_blank" href="{{ route('filament.manage.resources.writtens.index') }}"
                     class="text-md py-2 px-5 rounded-full border border-[#2F4D65] custom-button-shadow text-white"
                     style="background: linear-gradient(135deg, #2f4d65, #1a2f3d);">Kirim
                     Sekarang</a>

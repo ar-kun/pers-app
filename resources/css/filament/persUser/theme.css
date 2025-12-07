@@ -2331,3 +2331,118 @@ body {
     @apply bg-gray-50 text-gray-700 inset-ring-gray-600/20;
 }
 /* end badge */
+
+/* Development Modal */
+.dev-modal {
+    @apply hidden fixed inset-0;
+    z-index: 9999;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.dev-modal.active {
+    @apply flex items-center justify-center;
+}
+
+.dev-modal-overlay {
+    @apply absolute inset-0 bg-black/75 backdrop-blur-sm;
+}
+
+.dev-modal-content {
+    @apply relative bg-white rounded-2xl max-w-lg w-[90%] shadow-2xl overflow-hidden;
+    animation: slideUp 0.3s ease-out;
+}
+
+.dev-modal-header {
+    @apply relative px-8 pt-8 pb-4 text-center;
+}
+
+.dev-modal-icon {
+    @apply inline-flex items-center justify-center w-20 h-20 rounded-full mx-auto mb-4 text-white;
+    background: linear-gradient(135deg, #2f4d65 0%, #1a2f3d 100%);
+}
+
+.dev-modal-close {
+    @apply absolute top-4 right-4 bg-transparent border-0 text-gray-500 cursor-pointer p-2 rounded-lg transition-all duration-200 flex items-center justify-center;
+}
+
+.dev-modal-close:hover {
+    @apply bg-gray-50 text-gray-700;
+}
+
+.dev-modal-body {
+    @apply px-8 pb-8 text-center;
+}
+
+.dev-modal-title {
+    @apply text-2xl font-bold text-[#2f4d65] mb-4;
+}
+
+.dev-modal-text {
+    @apply text-gray-600 text-base leading-relaxed mb-8;
+}
+
+.dev-modal-footer {
+    @apply flex justify-center;
+}
+
+.dev-modal-button {
+    @apply text-white border-0 px-8 py-3.5 rounded-lg text-base font-semibold cursor-pointer transition-all duration-300;
+    background: linear-gradient(135deg, #2f4d65 0%, #1a2f3d 100%);
+    box-shadow: 0 4px 6px rgba(47, 77, 101, 0.2);
+}
+
+.dev-modal-button:hover {
+    @apply -translate-y-0.5;
+    box-shadow: 0 8px 12px rgba(47, 77, 101, 0.3);
+}
+
+.dev-modal-button:active {
+    @apply translate-y-0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 640px) {
+    .dev-modal-content {
+        @apply m-4;
+    }
+
+    .dev-modal-header {
+        @apply px-6 pt-6 pb-3;
+    }
+
+    .dev-modal-body {
+        @apply px-6 pb-6;
+    }
+
+    .dev-modal-icon {
+        @apply w-16 h-16;
+    }
+
+    .dev-modal-title {
+        @apply text-xl;
+    }
+
+    .dev-modal-text {
+        @apply text-sm;
+    }
+}
+/* End Development Modal */

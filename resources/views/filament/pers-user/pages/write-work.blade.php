@@ -32,7 +32,7 @@
                         dan
                         tunjukkan bakatmu sekarang!</p>
                     <div class="">
-                        <a href=""
+                        <a target="_blank" href="{{ route('filament.manage.resources.writtens.index') }}"
                             class="text-md py-2 px-5 rounded-full border border-[#2F4D65] custom-button-shadow text-white"
                             style="background: linear-gradient(135deg, #2f4d65, #1a2f3d);">Kirim
                             Sekarang</a>
