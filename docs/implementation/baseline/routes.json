@@ -1,0 +1,993 @@
+[
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "/",
+    "name": "filament.persUser.home",
+    "action": "Filament\\Http\\Controllers\\RedirectToHomeController",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:persUser",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "_debugbar/assets/javascript",
+    "name": "debugbar.assets.js",
+    "action": "Barryvdh\\Debugbar\\Controllers\\AssetController@js",
+    "middleware": [
+      "Barryvdh\\Debugbar\\Middleware\\DebugbarEnabled",
+      "Closure"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "_debugbar/assets/stylesheets",
+    "name": "debugbar.assets.css",
+    "action": "Barryvdh\\Debugbar\\Controllers\\AssetController@css",
+    "middleware": [
+      "Barryvdh\\Debugbar\\Middleware\\DebugbarEnabled",
+      "Closure"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "DELETE",
+    "uri": "_debugbar/cache/{key}/{tags?}",
+    "name": "debugbar.cache.delete",
+    "action": "Barryvdh\\Debugbar\\Controllers\\CacheController@delete",
+    "middleware": [
+      "Barryvdh\\Debugbar\\Middleware\\DebugbarEnabled",
+      "Closure"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "_debugbar/clockwork/{id}",
+    "name": "debugbar.clockwork",
+    "action": "Barryvdh\\Debugbar\\Controllers\\OpenHandlerController@clockwork",
+    "middleware": [
+      "Barryvdh\\Debugbar\\Middleware\\DebugbarEnabled",
+      "Closure"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "_debugbar/open",
+    "name": "debugbar.openhandler",
+    "action": "Barryvdh\\Debugbar\\Controllers\\OpenHandlerController@handle",
+    "middleware": [
+      "Barryvdh\\Debugbar\\Middleware\\DebugbarEnabled",
+      "Closure"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "_debugbar/queries/explain",
+    "name": "debugbar.queries.explain",
+    "action": "Barryvdh\\Debugbar\\Controllers\\QueriesController@explain",
+    "middleware": [
+      "Barryvdh\\Debugbar\\Middleware\\DebugbarEnabled",
+      "Closure"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/instagram/posts",
+    "name": "instagram.posts",
+    "action": "App\\Http\\Controllers\\InstagramController@getPosts",
+    "middleware": [
+      "web"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/instagram/profile",
+    "name": "instagram.profile",
+    "action": "App\\Http\\Controllers\\InstagramController@getProfile",
+    "middleware": [
+      "web"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "contact-us",
+    "name": "filament.persUser.pages.contact-us",
+    "action": "App\\Filament\\PersUser\\Pages\\ContactUs",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:persUser",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "filament-impersonate/leave",
+    "name": "filament-impersonate.leave",
+    "action": "Closure",
+    "middleware": [
+      "web"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "filament/exports/{export}/download",
+    "name": "filament.exports.download",
+    "action": "Filament\\Actions\\Exports\\Http\\Controllers\\DownloadExport",
+    "middleware": [
+      "filament.actions"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "filament/imports/{import}/failed-rows/download",
+    "name": "filament.imports.failed-rows.download",
+    "action": "Filament\\Actions\\Imports\\Http\\Controllers\\DownloadImportFailureCsv",
+    "middleware": [
+      "filament.actions"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "home",
+    "name": "filament.persUser.pages.home",
+    "action": "App\\Filament\\PersUser\\Pages\\Dashboard",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:persUser",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "livewire/livewire.js",
+    "name": null,
+    "action": "Livewire\\Mechanisms\\FrontendAssets\\FrontendAssets@returnJavaScriptAsFile",
+    "middleware": []
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "livewire/livewire.min.js.map",
+    "name": null,
+    "action": "Livewire\\Mechanisms\\FrontendAssets\\FrontendAssets@maps",
+    "middleware": []
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "livewire/preview-file/{filename}",
+    "name": "livewire.preview-file",
+    "action": "Livewire\\Features\\SupportFileUploads\\FilePreviewController@handle",
+    "middleware": [
+      "web"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "livewire/update",
+    "name": "livewire.update",
+    "action": "Livewire\\Mechanisms\\HandleRequests\\HandleRequests@handleUpdate",
+    "middleware": [
+      "web"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "livewire/upload-file",
+    "name": "livewire.upload-file",
+    "action": "Livewire\\Features\\SupportFileUploads\\FileUploadController@handle",
+    "middleware": [
+      "web",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "logout",
+    "name": "filament.persUser.auth.logout",
+    "action": "Filament\\Auth\\Http\\Controllers\\LogoutController",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:persUser",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage",
+    "name": "filament.manage.pages.dashboard",
+    "action": "App\\Filament\\Pages\\Dashboard",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\Authenticate",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent",
+      "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified:filament.manage.auth.email-verification.prompt"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage/categories",
+    "name": "filament.manage.resources.categories.index",
+    "action": "App\\Filament\\Resources\\Categories\\Pages\\ManageCategories",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\Authenticate",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent",
+      "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified:filament.manage.auth.email-verification.prompt"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage/company-profile",
+    "name": "filament.manage.pages.company-profile",
+    "action": "App\\Filament\\Pages\\CompanyView",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\Authenticate",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent",
+      "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified:filament.manage.auth.email-verification.prompt"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage/departments",
+    "name": "filament.manage.resources.departments.index",
+    "action": "App\\Filament\\Resources\\Departments\\Pages\\ManageDepartments",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\Authenticate",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent",
+      "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified:filament.manage.auth.email-verification.prompt"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage/email-verification/prompt",
+    "name": "filament.manage.auth.email-verification.prompt",
+    "action": "App\\Filament\\Pages\\Auth\\EmailVerification\\EmailVerificationPrompt",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\Authenticate",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage/email-verification/verify/{id}/{hash}",
+    "name": "filament.manage.auth.email-verification.verify",
+    "action": "Filament\\Auth\\Http\\Controllers\\EmailVerificationController",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\Authenticate",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:6,1",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent",
+      "Illuminate\\Routing\\Middleware\\ValidateSignature"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage/login",
+    "name": "filament.manage.auth.login",
+    "action": "App\\Filament\\Pages\\Auth\\Login",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "manage/logout",
+    "name": "filament.manage.auth.logout",
+    "action": "Filament\\Auth\\Http\\Controllers\\LogoutController",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\Authenticate",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage/members",
+    "name": "filament.manage.resources.members.index",
+    "action": "App\\Filament\\Resources\\Members\\Pages\\ManageMembers",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\Authenticate",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent",
+      "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified:filament.manage.auth.email-verification.prompt"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage/password-reset/request",
+    "name": "filament.manage.auth.password-reset.request",
+    "action": "App\\Filament\\Pages\\Auth\\PasswordReset\\RequestPasswordReset",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage/password-reset/reset",
+    "name": "filament.manage.auth.password-reset.reset",
+    "action": "App\\Filament\\Pages\\Auth\\PasswordReset\\ResetPassword",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent",
+      "Illuminate\\Routing\\Middleware\\ValidateSignature"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage/positions",
+    "name": "filament.manage.resources.positions.index",
+    "action": "App\\Filament\\Resources\\Positions\\Pages\\ManagePositions",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\Authenticate",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent",
+      "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified:filament.manage.auth.email-verification.prompt"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage/posts",
+    "name": "filament.manage.resources.posts.index",
+    "action": "App\\Filament\\Resources\\Posts\\Pages\\ListPosts",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\Authenticate",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent",
+      "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified:filament.manage.auth.email-verification.prompt"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage/posts/create",
+    "name": "filament.manage.resources.posts.create",
+    "action": "App\\Filament\\Resources\\Posts\\Pages\\CreatePost",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\Authenticate",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent",
+      "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified:filament.manage.auth.email-verification.prompt"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage/posts/{record}",
+    "name": "filament.manage.resources.posts.view",
+    "action": "App\\Filament\\Resources\\Posts\\Pages\\ViewPost",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\Authenticate",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent",
+      "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified:filament.manage.auth.email-verification.prompt"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage/posts/{record}/edit",
+    "name": "filament.manage.resources.posts.edit",
+    "action": "App\\Filament\\Resources\\Posts\\Pages\\EditPost",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\Authenticate",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent",
+      "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified:filament.manage.auth.email-verification.prompt"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage/register",
+    "name": "filament.manage.auth.register",
+    "action": "App\\Filament\\Pages\\Auth\\Register",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage/shield/roles",
+    "name": "filament.manage.resources.shield.roles.index",
+    "action": "App\\Filament\\Resources\\Roles\\Pages\\ListRoles",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\Authenticate",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent",
+      "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified:filament.manage.auth.email-verification.prompt"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage/shield/roles/create",
+    "name": "filament.manage.resources.shield.roles.create",
+    "action": "App\\Filament\\Resources\\Roles\\Pages\\CreateRole",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\Authenticate",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent",
+      "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified:filament.manage.auth.email-verification.prompt"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage/shield/roles/{record}",
+    "name": "filament.manage.resources.shield.roles.view",
+    "action": "App\\Filament\\Resources\\Roles\\Pages\\ViewRole",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\Authenticate",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent",
+      "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified:filament.manage.auth.email-verification.prompt"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage/shield/roles/{record}/edit",
+    "name": "filament.manage.resources.shield.roles.edit",
+    "action": "App\\Filament\\Resources\\Roles\\Pages\\EditRole",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\Authenticate",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent",
+      "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified:filament.manage.auth.email-verification.prompt"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage/types",
+    "name": "filament.manage.resources.types.index",
+    "action": "App\\Filament\\Resources\\Types\\Pages\\ManageTypes",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\Authenticate",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent",
+      "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified:filament.manage.auth.email-verification.prompt"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage/users",
+    "name": "filament.manage.resources.users.index",
+    "action": "App\\Filament\\Resources\\Users\\Pages\\ListUsers",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\Authenticate",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent",
+      "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified:filament.manage.auth.email-verification.prompt"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage/users/create",
+    "name": "filament.manage.resources.users.create",
+    "action": "App\\Filament\\Resources\\Users\\Pages\\CreateUser",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\Authenticate",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent",
+      "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified:filament.manage.auth.email-verification.prompt"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage/users/{record}",
+    "name": "filament.manage.resources.users.view",
+    "action": "App\\Filament\\Resources\\Users\\Pages\\ViewUser",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\Authenticate",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent",
+      "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified:filament.manage.auth.email-verification.prompt"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage/users/{record}/edit",
+    "name": "filament.manage.resources.users.edit",
+    "action": "App\\Filament\\Resources\\Users\\Pages\\EditUser",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\Authenticate",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent",
+      "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified:filament.manage.auth.email-verification.prompt"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage/writtens",
+    "name": "filament.manage.resources.writtens.index",
+    "action": "App\\Filament\\Resources\\Writtens\\Pages\\ListWrittens",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\Authenticate",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent",
+      "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified:filament.manage.auth.email-verification.prompt"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage/writtens/create",
+    "name": "filament.manage.resources.writtens.create",
+    "action": "App\\Filament\\Resources\\Writtens\\Pages\\CreateWritten",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\Authenticate",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent",
+      "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified:filament.manage.auth.email-verification.prompt"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage/writtens/{record}",
+    "name": "filament.manage.resources.writtens.view",
+    "action": "App\\Filament\\Resources\\Writtens\\Pages\\ViewWritten",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\Authenticate",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent",
+      "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified:filament.manage.auth.email-verification.prompt"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "manage/writtens/{record}/edit",
+    "name": "filament.manage.resources.writtens.edit",
+    "action": "App\\Filament\\Resources\\Writtens\\Pages\\EditWritten",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:manage",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\Authenticate",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent",
+      "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified:filament.manage.auth.email-verification.prompt"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "our-member",
+    "name": "filament.persUser.pages.our-member",
+    "action": "App\\Filament\\PersUser\\Pages\\OurMember",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:persUser",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "post",
+    "name": "filament.persUser.pages.post",
+    "action": "App\\Filament\\PersUser\\Pages\\Post",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:persUser",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "post/{slug}",
+    "name": "filament.persUser.pages.post.{slug}",
+    "action": "App\\Filament\\PersUser\\Pages\\ShowPost",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:persUser",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent"
+    ]
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "storage/{path}",
+    "name": "storage.local",
+    "action": "Closure",
+    "middleware": []
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "up",
+    "name": null,
+    "action": "Closure",
+    "middleware": []
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "write-work",
+    "name": "filament.persUser.pages.write-work",
+    "action": "App\\Filament\\PersUser\\Pages\\WriteWork",
+    "middleware": [
+      "Filament\\Http\\Middleware\\SetUpPanel:persUser",
+      "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+      "Illuminate\\Session\\Middleware\\StartSession",
+      "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "Filament\\Http\\Middleware\\AuthenticateSession",
+      "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "Illuminate\\Routing\\Middleware\\SubstituteBindings",
+      "Filament\\Http\\Middleware\\DisableBladeIconComponents",
+      "BezhanSalleh\\LanguageSwitch\\Http\\Middleware\\SwitchLanguageLocale",
+      "Filament\\Http\\Middleware\\DispatchServingFilamentEvent"
+    ]
+  }
+]
