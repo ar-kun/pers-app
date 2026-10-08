@@ -38,6 +38,6 @@ Target awal mempertahankan identitas visual; redesign bukan bagian tahap 0. Komp
 
 ## Baseline yang perlu dibandingkan pada pilot
 
-Desktop 1440×1000 dan mobile 390×844: home, news, karya, detail, member, contact. Jalur interaksi: direct load → nav SPA → detail → Back, search/filter/sort → pagination, ganti locale, link management dan mobile nav. Catat console/page errors, overflow, judul kartu dan response status. Browser executable belum berhasil tersedia di lingkungan tahap 0; screenshot dan hasil interaksi belum diklaim lulus.
+Desktop 1440×1000 dan mobile 390×844: home, news, karya, detail, member, contact. Jalur interaksi: direct load → nav SPA → detail → Back, search/filter/sort → pagination, ganti locale, link management dan mobile nav. Catat console/page errors, overflow, judul kartu dan response status. Browser executable lokal belum tersedia; plugin browser-use yang kemudian dipasang mengembalikan `net::ERR_CONNECTION_REFUSED` untuk server workspace. Screenshot dan hasil interaksi belum diklaim lulus.
 
 Bug audit tetap terbuka, termasuk translation kartu karya #68, link karya #50, lifecycle SPA #58, sort #48/#49, share #59 dan accessibility #64. Vite berhasil membangun CSS tetapi memperingatkan `@import` font setelah aturan lain; perbaiki dan verifikasi pada batch frontend.
