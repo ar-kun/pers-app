@@ -8,17 +8,22 @@ use App\Models\Post;
 use App\Models\PostTranslation;
 use App\Models\Status;
 use App\Models\Type;
+use Database\Seeders\Concerns\RequiresDevelopmentEnvironment;
 use Faker\Factory as Faker;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
 class PostSeeder extends Seeder
 {
+    use RequiresDevelopmentEnvironment;
+
     /**
      * Run the database seeds.
      */
     public function run(): void
     {
+        $this->requireDevelopmentEnvironment();
+
         $samplePosts = [
             [
                 'title_id' => 'Panduan Lengkap Pengembangan Web Modern',
