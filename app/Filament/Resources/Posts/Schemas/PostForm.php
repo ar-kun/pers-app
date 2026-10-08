@@ -71,6 +71,9 @@ class PostForm
                                         'brand' => TextColor::make('Brand', '#0ea5e9'),
                                         ...TextColor::getDefaults(),
                                     ])
+                                    ->fileAttachmentsAcceptedFileTypes(\App\Support\ImageUpload::MIME_TYPES)
+                                    ->fileAttachmentsMaxSize(5120)
+                                    ->saveUploadedFileAttachmentUsing(fn (TemporaryUploadedFile $file, RichEditor $component): string => $file->storeAs($component->getFileAttachmentsDirectory(), \App\Support\ImageUpload::name($file), ['disk' => $component->getFileAttachmentsDiskName(), 'visibility' => 'public']))
                                     ->fileAttachmentsDisk('public')
                                     ->fileAttachmentsDirectory('posts/images/'.date('Y/m'))
                                     ->fileAttachmentsVisibility('public')
@@ -99,6 +102,7 @@ class PostForm
                             ->label(__('post.fields.image'))
                             ->required()
                             ->image()
+                            ->acceptedFileTypes(\App\Support\ImageUpload::MIME_TYPES)
                             ->maxSize(5120)
                             ->directory(function (Get $get) {
                                 $type = optional(\App\Models\Type::find($get('type_id')))->id;
@@ -111,8 +115,7 @@ class PostForm
                                 };
                             })
                             ->visibility('public')
-                            ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
-                                ->prepend('poster_'.date('U').'_'))
+                            ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file): string => \App\Support\ImageUpload::name($file))
                             ->validationAttribute(__('validation.attributes.image')),
                     ])->columnSpan(1),
             ])->columns(['lg' => 3]);

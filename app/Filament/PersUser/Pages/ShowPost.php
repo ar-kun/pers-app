@@ -4,7 +4,6 @@ namespace App\Filament\PersUser\Pages;
 
 use App\Models\Category;
 use App\Models\Post;
-use App\Models\Status;
 use Filament\Pages\Page;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -17,10 +16,13 @@ class ShowPost extends Page
 
     protected static bool $shouldRegisterNavigation = false;
 
+    #[\Livewire\Attributes\Locked]
     public $post;
 
+    #[\Livewire\Attributes\Locked]
     public $relatedPosts;
 
+    #[\Livewire\Attributes\Locked]
     public $randomPosts;
 
     public function getTitle(): string|Htmlable
@@ -28,14 +30,12 @@ class ShowPost extends Page
         return '';
     }
 
+    #[\Livewire\Attributes\Locked]
     public array $data = [];
 
     public function mount($slug): void
     {
         try {
-            // Get current language
-            $currentLanguage = app()->getLocale() === 'id' ? 1 : 2; // Assuming 1=ID, 2=EN
-
             // Find post by slug with translations and relationships
             $this->post = Post::with([
                 'postTranslation',
@@ -43,7 +43,7 @@ class ShowPost extends Page
                 'type',
             ])
                 ->where('slug', $slug)
-                ->where('status_id', Status::PUBLISHED)
+                ->publiclyVisible()
                 ->firstOrFail();
 
             // Get related posts from the same category (excluding current post)
@@ -54,7 +54,7 @@ class ShowPost extends Page
             ])
                 ->where('category_id', $this->post->category_id)
                 ->where('id', '!=', $this->post->id)
-                ->where('status_id', Status::PUBLISHED)
+                ->publiclyVisible()
                 ->orderBy('published_at', 'desc')
                 ->take(3)
                 ->get();
@@ -66,7 +66,7 @@ class ShowPost extends Page
                 'type',
             ])
                 ->where('id', '!=', $this->post->id)
-                ->where('status_id', Status::PUBLISHED)
+                ->publiclyVisible()
                 ->inRandomOrder()
                 ->take(4)
                 ->get();
@@ -75,6 +75,12 @@ class ShowPost extends Page
         } catch (ModelNotFoundException $e) {
             abort(404);
         }
+    }
+
+    public function hydrate(): void
+    {
+        // Re-check eligibility after publication changes between Livewire requests.
+        $this->mount($this->data['slug']);
     }
 
     protected function getViewData(): array
@@ -107,6 +113,6 @@ class ShowPost extends Page
 
     public function getAuthorName(): string
     {
-        return $this->post && $this->post->created_by ? $this->post->creator->name : __('Anonymous');
+        return $this->post && $this->post->created_by ? $this->post->creator?->name ?? __('Anonymous') : __('Anonymous');
     }
 }

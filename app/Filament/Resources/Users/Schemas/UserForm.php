@@ -21,6 +21,7 @@ class UserForm
                         TextInput::make('email')
                             ->label(__('user.field.email'))
                             ->email()
+                            ->unique(ignoreRecord: true)
                             ->required(),
                         DateTimePicker::make('email_verified_at')
                             ->label(__('user.field.email_verified_at')),

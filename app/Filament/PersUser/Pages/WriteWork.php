@@ -4,7 +4,6 @@ namespace App\Filament\PersUser\Pages;
 
 use App\Models\Category;
 use App\Models\Post;
-use App\Models\Status;
 use App\Models\Type;
 use Filament\Pages\Page;
 use Illuminate\Contracts\Support\Htmlable;
@@ -67,17 +66,14 @@ class WriteWork extends Page
     public function getPosts()
     {
         $query = Post::with(['postTranslation', 'category', 'type'])
-            ->where('status_id', Status::PUBLISHED)
+            ->publiclyVisible()
             ->where('category_id', Category::KARYA_TULIS)
-            ->where('type_id', Type::WRITTEN_WORK)
-            ->whereNotNull('published_at')
-            ->where('published_at', '<=', now());
+            ->where('type_id', Type::WRITTEN_WORK);
 
         // Search functionality
         if ($this->search) {
             $query->whereHas('postTranslation', function ($q) {
-                $q->where('title', 'like', '%'.$this->search.'%')
-                    ->orWhere('content', 'like', '%'.$this->search.'%');
+                $q->where(fn ($searchQuery) => $searchQuery->where('title', 'like', '%'.$this->search.'%')->orWhere('content', 'like', '%'.$this->search.'%'));
             });
         }
 

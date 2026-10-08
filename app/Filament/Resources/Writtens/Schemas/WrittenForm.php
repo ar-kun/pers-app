@@ -107,9 +107,9 @@ class WrittenForm
                             ->maxSize(5120)
                             ->visibility('public')
                             ->image()
+                            ->acceptedFileTypes(\App\Support\ImageUpload::MIME_TYPES)
                             ->directory('writtens/featured-images')
-                            ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
-                                ->prepend('poster_'.date('U').'_'))
+                            ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file): string => \App\Support\ImageUpload::name($file))
                             ->columnSpanFull()
                             ->validationAttribute(__('validation.attributes.image')),
                         RichEditor::make('content')
@@ -127,6 +127,9 @@ class WrittenForm
                                 'brand' => TextColor::make('Brand', '#0ea5e9'),
                                 ...TextColor::getDefaults(),
                             ])
+                            ->fileAttachmentsAcceptedFileTypes(\App\Support\ImageUpload::MIME_TYPES)
+                            ->fileAttachmentsMaxSize(5120)
+                            ->saveUploadedFileAttachmentUsing(fn (TemporaryUploadedFile $file, RichEditor $component): string => $file->storeAs($component->getFileAttachmentsDirectory(), \App\Support\ImageUpload::name($file), ['disk' => $component->getFileAttachmentsDiskName(), 'visibility' => 'public']))
                             ->fileAttachmentsDisk('public')
                             ->fileAttachmentsDirectory('writtens/images/'.date('Y/m'))
                             ->fileAttachmentsVisibility('public')

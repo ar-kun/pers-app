@@ -39,11 +39,11 @@ class ViewWritten extends ViewRecord
                         ->label(__('post.fields.image'))
                         ->required()
                         ->image()
+                        ->acceptedFileTypes(\App\Support\ImageUpload::MIME_TYPES)
                         ->maxSize(5120)
                         ->directory('post/post-written-work')
                         ->visibility('public')
-                        ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
-                            ->prepend('poster_'.date('U').'_'))
+                        ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file): string => \App\Support\ImageUpload::name($file))
                         ->validationAttribute(__('validation.attributes.image')),
 
                     Forms\Components\ToggleButtons::make('add_another_language')
@@ -86,6 +86,9 @@ class ViewWritten extends ViewRecord
                             'brand' => TextColor::make('Brand', '#0ea5e9'),
                             ...TextColor::getDefaults(),
                         ])
+                        ->fileAttachmentsAcceptedFileTypes(\App\Support\ImageUpload::MIME_TYPES)
+                        ->fileAttachmentsMaxSize(5120)
+                        ->saveUploadedFileAttachmentUsing(fn (TemporaryUploadedFile $file, RichEditor $component): string => $file->storeAs($component->getFileAttachmentsDirectory(), \App\Support\ImageUpload::name($file), ['disk' => $component->getFileAttachmentsDiskName(), 'visibility' => 'public']))
                         ->fileAttachmentsDisk('public')
                         ->fileAttachmentsDirectory('posts/images/'.date('Y/m'))
                         ->fileAttachmentsVisibility('public')
@@ -142,7 +145,7 @@ class ViewWritten extends ViewRecord
                         ->title(__('written.notifications.approved_title'))
                         ->body(__('written.notifications.approved_body'))
                         ->success()
-                        ->sendToDatabase(User::where('id', $record->user_id)->first())
+                        ->sendToDatabase(User::withTrashed()->findOrFail($record->user_id))
                         ->send();
                 })
                 ->disabled(fn ($record) => $record->status_id === Status::APPROVED || $record->status_id === Status::REJECTED || $record->status_id === Status::PUBLISHED)
@@ -176,7 +179,7 @@ class ViewWritten extends ViewRecord
                         ->title(__('written.notifications.rejected_title'))
                         ->body(__('written.notifications.rejected_body'))
                         ->danger()
-                        ->sendToDatabase(User::where('id', $record->user_id)->first())
+                        ->sendToDatabase(User::withTrashed()->findOrFail($record->user_id))
                         ->send();
                 })
                 ->disabled(fn ($record) => $record->status_id === Status::APPROVED || $record->status_id === Status::REJECTED || $record->status_id === Status::PUBLISHED)

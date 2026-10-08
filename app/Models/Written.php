@@ -64,6 +64,16 @@ class Written extends Model
         'deleted_by',
     ];
 
+    public function setContentAttribute(?string $value): void
+    {
+        $this->attributes['content'] = app(\App\Support\ArticleHtml::class)->sanitize($value);
+    }
+
+    public function getSafeContentAttribute(): string
+    {
+        return app(\App\Support\ArticleHtml::class)->sanitize($this->content);
+    }
+
     public function status()
     {
         return $this->belongsTo(Status::class);
@@ -71,7 +81,7 @@ class Written extends Model
 
     public function user()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class)->withTrashed();
     }
 
     public function posts()

@@ -27,6 +27,10 @@ class EditRole extends EditRecord
 
     protected function mutateFormDataBeforeSave(array $data): array
     {
+        if ($this->record->name === 'super_admin') {
+            $data['name'] = $this->record->name;
+            $data['guard_name'] = $this->record->guard_name;
+        }
         $this->permissions = collect($data)
             ->filter(fn (mixed $permission, string $key): bool => ! in_array($key, ['name', 'guard_name', 'select_all', Utils::getTenantModelForeignKey()]))
             ->values()
