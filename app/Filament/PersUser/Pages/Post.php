@@ -4,7 +4,6 @@ namespace App\Filament\PersUser\Pages;
 
 use App\Models\Category;
 use App\Models\Post as PostModel;
-use App\Models\Status;
 use App\Models\Type;
 use Filament\Pages\Page;
 use Illuminate\Contracts\Support\Htmlable;
@@ -72,18 +71,14 @@ class Post extends Page
     public function getPosts()
     {
         $query = PostModel::with(['postTranslation', 'category', 'type'])
-            ->whereHas('postTranslation')
-            ->where('status_id', Status::PUBLISHED)
+            ->publiclyVisible()
             ->where('category_id', '!=', Category::KARYA_TULIS)
-            ->where('type_id', '!=', Type::WRITTEN_WORK)
-            ->whereNotNull('published_at')
-            ->where('published_at', '<=', now());
+            ->where('type_id', '!=', Type::WRITTEN_WORK);
 
         // Search functionality
         if ($this->search) {
             $query->whereHas('postTranslation', function ($q) {
-                $q->where('title', 'like', '%'.$this->search.'%')
-                    ->orWhere('content', 'like', '%'.$this->search.'%');
+                $q->where(fn ($searchQuery) => $searchQuery->where('title', 'like', '%'.$this->search.'%')->orWhere('content', 'like', '%'.$this->search.'%'));
             });
         }
 
@@ -103,8 +98,7 @@ class Post extends Page
                 $query->orderBy('published_at', 'asc');
                 break;
             case 'title':
-                $query->join('post_translations', 'posts.id', '=', 'post_translations.post_id')
-                    ->orderBy('post_translations.title', 'asc');
+                $query->orderBy(\App\Models\PostTranslation::select('title')->whereColumn('post_id', 'posts.id')->where('language_id', app()->getLocale() === 'id' ? \App\Models\Language::ID : \App\Models\Language::EN)->orderBy('id')->limit(1));
                 break;
             default: // latest
                 $query->orderBy('published_at', 'desc');

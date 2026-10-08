@@ -85,6 +85,15 @@ class Post extends Model
         'deleted_by',
     ];
 
+    public function scopePubliclyVisible(\Illuminate\Database\Eloquent\Builder $query): \Illuminate\Database\Eloquent\Builder
+    {
+        // published_at is a DATE column: compare in the application's current timezone.
+        return $query->where('posts.status_id', Status::PUBLISHED)
+            ->whereNotNull('posts.published_at')
+            ->whereDate('posts.published_at', '<=', now(config('app.timezone'))->toDateString())
+            ->whereHas('postTranslation', fn ($translation) => $translation->where('title', '!=', '')->where('content', '!=', ''));
+    }
+
     public function category()
     {
         return $this->belongsTo(Category::class);

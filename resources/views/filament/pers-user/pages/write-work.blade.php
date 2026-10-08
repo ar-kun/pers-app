@@ -110,7 +110,7 @@
                     <div class="posts-grid">
                         @forelse($posts as $post)
                             @php
-                                $translation = $post->postTranslation->first();
+                                $translation = $post->postTranslation;
                                 $readingTime = $this->getReadingTime($translation?->content);
                             @endphp
                             <article class="post-card">
