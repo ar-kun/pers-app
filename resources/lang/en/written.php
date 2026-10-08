@@ -43,6 +43,7 @@ return [
         ],
     ],
     'tabs' => [
+        'all_writtens' => 'All Writings',
         'your_writtens' => 'Your Writtens',
         'admin_submitted_writtens' => 'Admin Submitted Writtens',
         'writtens_submission' => 'Writtens Submission',

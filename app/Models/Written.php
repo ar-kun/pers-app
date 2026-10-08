@@ -10,6 +10,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Mattiverse\Userstamps\Traits\Userstamps;
 
 /**
@@ -77,6 +78,30 @@ class Written extends Model
     public function status()
     {
         return $this->belongsTo(Status::class);
+    }
+
+    public function scopeAccessibleTo(\Illuminate\Database\Eloquent\Builder $query, ?User $actor): \Illuminate\Database\Eloquent\Builder
+    {
+        if (! $actor || ! \Illuminate\Support\Facades\Gate::forUser($actor)->allows('viewAny', self::class)) {
+            return $query->whereRaw('1 = 0');
+        }
+
+        if ($actor->hasRole('super_admin')) {
+            return \Illuminate\Support\Facades\Gate::forUser($actor)->allows('restoreAny', self::class)
+                ? $query->withoutGlobalScope(SoftDeletingScope::class)
+                : $query->whereNull('writtens.deleted_at');
+        }
+
+        // A forged trashed filter cannot remove this explicit deletion constraint.
+        return $query->whereNull('writtens.deleted_at')->where(function ($scope) use ($actor) {
+            $scope->whereRaw('1 = 0');
+            if ($actor->can('View:Written')) {
+                $scope->orWhere('writtens.user_id', $actor->id);
+            }
+            if ($actor->can('review_writtens')) {
+                $scope->orWhere('writtens.status_id', Status::PENDING);
+            }
+        });
     }
 
     public function user()

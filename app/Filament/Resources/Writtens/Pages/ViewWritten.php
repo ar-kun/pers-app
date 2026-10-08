@@ -7,15 +7,18 @@ use App\Models\Language;
 use App\Models\Post;
 use App\Models\Status;
 use App\Models\User;
+use App\Models\Written;
+use App\Support\WrittenActions;
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\RestoreAction;
 use Filament\Forms;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\RichEditor\TextColor;
 use Filament\Resources\Pages\ViewRecord;
 use Filament\Schemas\Components\Utilities\Get;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
@@ -31,7 +34,7 @@ class ViewWritten extends ViewRecord
                 ->label(__('written.actions.approve'))
                 ->icon('heroicon-o-check-circle')
                 ->color('success')
-                ->visible(fn ($record) => $record->status_id === Status::PENDING)
+                ->authorize(fn (Written $record): bool => Gate::allows('review', $record))
                 ->requiresConfirmation()
                 ->modalWidth('2xl')
                 ->schema([
@@ -97,7 +100,7 @@ class ViewWritten extends ViewRecord
                         ->visible(fn (Get $get) => $get('add_another_language') == 1),
                 ])
                 ->action(function ($record, $data) {
-                    DB::transaction(function () use ($record, $data) {
+                    app(WrittenActions::class)->review(auth()->user(), $record, function (Written $record) use ($data) {
                         $slug = Str::slug($record->title);
 
                         $originalSlug = $slug;
@@ -148,13 +151,12 @@ class ViewWritten extends ViewRecord
                         ->sendToDatabase(User::withTrashed()->findOrFail($record->user_id))
                         ->send();
                 })
-                ->disabled(fn ($record) => $record->status_id === Status::APPROVED || $record->status_id === Status::REJECTED || $record->status_id === Status::PUBLISHED)
-                ->visible(fn ($record) => auth()->user()->can('review_writtens') && ($record->status_id !== Status::DRAFT && $record->status_id !== Status::REVISION_NEEDED)),
+                ->successRedirectUrl(fn (): string => WrittenResource::getUrl('index')),
             Action::make('reject')
                 ->label(__('written.actions.reject'))
                 ->icon('heroicon-o-x-circle')
                 ->color('danger')
-                ->visible(fn ($record) => $record->status_id === Status::PENDING)
+                ->authorize(fn (Written $record): bool => Gate::allows('review', $record))
                 ->requiresConfirmation()
                 ->schema([
                     Forms\Components\Select::make('status_id')
@@ -164,6 +166,8 @@ class ViewWritten extends ViewRecord
                             'revision_needed' => __('Request Revision'),
                         ])
                         ->default('rejected')
+                        ->required()
+                        ->in(['rejected', 'revision_needed'])
                         ->live(),
                     Forms\Components\Textarea::make('note')
                         ->label(__('written.columns.note'))
@@ -171,9 +175,11 @@ class ViewWritten extends ViewRecord
                         ->rows(3),
                 ])
                 ->action(function ($record, $data) {
-                    $record->status_id = $data['status_id'] == 'rejected' ? Status::REJECTED : Status::REVISION_NEEDED;
-                    $record->note = $data['note'];
-                    $record->save();
+                    app(WrittenActions::class)->review(auth()->user(), $record, function (Written $current) use ($data): void {
+                        $current->status_id = $data['status_id'] === 'rejected' ? Status::REJECTED : Status::REVISION_NEEDED;
+                        $current->note = $data['note'] ?? null;
+                        $current->save();
+                    });
 
                     \Filament\Notifications\Notification::make()
                         ->title(__('written.notifications.rejected_title'))
@@ -182,25 +188,24 @@ class ViewWritten extends ViewRecord
                         ->sendToDatabase(User::withTrashed()->findOrFail($record->user_id))
                         ->send();
                 })
-                ->disabled(fn ($record) => $record->status_id === Status::APPROVED || $record->status_id === Status::REJECTED || $record->status_id === Status::PUBLISHED)
-                ->visible(fn ($record) => auth()->user()->can('review_writtens') && ($record->status_id !== Status::DRAFT && $record->status_id !== Status::REVISION_NEEDED)),
+                ->successRedirectUrl(fn (): string => WrittenResource::getUrl('index')),
             Action::make('submit')
                 ->label(__('written.actions.submit_for_review'))
                 ->icon('heroicon-o-rocket-launch')
-                ->visible(fn ($record) => in_array($record->status_id, [Status::DRAFT, Status::REVISION_NEEDED]) && auth()->user()->id === $record->user_id)
+                ->authorize(fn (Written $record): bool => Gate::allows('submit', $record))
                 ->requiresConfirmation()
-                ->action(function ($record) {
-                    $record->status_id = Status::PENDING;
-                    $record->save();
-                }),
+                ->action(fn (Written $record) => app(WrittenActions::class)->submit(auth()->user(), $record))
+                ->successRedirectUrl(fn (): string => WrittenResource::getUrl('index')),
             EditAction::make()
                 ->icon('heroicon-o-pencil-square')
-                ->color('warning')
-                ->visible(fn ($record) => in_array($record->status_id, [Status::DRAFT, Status::REVISION_NEEDED]) && auth()->user()->id === $record->user_id),
+                ->color('warning'),
             DeleteAction::make()
                 ->icon('heroicon-o-trash')
                 ->requiresConfirmation()
-                ->visible(fn ($record) => in_array($record->status_id, [Status::DRAFT, Status::REVISION_NEEDED]) && auth()->user()->id === $record->user_id),
+                ->using(fn (Written $record) => app(WrittenActions::class)->delete(auth()->user(), $record)),
+            RestoreAction::make()
+                ->using(fn (Written $record) => app(WrittenActions::class)->restore(auth()->user(), $record))
+                ->successRedirectUrl(fn (): string => WrittenResource::getUrl('index')),
         ];
     }
 
