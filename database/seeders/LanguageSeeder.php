@@ -12,15 +12,15 @@ class LanguageSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('languages')->insert([
+        DB::table('languages')->insertOrIgnore([
             [
                 'id' => 1,
                 'name' => 'English',
                 'code' => 'en',
                 'created_at' => now(),
                 'updated_at' => now(),
-                'created_by' => 1,
-                'updated_by' => 1,
+                'created_by' => null,
+                'updated_by' => null,
             ],
             [
                 'id' => 2,
@@ -28,8 +28,8 @@ class LanguageSeeder extends Seeder
                 'code' => 'id',
                 'created_at' => now(),
                 'updated_at' => now(),
-                'created_by' => 1,
-                'updated_by' => 1,
+                'created_by' => null,
+                'updated_by' => null,
             ],
         ]);
     }

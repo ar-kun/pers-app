@@ -12,15 +12,15 @@ class CategorySeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('categories')->insert([
+        DB::table('categories')->insertOrIgnore([
             [
                 'id' => 1,
                 'name' => 'Internal',
                 'name_en' => 'Internal',
                 'created_at' => now(),
                 'updated_at' => now(),
-                'created_by' => 1,
-                'updated_by' => 1,
+                'created_by' => null,
+                'updated_by' => null,
             ],
             [
                 'id' => 2,
@@ -28,8 +28,8 @@ class CategorySeeder extends Seeder
                 'name_en' => 'Media Partner',
                 'created_at' => now(),
                 'updated_at' => now(),
-                'created_by' => 1,
-                'updated_by' => 1,
+                'created_by' => null,
+                'updated_by' => null,
             ],
             [
                 'id' => 3,
@@ -37,8 +37,8 @@ class CategorySeeder extends Seeder
                 'name_en' => 'Organization',
                 'created_at' => now(),
                 'updated_at' => now(),
-                'created_by' => 1,
-                'updated_by' => 1,
+                'created_by' => null,
+                'updated_by' => null,
             ],
             [
                 'id' => 4,
@@ -46,8 +46,8 @@ class CategorySeeder extends Seeder
                 'name_en' => 'University',
                 'created_at' => now(),
                 'updated_at' => now(),
-                'created_by' => 1,
-                'updated_by' => 1,
+                'created_by' => null,
+                'updated_by' => null,
             ],
             [
                 'id' => 5,
@@ -55,8 +55,8 @@ class CategorySeeder extends Seeder
                 'name_en' => 'Written Work',
                 'created_at' => now(),
                 'updated_at' => now(),
-                'created_by' => 1,
-                'updated_by' => 1,
+                'created_by' => null,
+                'updated_by' => null,
             ],
         ]);
     }

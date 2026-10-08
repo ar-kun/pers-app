@@ -12,62 +12,62 @@ class StatusSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('statuses')->insert([
+        DB::table('statuses')->insertOrIgnore([
             [
                 'id' => 1,
                 'name' => 'Draft',
                 'created_at' => now(),
                 'updated_at' => now(),
-                'created_by' => 1,
-                'updated_by' => 1,
+                'created_by' => null,
+                'updated_by' => null,
             ],
             [
                 'id' => 2,
                 'name' => 'Pending',
                 'created_at' => now(),
                 'updated_at' => now(),
-                'created_by' => 1,
-                'updated_by' => 1,
+                'created_by' => null,
+                'updated_by' => null,
             ],
             [
                 'id' => 3,
                 'name' => 'Revision Needed',
                 'created_at' => now(),
                 'updated_at' => now(),
-                'created_by' => 1,
-                'updated_by' => 1,
+                'created_by' => null,
+                'updated_by' => null,
             ],
             [
                 'id' => 4,
                 'name' => 'Approved',
                 'created_at' => now(),
                 'updated_at' => now(),
-                'created_by' => 1,
-                'updated_by' => 1,
+                'created_by' => null,
+                'updated_by' => null,
             ],
             [
                 'id' => 5,
                 'name' => 'Published',
                 'created_at' => now(),
                 'updated_at' => now(),
-                'created_by' => 1,
-                'updated_by' => 1,
+                'created_by' => null,
+                'updated_by' => null,
             ],
             [
                 'id' => 6,
                 'name' => 'Rejected',
                 'created_at' => now(),
                 'updated_at' => now(),
-                'created_by' => 1,
-                'updated_by' => 1,
+                'created_by' => null,
+                'updated_by' => null,
             ],
             [
                 'id' => 7,
                 'name' => 'Archived',
                 'created_at' => now(),
                 'updated_at' => now(),
-                'created_by' => 1,
-                'updated_by' => 1,
+                'created_by' => null,
+                'updated_by' => null,
             ],
         ]);
     }

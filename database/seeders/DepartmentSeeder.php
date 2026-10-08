@@ -2,16 +2,21 @@
 
 namespace Database\Seeders;
 
+use Database\Seeders\Concerns\RequiresDevelopmentEnvironment;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
 class DepartmentSeeder extends Seeder
 {
+    use RequiresDevelopmentEnvironment;
+
     /**
      * Run the database seeds.
      */
     public function run(): void
     {
+        $this->requireDevelopmentEnvironment();
+
         DB::table('departments')->insert([
             [
                 'id' => 1,

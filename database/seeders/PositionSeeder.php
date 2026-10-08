@@ -12,7 +12,7 @@ class PositionSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('positions')->insert([
+        DB::table('positions')->insertOrIgnore([
             [
                 'id' => 1,
                 'name' => 'Ketua',
@@ -20,8 +20,8 @@ class PositionSeeder extends Seeder
                 'level' => 1,
                 'created_at' => now(),
                 'updated_at' => now(),
-                'created_by' => 1,
-                'updated_by' => 1,
+                'created_by' => null,
+                'updated_by' => null,
             ],
             [
                 'id' => 2,
@@ -30,8 +30,8 @@ class PositionSeeder extends Seeder
                 'level' => 2,
                 'created_at' => now(),
                 'updated_at' => now(),
-                'created_by' => 1,
-                'updated_by' => 1,
+                'created_by' => null,
+                'updated_by' => null,
             ],
             [
                 'id' => 3,
@@ -40,8 +40,8 @@ class PositionSeeder extends Seeder
                 'level' => 3,
                 'created_at' => now(),
                 'updated_at' => now(),
-                'created_by' => 1,
-                'updated_by' => 1,
+                'created_by' => null,
+                'updated_by' => null,
             ],
             [
                 'id' => 4,
@@ -50,8 +50,8 @@ class PositionSeeder extends Seeder
                 'level' => 4,
                 'created_at' => now(),
                 'updated_at' => now(),
-                'created_by' => 1,
-                'updated_by' => 1,
+                'created_by' => null,
+                'updated_by' => null,
             ],
             [
                 'id' => 5,
@@ -60,8 +60,8 @@ class PositionSeeder extends Seeder
                 'level' => 5,
                 'created_at' => now(),
                 'updated_at' => now(),
-                'created_by' => 1,
-                'updated_by' => 1,
+                'created_by' => null,
+                'updated_by' => null,
             ],
             [
                 'id' => 6,
@@ -70,8 +70,8 @@ class PositionSeeder extends Seeder
                 'level' => 6,
                 'created_at' => now(),
                 'updated_at' => now(),
-                'created_by' => 1,
-                'updated_by' => 1,
+                'created_by' => null,
+                'updated_by' => null,
             ],
         ]);
     }

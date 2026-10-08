@@ -2,16 +2,21 @@
 
 namespace Database\Seeders;
 
+use Database\Seeders\Concerns\RequiresDevelopmentEnvironment;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
 class MemberSeeder extends Seeder
 {
+    use RequiresDevelopmentEnvironment;
+
     /**
      * Run the database seeds.
      */
     public function run(): void
     {
+        $this->requireDevelopmentEnvironment();
+
         $members = [
             ['name' => 'Agung Saputra', 'position_id' => 1, 'department_id' => 1],
             ['name' => 'AI SULIS TIKA URMA', 'position_id' => 2, 'department_id' => 1],

@@ -3,15 +3,19 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use Database\Seeders\Concerns\RequiresDevelopmentEnvironment;
 use Illuminate\Database\Seeder;
 
 class DevelopmentSeeder extends Seeder
 {
+    use RequiresDevelopmentEnvironment;
+
     /**
      * Run the database seeds.
      */
     public function run(): void
     {
+        $this->requireDevelopmentEnvironment();
 
         $admin = User::factory()->create([
             'name' => 'Test Admin',

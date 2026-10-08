@@ -12,15 +12,15 @@ class TypeSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('types')->insert([
+        DB::table('types')->insertOrIgnore([
             [
                 'id' => \App\Models\Type::NEWS,
                 'name' => 'Berita',
                 'name_en' => 'News',
                 'created_at' => now(),
                 'updated_at' => now(),
-                'created_by' => 1,
-                'updated_by' => 1,
+                'created_by' => null,
+                'updated_by' => null,
             ],
             [
                 'id' => \App\Models\Type::ANNOUNCEMENT,
@@ -28,8 +28,8 @@ class TypeSeeder extends Seeder
                 'name_en' => 'Announcement',
                 'created_at' => now(),
                 'updated_at' => now(),
-                'created_by' => 1,
-                'updated_by' => 1,
+                'created_by' => null,
+                'updated_by' => null,
             ],
             [
                 'id' => \App\Models\Type::WRITTEN_WORK,
@@ -37,8 +37,8 @@ class TypeSeeder extends Seeder
                 'name_en' => 'Written Work',
                 'created_at' => now(),
                 'updated_at' => now(),
-                'created_by' => 1,
-                'updated_by' => 1,
+                'created_by' => null,
+                'updated_by' => null,
             ],
         ]);
     }
