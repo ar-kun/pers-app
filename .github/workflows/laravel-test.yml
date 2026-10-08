@@ -44,8 +44,17 @@ jobs:
       - name: Install locked PHP dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
 
+      - name: Validate and audit locked PHP dependencies
+        run: |
+          composer validate --strict
+          composer check-platform-reqs
+          composer audit --locked
+
       - name: Install locked frontend dependencies
         run: npm ci
+
+      - name: Audit locked frontend dependencies
+        run: npm audit
 
       - name: Build frontend
         run: npm run build

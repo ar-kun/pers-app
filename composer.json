@@ -17,6 +17,7 @@
         "laravel/tinker": "^2.10.1",
         "livewire/livewire": "^3.8.3",
         "stechstudio/filament-impersonate": "^4.0",
+        "symfony/html-sanitizer": "^7.4.20",
         "wildside/userstamps": "^3.1"
     },
     "require-dev": {
@@ -29,7 +30,7 @@
         "laravel/sail": "^1.41",
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.6",
-        "phpunit/phpunit": "^11.5.3",
+        "phpunit/phpunit": "^11.5.57",
         "reliese/laravel": "^1.4"
     },
     "autoload": {
