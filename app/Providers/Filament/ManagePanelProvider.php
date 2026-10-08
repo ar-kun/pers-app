@@ -73,6 +73,7 @@ class ManagePanelProvider extends PanelProvider
                     ->localizePermissionLabels(),
             ])
             ->authMiddleware([
+                \App\Http\Middleware\RejectDeletedUsers::class,
                 Authenticate::class,
             ])
             ->viteTheme('resources/css/filament/manage/theme.css');

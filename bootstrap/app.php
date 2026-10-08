@@ -11,7 +11,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->prependToPriorityList(\Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests::class, \App\Http\Middleware\RejectDeletedUsers::class);
+        $middleware->web(append: [\App\Http\Middleware\RejectDeletedUsers::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

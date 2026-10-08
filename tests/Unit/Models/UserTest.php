@@ -17,21 +17,22 @@ class UserTest extends TestCase
         $this->assertHasMany(new User, 'writtens', Written::class);
     }
 
-    public function test_can_access_panel_returns_true(): void
+    public function test_unsaved_user_cannot_access_panel(): void
     {
         $user = new User;
         $user->email_verified_at = now();
         $panel = $this->createMock(Panel::class);
 
-        $this->assertTrue($user->canAccessPanel($panel));
+        $this->assertFalse($user->canAccessPanel($panel));
     }
 
     public function test_can_impersonate_true_when_has_required_role(): void
     {
         $user = $this->getMockBuilder(User::class)
-            ->onlyMethods(['hasRole'])
+            ->onlyMethods(['hasRole', 'isActive'])
             ->getMock();
 
+        $user->method('isActive')->willReturn(true);
         $user->method('hasRole')->with(['super_admin', 'admin'])->willReturn(true);
 
         $this->assertTrue($user->canImpersonate());
@@ -40,9 +41,10 @@ class UserTest extends TestCase
     public function test_can_impersonate_false_without_required_role(): void
     {
         $user = $this->getMockBuilder(User::class)
-            ->onlyMethods(['hasRole'])
+            ->onlyMethods(['hasRole', 'isActive'])
             ->getMock();
 
+        $user->method('isActive')->willReturn(true);
         $user->method('hasRole')->with(['super_admin', 'admin'])->willReturn(false);
 
         $this->assertFalse($user->canImpersonate());

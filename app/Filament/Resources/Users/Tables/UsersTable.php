@@ -47,6 +47,7 @@ class UsersTable
                 SelectFilter::make('roles')
                     ->label(__('filament-shield::filament-shield.column.roles'))
                     ->relationship('roles', 'name'),
+                \Filament\Tables\Filters\TrashedFilter::make(),
             ])
             ->recordActions([
                 Impersonate::make()
@@ -54,10 +55,11 @@ class UsersTable
                     ->redirectTo(route('filament.manage.pages.dashboard')),
                 ViewAction::make(),
                 EditAction::make(),
+                \Filament\Actions\RestoreAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()->authorizeIndividualRecords(),
                 ]),
             ]);
     }

@@ -128,7 +128,7 @@ class RoleResource extends Resource
                 DeleteAction::make(),
             ])
             ->toolbarActions([
-                DeleteBulkAction::make(),
+                DeleteBulkAction::make()->authorizeIndividualRecords(),
             ]);
     }
 

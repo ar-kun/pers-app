@@ -78,7 +78,7 @@ class BootstrapAdmin extends Command
                 return self::FAILURE;
             }
 
-            if (User::query()->whereRaw('LOWER(email) = ?', [$data['email']])->exists()) {
+            if (User::withTrashed()->whereRaw('LOWER(email) = ?', [$data['email']])->exists()) {
                 $this->error('An account already uses this email. No account was changed.');
 
                 return self::FAILURE;

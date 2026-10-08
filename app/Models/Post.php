@@ -111,6 +111,11 @@ class Post extends Model
         return $this->hasMany(PostTranslation::class);
     }
 
+    public function creator(): mixed
+    {
+        return $this->belongsTo(User::class, 'created_by')->withTrashed();
+    }
+
     public function written()
     {
         return $this->belongsTo(Written::class);

@@ -16,7 +16,7 @@ use Spatie\Permission\Traits\HasRoles;
 class User extends Authenticatable implements FilamentUser, MustVerifyEmail
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, HasRoles, Notifiable, Userstamps;
+    use HasFactory, HasRoles, \Illuminate\Database\Eloquent\SoftDeletes, Notifiable, Userstamps;
 
     /**
      * The attributes that are mass assignable.
@@ -54,6 +54,10 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
 
     public function canAccessPanel(Panel $panel): bool
     {
+        if (! $this->isActive()) {
+            return false;
+        }
+
         $verify = $this->hasVerifiedEmail();
         if (! $verify && ! session()->has('email_verification_notified')) {
             \Filament\Notifications\Notification::make()
@@ -71,7 +75,35 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
 
     public function canImpersonate()
     {
-        return $this->hasRole(['super_admin', 'admin']);
+        return $this->isActive() && $this->hasRole(['super_admin', 'admin']);
+    }
+
+    public function isActive(): bool
+    {
+        return $this->exists && ! $this->trashed() && self::whereKey($this->id)->exists();
+    }
+
+    public function canBeImpersonated(): bool
+    {
+        $actor = auth()->user();
+
+        return $this->isActive() && ! $this->hasRole('super_admin') && $actor instanceof self
+            && $actor->isNot($this) && $actor->canImpersonate()
+            && (! $this->hasRole('admin') || $actor->hasRole('super_admin'));
+    }
+
+    public function delete()
+    {
+        return \App\Support\UserLifecycle::withAdministratorLock(function () {
+            \App\Support\UserLifecycle::assertCanRemoveAdministrator($this);
+
+            return parent::delete();
+        });
+    }
+
+    public function forceDelete()
+    {
+        throw \Illuminate\Validation\ValidationException::withMessages(['user' => 'Hard deletion of users is disabled to preserve editorial records.']);
     }
 
     public function writtens()
