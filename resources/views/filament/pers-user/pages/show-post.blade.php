@@ -97,7 +97,7 @@
                     <article class="main-article">
                         <div class="wrapper-article">
                             <div class="article-content">
-                                {!! $post->postTranslation->content ?? '' !!}
+                                {!! $post->postTranslation?->safe_content ?? '' !!}
                             </div>
 
                             <!-- Tags Section -->
