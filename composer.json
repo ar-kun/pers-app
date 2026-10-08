@@ -13,7 +13,7 @@
         "bezhansalleh/filament-language-switch": "^4.0",
         "bezhansalleh/filament-shield": "^4.0",
         "filament/filament": "^4.13.3",
-        "laravel/framework": "^12.0",
+        "laravel/framework": "^12.69.0",
         "laravel/tinker": "^2.10.1",
         "livewire/livewire": "^3.8.3",
         "stechstudio/filament-impersonate": "^4.0",
