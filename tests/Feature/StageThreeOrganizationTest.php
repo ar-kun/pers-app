@@ -264,4 +264,29 @@ class StageThreeOrganizationTest extends TestCase
         $this->expectException(\Symfony\Component\HttpKernel\Exception\HttpException::class);
         app(CompanyActions::class)->update($actor, $company->id, ['name' => 'Unverified']);
     }
+
+    public function test_contact_logo_and_name_remain_sibling_blocks_with_and_without_logo(): void
+    {
+        $actor = $this->actor();
+        $company = $this->company($actor);
+        Filament::setCurrentPanel(Filament::getPanel('persUser'));
+        Filament::bootCurrentPanel();
+        foreach (['company-logos/fixture.png', null] as $logo) {
+            $company->update(['logo' => $logo]);
+            $response = $this->get(ContactUs::getUrl())->assertOk();
+            $dom = new \DOMDocument;
+            $previous = libxml_use_internal_errors(true);
+            try {
+                $dom->loadHTML($response->getContent());
+            } finally {
+                libxml_clear_errors();
+                libxml_use_internal_errors($previous);
+            }
+            $xpath = new \DOMXPath($dom);
+            $this->assertSame(1, $xpath->query('//div[@class="company-header"]/div[@class="company-name-section"]')->length);
+            if ($logo) {
+                $response->assertSee(\App\Support\MediaStorage::url($logo));
+            }
+        }
+    }
 }

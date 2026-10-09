@@ -29,6 +29,10 @@ return new class extends Migration
 
     public function down(): void
     {
+        // MySQL may replace its implicit post_id FK index with the new unique index.
+        if (! Schema::hasIndex('post_translations', 'post_translations_post_lookup')) {
+            Schema::table('post_translations', fn (Blueprint $table) => $table->index('post_id', 'post_translations_post_lookup'));
+        }
         Schema::table('post_translations', function (Blueprint $table): void {
             $table->dropUnique('post_translation_active_unique');
             $table->dropColumn(['active_slot', 'deleted_with_post']);
