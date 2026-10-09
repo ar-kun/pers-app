@@ -28,6 +28,12 @@ class UserPolicy
             && (! $target->hasRole('super_admin') || $actor->hasRole('super_admin'));
     }
 
+    public function verifyEmail(User $actor, User $target): bool
+    {
+        return $actor->hasVerifiedEmail() && $actor->hasRole(['super_admin', 'admin'], 'web')
+            && $this->update($actor, $target);
+    }
+
     public function delete(User $actor, User $target): bool
     {
         return $this->update($actor, $target) && $actor->can('Delete:User') && $actor->isNot($target)
