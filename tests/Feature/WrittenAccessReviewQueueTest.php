@@ -304,9 +304,7 @@ class WrittenAccessReviewQueueTest extends TestCase
         $this->actingAs($reviewer);
         DB::table('writtens')->where('id', $written->id)->update(['status_id' => Status::APPROVED]);
         $this->expectException(AuthorizationException::class);
-        app(WrittenActions::class)->review($reviewer, $written, function (): void {
-            $this->fail('A stale review decision was executed.');
-        });
+        app(\App\Support\EditorialWorkflow::class)->approve($reviewer, $written, ['image' => 'fixture.png', 'add_another_language' => 0]);
     }
 
     public function test_review_rechecks_revoked_capability_instead_of_the_cached_actor(): void
@@ -318,8 +316,6 @@ class WrittenAccessReviewQueueTest extends TestCase
         $this->assertTrue(Gate::allows('review', $written));
         $reviewer->revokePermissionTo('review_writtens');
         $this->expectException(AuthorizationException::class);
-        app(WrittenActions::class)->review($reviewer, $written, function (): void {
-            $this->fail('A revoked reviewer executed a decision.');
-        });
+        app(\App\Support\EditorialWorkflow::class)->approve($reviewer, $written, ['image' => 'fixture.png', 'add_another_language' => 0]);
     }
 }

@@ -2,7 +2,6 @@
 
 namespace App\Support;
 
-use App\Models\Status;
 use App\Models\User;
 use App\Models\Written;
 use Illuminate\Support\Arr;
@@ -37,15 +36,7 @@ final class WrittenActions
 
     public function submit(User $actor, Written $written): void
     {
-        $this->mutate($actor, $written, 'submit', function (Written $current): void {
-            $current->status_id = Status::PENDING;
-            $current->save();
-        });
-    }
-
-    public function review(User $actor, Written $written, callable $decision): mixed
-    {
-        return $this->mutate($actor, $written, 'review', $decision);
+        app(EditorialWorkflow::class)->submit($actor, $written);
     }
 
     private function mutate(User $actor, Written $written, string $ability, callable $mutation): mixed

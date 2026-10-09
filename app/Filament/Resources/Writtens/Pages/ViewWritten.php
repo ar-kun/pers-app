@@ -4,9 +4,6 @@ namespace App\Filament\Resources\Writtens\Pages;
 
 use App\Filament\Resources\Writtens\WrittenResource;
 use App\Models\Language;
-use App\Models\Post;
-use App\Models\Status;
-use App\Models\User;
 use App\Models\Written;
 use App\Support\WrittenActions;
 use Filament\Actions\Action;
@@ -20,7 +17,6 @@ use Filament\Resources\Pages\ViewRecord;
 use Filament\Schemas\Components\Utilities\Get;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\HtmlString;
-use Illuminate\Support\Str;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 class ViewWritten extends ViewRecord
@@ -48,6 +44,10 @@ class ViewWritten extends ViewRecord
                         ->visibility('public')
                         ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file): string => \App\Support\ImageUpload::name($file))
                         ->validationAttribute(__('validation.attributes.image')),
+
+                    Forms\Components\Textarea::make('note')
+                        ->label(__('editorial.note'))
+                        ->maxLength(5000),
 
                     Forms\Components\ToggleButtons::make('add_another_language')
                         ->label(__('written.actions.add_another_language'))
@@ -100,56 +100,9 @@ class ViewWritten extends ViewRecord
                         ->visible(fn (Get $get) => $get('add_another_language') == 1),
                 ])
                 ->action(function ($record, $data) {
-                    app(WrittenActions::class)->review(auth()->user(), $record, function (Written $record) use ($data) {
-                        $slug = Str::slug($record->title);
-
-                        $originalSlug = $slug;
-                        $counter = 1;
-                        while (Post::where('slug', $slug)->exists()) {
-                            $slug = $originalSlug.'-'.$counter;
-                            $counter++;
-                        }
-
-                        $post = Post::create([
-                            'written_id' => $record->id,
-                            'slug' => $slug,
-                            'image' => $data['image'],
-                            'category_id' => \App\Models\Category::KARYA_TULIS,
-                            'type_id' => \App\Models\Type::WRITTEN_WORK,
-                            'status_id' => Status::APPROVED,
-                            'published_at' => null,
-                            'created_by' => $record->user_id,
-                            'updated_by' => auth()->id(),
-                        ]);
-
-                        $post->postTranslations()->create([
-                            'language_id' => Language::ID,
-                            'title' => $record->title,
-                            'content' => $record->content,
-                            'created_by' => $record->user_id,
-                            'updated_by' => auth()->id(),
-                        ]);
-
-                        if ($data['add_another_language'] == 1) {
-                            $post->postTranslations()->create([
-                                'language_id' => $data['language_id'],
-                                'title' => $data['title'],
-                                'content' => $data['content'],
-                                'created_by' => $record->user_id,
-                                'updated_by' => auth()->id(),
-                            ]);
-                        }
-
-                        $record->status_id = Status::APPROVED;
-                        $record->save();
-                    });
-
+                    app(\App\Support\EditorialWorkflow::class)->approve(auth()->user(), $record, $data);
                     \Filament\Notifications\Notification::make()
-                        ->title(__('written.notifications.approved_title'))
-                        ->body(__('written.notifications.approved_body'))
-                        ->success()
-                        ->sendToDatabase(User::withTrashed()->findOrFail($record->user_id))
-                        ->send();
+                        ->title(__('written.notifications.approved_title'))->success()->send();
                 })
                 ->successRedirectUrl(fn (): string => WrittenResource::getUrl('index')),
             Action::make('reject')
@@ -172,21 +125,14 @@ class ViewWritten extends ViewRecord
                     Forms\Components\Textarea::make('note')
                         ->label(__('written.columns.note'))
                         ->placeholder(__('written.columns.note_placeholder'))
+                        ->required()
+                        ->maxLength(5000)
                         ->rows(3),
                 ])
                 ->action(function ($record, $data) {
-                    app(WrittenActions::class)->review(auth()->user(), $record, function (Written $current) use ($data): void {
-                        $current->status_id = $data['status_id'] === 'rejected' ? Status::REJECTED : Status::REVISION_NEEDED;
-                        $current->note = $data['note'] ?? null;
-                        $current->save();
-                    });
-
+                    app(\App\Support\EditorialWorkflow::class)->reject(auth()->user(), $record, $data);
                     \Filament\Notifications\Notification::make()
-                        ->title(__('written.notifications.rejected_title'))
-                        ->body(__('written.notifications.rejected_body'))
-                        ->danger()
-                        ->sendToDatabase(User::withTrashed()->findOrFail($record->user_id))
-                        ->send();
+                        ->title(__('written.notifications.rejected_title'))->success()->send();
                 })
                 ->successRedirectUrl(fn (): string => WrittenResource::getUrl('index')),
             Action::make('submit')

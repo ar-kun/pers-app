@@ -104,6 +104,11 @@ class Written extends Model
         });
     }
 
+    public function transitions()
+    {
+        return $this->hasMany(EditorialTransition::class)->orderByDesc('id');
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class)->withTrashed();
