@@ -57,7 +57,7 @@ class StageOnePublicVisibilityTest extends TestCase
             'pending' => $hidden->update(['status_id' => Status::PENDING]),
             'archived' => $hidden->update(['status_id' => Status::ARCHIVED]),
             'trashed' => $hidden->delete(),
-            'missing locale' => $hidden->postTranslations()->update(['language_id' => Language::ID]),
+            'missing translation' => $hidden->postTranslations()->delete(),
             'empty title' => $hidden->postTranslations()->update(['title' => '']),
         };
         $this->get(ShowPost::getUrl(['slug' => $hidden->slug]))->assertNotFound();
@@ -71,7 +71,7 @@ class StageOnePublicVisibilityTest extends TestCase
 
     public static function hiddenStates(): array
     {
-        return array_combine($states = ['future', 'null date', 'draft', 'pending', 'archived', 'trashed', 'missing locale', 'empty title'], array_map(fn ($state) => [$state], $states));
+        return array_combine($states = ['future', 'null date', 'draft', 'pending', 'archived', 'trashed', 'missing translation', 'empty title'], array_map(fn ($state) => [$state], $states));
     }
 
     public function test_today_is_visible_but_tomorrow_is_hidden_in_application_timezone(): void
@@ -105,7 +105,7 @@ class StageOnePublicVisibilityTest extends TestCase
         DB::flushQueryLog();
         Livewire::test(WriteWork::class)->assertSee('Title first-work')->assertSee('Title second-work')
             ->assertSee('Content first-work')->assertSee('Content second-work')
-            ->assertDontSee('Title internal-first')->assertDontSee('Title other-language-work');
+            ->assertDontSee('Title internal-first')->assertSee('Title other-language-work');
         $queries = array_filter(DB::getQueryLog(), fn ($query) => str_starts_with($query['query'], 'select * from "post_translations"'));
         DB::disableQueryLog();
         $this->assertNotEmpty($queries);

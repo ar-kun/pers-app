@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\Posts\Schemas;
 
 use App\Models\Language;
-use App\Models\Type;
 use Filament\Actions\Action;
 use Filament\Forms;
 use Filament\Forms\Components\RichEditor;
@@ -26,7 +25,8 @@ class PostForm
                     ->description(__('post.sections.post_translations_description'))
                     ->schema([
                         Forms\Components\Hidden::make('slug')
-                            ->required(),
+                            ->required(fn (string $operation) => $operation === 'create')
+                            ->dehydrated(fn (string $operation) => $operation === 'create'),
                         Forms\Components\Repeater::make('postTranslations')
                             ->hiddenLabel()
                             ->relationship(modifyQueryUsing: fn (Builder $query) => $query->orderBy('id', 'asc'))
@@ -48,8 +48,8 @@ class PostForm
                                 Forms\Components\TextInput::make('title')
                                     ->label(__('post.fields.title'))
                                     ->placeholder(__('post.fields.title_placeholder'))
-                                    ->afterStateUpdated(function (?string $state, Set $set, Get $get) {
-                                        if ($get('language_id') === Language::ID) {
+                                    ->afterStateUpdated(function (?string $state, Set $set, Get $get, string $operation) {
+                                        if ($operation === 'create' && (int) $get('language_id') === Language::ID) {
                                             $set('../../slug', \Illuminate\Support\Str::slug($state ?? ''));
                                         }
                                     })
@@ -72,7 +72,7 @@ class PostForm
                                         ...TextColor::getDefaults(),
                                     ])
                                     ->helperText(__('public_data.public_attachments'))
-                            ->fileAttachmentsAcceptedFileTypes(\App\Support\ImageUpload::MIME_TYPES)
+                                    ->fileAttachmentsAcceptedFileTypes(\App\Support\ImageUpload::MIME_TYPES)
                                     ->fileAttachmentsMaxSize(5120)
                                     ->saveUploadedFileAttachmentUsing(fn (TemporaryUploadedFile $file, RichEditor $component): string => $file->storeAs($component->getFileAttachmentsDirectory(), \App\Support\ImageUpload::name($file), ['disk' => $component->getFileAttachmentsDiskName(), 'visibility' => 'public']))
                                     ->fileAttachmentsDisk('public')

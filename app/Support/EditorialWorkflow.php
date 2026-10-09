@@ -15,7 +15,6 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Throwable;
@@ -27,11 +26,11 @@ final class EditorialWorkflow
         return DB::transaction(function () use ($actor, $data): Post {
             $actor = $this->actor($actor);
             Gate::forUser($actor)->authorize('create', Post::class);
-            $post = Post::create([
-                ...Arr::only($data, ['slug', 'image', 'category_id', 'type_id']),
+            $post = PostSlugs::create([
+                ...Arr::only($data, ['image', 'category_id', 'type_id']),
                 'status_id' => Status::PENDING, 'published_at' => null, 'written_id' => null,
                 'created_by' => $actor->id, 'updated_by' => $actor->id,
-            ]);
+            ], is_string($data['slug'] ?? null) ? $data['slug'] : 'post');
             $this->history($actor, null, $post, 'create', null, Status::PENDING);
 
             return $post;
@@ -41,7 +40,7 @@ final class EditorialWorkflow
     public function updatePost(User $actor, Post $post, array $data): Post
     {
         return $this->withPost($actor, $post, 'update', function (User $actor, Post $current) use ($data): Post {
-            $current->fill(Arr::only($data, ['slug', 'image', 'category_id', 'type_id']));
+            $current->fill(Arr::only($data, ['image', 'category_id', 'type_id']));
             $current->save();
 
             return $current;
@@ -76,17 +75,12 @@ final class EditorialWorkflow
             if (Post::withTrashed()->where('written_id', $current->id)->exists()) {
                 $this->invalid();
             }
-            $slug = Str::slug($current->title) ?: 'written';
-            $base = $slug;
-            for ($suffix = 1; Post::withTrashed()->where('slug', $slug)->exists(); $suffix++) {
-                $slug = $base.'-'.$current->id.'-'.$suffix;
-            }
-            $post = Post::create([
-                'written_id' => $current->id, 'slug' => $slug, 'image' => $data['image'],
+            $post = PostSlugs::create([
+                'written_id' => $current->id, 'image' => $data['image'],
                 'category_id' => Category::KARYA_TULIS, 'type_id' => Type::WRITTEN_WORK,
                 'status_id' => Status::APPROVED, 'published_at' => null,
                 'created_by' => $current->user_id, 'updated_by' => $actor->id,
-            ]);
+            ], $current->title);
             $post->postTranslations()->create([
                 'language_id' => Language::ID, 'title' => $current->title, 'content' => $current->content,
                 'created_by' => $current->user_id, 'updated_by' => $actor->id,

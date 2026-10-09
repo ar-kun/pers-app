@@ -2,9 +2,6 @@
 
 namespace App\Filament\PersUser\Pages;
 
-use App\Models\Category;
-use App\Models\Post;
-use App\Models\Type;
 use Filament\Pages\Page;
 use Illuminate\Contracts\Support\Htmlable;
 use Livewire\WithPagination;
@@ -42,17 +39,19 @@ class WriteWork extends Page
 
     public function mount()
     {
-        $this->search = request()->get('search', '');
-        $this->sortBy = request()->get('sortBy', 'latest');
+        $this->search = \App\Support\PublicPosts::text(request()->get('search', ''));
+        $this->sortBy = \App\Support\PublicPosts::sort(request()->get('sortBy', 'latest'));
     }
 
     public function updatedSearch()
     {
+        $this->search = \App\Support\PublicPosts::text($this->search);
         $this->resetPage();
     }
 
     public function updatedSortBy()
     {
+        $this->sortBy = \App\Support\PublicPosts::sort($this->sortBy);
         $this->resetPage();
     }
 
@@ -65,42 +64,7 @@ class WriteWork extends Page
 
     public function getPosts()
     {
-        $query = Post::with(['postTranslation', 'category', 'type'])
-            ->publiclyVisible()
-            ->where('category_id', Category::KARYA_TULIS)
-            ->where('type_id', Type::WRITTEN_WORK);
-
-        // Search functionality
-        if ($this->search) {
-            $query->whereHas('postTranslation', function ($q) {
-                $q->where(fn ($searchQuery) => $searchQuery->where('title', 'like', '%'.$this->search.'%')->orWhere('content', 'like', '%'.$this->search.'%'));
-            });
-        }
-
-        // Sorting
-        switch ($this->sortBy) {
-            case 'oldest':
-                $query->orderBy('published_at', 'asc');
-                break;
-            case 'title_asc':
-                $query->whereHas('postTranslation', function ($q) {
-                    $q->orderBy('title', 'asc');
-                });
-                break;
-            case 'title_desc':
-                $query->whereHas('postTranslation', function ($q) {
-                    $q->orderBy('title', 'desc');
-                });
-                break;
-            case 'popular':
-                $query->orderBy('views', 'desc')->orderBy('published_at', 'desc');
-                break;
-            default: // latest
-                $query->orderBy('published_at', 'desc');
-                break;
-        }
-
-        return $query->paginate(9);
+        return \App\Support\PublicPosts::archive(true, $this->search, $this->sortBy)->paginate(9);
     }
 
     public function getReadingTime($content): int

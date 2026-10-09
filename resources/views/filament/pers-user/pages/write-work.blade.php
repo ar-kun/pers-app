@@ -78,7 +78,6 @@
                                     <option value="latest">{{ __('Latest First') }}</option>
                                     <option value="oldest">{{ __('Oldest First') }}</option>
                                     <option value="title_asc">{{ __('Title A-Z') }}</option>
-                                    <option value="popular">{{ __('Most Popular') }}</option>
                                     <option value="title_desc">{{ __('Title Z-A') }}</option>
                                 </select>
                             </div>

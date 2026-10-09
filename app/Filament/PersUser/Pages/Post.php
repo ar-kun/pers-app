@@ -3,7 +3,6 @@
 namespace App\Filament\PersUser\Pages;
 
 use App\Models\Category;
-use App\Models\Post as PostModel;
 use App\Models\Type;
 use Filament\Pages\Page;
 use Illuminate\Contracts\Support\Htmlable;
@@ -33,14 +32,15 @@ class Post extends Page
 
     public function mount()
     {
-        $this->search = request()->get('search', '');
-        $this->selectedCategory = request()->get('selectedCategory', '');
-        $this->selectedType = request()->get('selectedType', '');
-        $this->sortBy = request()->get('sortBy', 'latest');
+        $this->search = \App\Support\PublicPosts::text(request()->get('search', ''));
+        $this->selectedCategory = \App\Support\PublicPosts::id(request()->get('selectedCategory', '')) ?? '';
+        $this->selectedType = \App\Support\PublicPosts::id(request()->get('selectedType', '')) ?? '';
+        $this->sortBy = \App\Support\PublicPosts::sort(request()->get('sortBy', 'latest'));
     }
 
     public function updatedSearch()
     {
+        $this->search = \App\Support\PublicPosts::text($this->search);
         $this->resetPage();
     }
 
@@ -56,6 +56,7 @@ class Post extends Page
 
     public function updatedSortBy()
     {
+        $this->sortBy = \App\Support\PublicPosts::sort($this->sortBy);
         $this->resetPage();
     }
 
@@ -70,42 +71,7 @@ class Post extends Page
 
     public function getPosts()
     {
-        $query = PostModel::with(['postTranslation', 'category', 'type'])
-            ->publiclyVisible()
-            ->where('category_id', '!=', Category::KARYA_TULIS)
-            ->where('type_id', '!=', Type::WRITTEN_WORK);
-
-        // Search functionality
-        if ($this->search) {
-            $query->whereHas('postTranslation', function ($q) {
-                $q->where(fn ($searchQuery) => $searchQuery->where('title', 'like', '%'.$this->search.'%')->orWhere('content', 'like', '%'.$this->search.'%'));
-            });
-        }
-
-        // Filter by category
-        if ($this->selectedCategory) {
-            $query->where('category_id', $this->selectedCategory);
-        }
-
-        // Filter by type
-        if ($this->selectedType) {
-            $query->where('type_id', $this->selectedType);
-        }
-
-        // Sorting
-        switch ($this->sortBy) {
-            case 'oldest':
-                $query->orderBy('published_at', 'asc');
-                break;
-            case 'title':
-                $query->orderBy(\App\Models\PostTranslation::select('title')->whereColumn('post_id', 'posts.id')->where('language_id', app()->getLocale() === 'id' ? \App\Models\Language::ID : \App\Models\Language::EN)->orderBy('id')->limit(1));
-                break;
-            default: // latest
-                $query->orderBy('published_at', 'desc');
-                break;
-        }
-
-        return $query->paginate(9);
+        return \App\Support\PublicPosts::archive(false, $this->search, $this->sortBy, $this->selectedCategory, $this->selectedType)->paginate(9);
     }
 
     public function getCategories()

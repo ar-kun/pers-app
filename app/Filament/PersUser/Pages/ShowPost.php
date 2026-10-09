@@ -55,7 +55,7 @@ class ShowPost extends Page
                 ->where('category_id', $this->post->category_id)
                 ->where('id', '!=', $this->post->id)
                 ->publiclyVisible()
-                ->orderBy('published_at', 'desc')
+                ->orderBy('published_at', 'desc')->orderBy('posts.id')
                 ->take(3)
                 ->get();
 
