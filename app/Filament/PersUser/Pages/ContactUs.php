@@ -28,7 +28,7 @@ class ContactUs extends Page
 
     public function getCompany()
     {
-        return Company::with(['missions', 'visions'])->first();
+        return Company::current();
     }
 
     public function getVisions()
@@ -36,7 +36,7 @@ class ContactUs extends Page
         $currentLanguage = app()->getLocale();
         $language = Language::where('code', $currentLanguage)->first();
 
-        return Company::first()?->visions()
+        return Company::current()?->visions()
             ->where('is_active', true)
             ->when($language, function ($query) use ($language) {
                 return $query->where('language_id', $language->id);
@@ -49,7 +49,7 @@ class ContactUs extends Page
         $currentLanguage = app()->getLocale();
         $language = Language::where('code', $currentLanguage)->first();
 
-        return Company::first()?->missions()
+        return Company::current()?->missions()
             ->where('is_active', true)
             ->when($language, function ($query) use ($language) {
                 return $query->where('language_id', $language->id);

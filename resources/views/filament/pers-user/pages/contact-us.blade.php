@@ -22,11 +22,14 @@
             <div class="contact-company-info">
                 @php
                     $company = $this->getCompany();
-                    $company_bio = app()->getLocale() === 'en' ? $company->about_en : $company->about;
+                    $company_bio = app()->getLocale() === 'en' ? ($company?->about_en ?: $company?->about) : ($company?->about ?: $company?->about_en);
                 @endphp
 
                 <div class="company-header">
                     <div class="company-logo-wrapper">
+                        @if ($company?->logo)
+                            <img src="{{ \App\Support\MediaStorage::url($company->logo) }}" alt="{{ $company->name }}" width="64" height="64">
+                        @else
                         <div class="company-logo-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                 stroke="currentColor">
@@ -35,9 +38,10 @@
                             </svg>
                         </div>
                     </div>
+                    @endif
                     <div class="company-name-section">
-                        <h2 class="company-name">{{ $company->name }}</h2>
-                        <p class="company-bio">{{ $company_bio }}</p>
+                        <h2 class="company-name">{{ $company?->name ?: __('public_data.company_empty') }}</h2>
+                        <p class="company-bio">{{ $company_bio ?: __('public_data.not_available') }}</p>
                     </div>
                 </div>
 
@@ -54,7 +58,7 @@
                         </div>
                         <div class="detail-content">
                             <span class="detail-label">{{ __('Address') }}</span>
-                            <span class="detail-value">{{ $company->address }}</span>
+                            <span class="detail-value">{{ $company?->address ?: __('public_data.not_available') }}</span>
                         </div>
                     </div>
 
@@ -68,7 +72,7 @@
                         </div>
                         <div class="detail-content">
                             <span class="detail-label">{{ __('Phone') }}</span>
-                            <span class="detail-value">{{ $company->phone }}</span>
+                            <span class="detail-value">{{ $company?->phone ?: __('public_data.not_available') }}</span>
                         </div>
                     </div>
 
@@ -82,7 +86,7 @@
                         </div>
                         <div class="detail-content">
                             <span class="detail-label">{{ __('Email') }}</span>
-                            <span class="detail-value">{{ $company->email }}</span>
+                            <span class="detail-value">{{ $company?->email ?: __('public_data.not_available') }}</span>
                         </div>
                     </div>
                 </div>

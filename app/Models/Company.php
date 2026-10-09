@@ -60,6 +60,11 @@ class Company extends Model
         'deleted_by',
     ];
 
+    public static function current(): ?self
+    {
+        return self::query()->orderBy('id')->first();
+    }
+
     public function missions()
     {
         return $this->hasMany(Mission::class);

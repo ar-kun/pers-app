@@ -151,7 +151,7 @@
                                         </div>
 
                                         <h3 class="post-title">
-                                            <a href="">
+                                            <a wire:navigate href="{{ \App\Filament\PersUser\Pages\ShowPost::getUrl(['slug' => $post->slug]) }}">
                                                 {{ $translation?->title ?? 'Untitled' }}
                                             </a>
                                         </h3>
@@ -174,7 +174,7 @@
                                                     class="author-name">{{ $post->creator->name ?? 'Anonymous' }}</span>
                                             </div>
 
-                                            <a href="" class="read-more-btn">
+                                            <a wire:navigate href="{{ \App\Filament\PersUser\Pages\ShowPost::getUrl(['slug' => $post->slug]) }}" class="read-more-btn">
                                                 {{ __('Read More') }}
                                                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path stroke-linecap="round" stroke-linejoin="round"

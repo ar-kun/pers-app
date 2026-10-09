@@ -13,8 +13,8 @@
 
                 <div class="hero-content">
                     <div class="hero-breadcrumb">
-                        <a wire:navigate href="{{ \App\Filament\PersUser\Pages\Post::getUrl() }}"
-                            class="breadcrumb-link">{{ __('Posts') }}</a>
+                        <a wire:navigate href="{{ $post->type_id === \App\Models\Type::WRITTEN_WORK ? \App\Filament\PersUser\Pages\WriteWork::getUrl() : \App\Filament\PersUser\Pages\Post::getUrl() }}"
+                            class="breadcrumb-link">{{ $post->type_id === \App\Models\Type::WRITTEN_WORK ? __('Written Works') : __('Posts') }}</a>
                         <svg class="breadcrumb-separator" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
                             </path>

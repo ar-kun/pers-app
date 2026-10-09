@@ -137,13 +137,13 @@ class DepartmentResource extends Resource
             ->recordActions([
                 ViewAction::make(),
                 EditAction::make(),
-                DeleteAction::make(),
+                DeleteAction::make()->modalDescription(__('public_data.parent_delete')),
                 ForceDeleteAction::make(),
                 RestoreAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()->modalDescription(__('public_data.parent_delete')),
                     ForceDeleteBulkAction::make(),
                     RestoreBulkAction::make(),
                 ]),

@@ -74,7 +74,7 @@
                                                         : $member->bio ?? '',
                                                 'bio_en' => $member->bio_en ?? '',
                                                 'email' => $member->email ?? '',
-                                                'photo' => $member->photo ? Storage::url($member->photo) : '',
+                                                'photo' => $member->photo ? \App\Support\MediaStorage::url($member->photo) : '',
                                                 'social_instagram' => $member->social_instagram ?? '',
                                                 'social_twitter' => $member->social_twitter ?? '',
                                                 'social_linkedin' => $member->social_linkedin ?? '',
@@ -100,7 +100,7 @@
                                                 onclick='openMemberModal(@json($memberData))'>
                                                 <div class="ourteam-photo-wrapper">
                                                     @if ($member->photo)
-                                                        <img src="{{ Storage::url($member->photo) }}"
+                                                        <img src="{{ \App\Support\MediaStorage::url($member->photo) }}"
                                                             alt="{{ $member->name }}" class="ourteam-member-photo">
                                                     @else
                                                         <div class="ourteam-photo-placeholder">
