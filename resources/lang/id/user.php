@@ -1,6 +1,11 @@
 <?php
 
 return [
+    'email_changed_reload' => 'Alamat email telah berubah. Muat ulang akun sebelum memverifikasinya.',
+    'verify_email_confirmation' => 'Konfirmasi verifikasi untuk alamat email tersimpan :email. Simpan perubahan email terlebih dahulu.',
+    'verify_email' => 'Verifikasi email',
+    'email_verified' => 'Email telah diverifikasi',
+    'registration_unavailable' => 'Pendaftaran belum tersedia. Silakan hubungi administrator.',
 
     'name' => [
         'singular' => 'Akun',

@@ -58,6 +58,15 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
             return false;
         }
 
+        if ($panel->getId() === 'persUser') {
+            return true;
+        }
+
+        if ($panel->getId() !== 'manage' || (! $this->hasRole(['super_admin', 'admin', 'user'], 'web') && ! $this->can('review_writtens'))) {
+            return false;
+        }
+
+        // Members must reach the verification prompt before workspace access.
         $verify = $this->hasVerifiedEmail();
         if (! $verify && ! session()->has('email_verification_notified')) {
             \Filament\Notifications\Notification::make()
