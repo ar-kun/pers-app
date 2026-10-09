@@ -4,10 +4,12 @@ These rules apply to all stages of the audit remediation and public frontend
 migration, until the final release is accepted.
 
 - Work on a new, stage-specific branch. After the preceding PR is merged by the
-  owner, refresh `main` and create the next branch from that updated base.
+  owner into `dev`, refresh `dev` and create the next branch from that updated base.
+- Target all stage/batch pull requests at `dev`. Never target `main` unless the
+  owner explicitly requests a release or changes this workflow.
 - Open a separate pull request for each completed stage or coherent batch.
 - Request review from the repository owner, GitHub login `ar-kun`.
-- Never merge a PR, enable auto-merge, or push implementation changes to `main`.
+- Never merge a PR, enable auto-merge, or push implementation changes directly to `dev` or `main`.
   The owner reviews and performs every merge manually.
 - GitHub forbids requesting the PR author's own review. If the authenticated
   connection creates a PR as `ar-kun`, report that restriction accurately; do

@@ -2,9 +2,9 @@ name: Laravel Tests with Github Actions
 
 on:
   push:
-    branches: ["main", "chore/stage-0-baseline-20261008"]
+    branches: ["main", "dev", "chore/stage-0-baseline-20261008"]
   pull_request:
-    branches: ["main"]
+    branches: ["main", "dev"]
   workflow_dispatch:
 
 permissions:
