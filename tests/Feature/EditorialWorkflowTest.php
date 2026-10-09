@@ -445,6 +445,18 @@ class EditorialWorkflowTest extends TestCase
         }
     }
 
+    public function test_legacy_written_with_a_publication_cannot_be_edited_deleted_or_resubmitted_as_a_draft(): void
+    {
+        $owner = $this->account('user');
+        $written = $this->written($owner, Status::DRAFT);
+        Post::create(['written_id' => $written->id, 'slug' => 'legacy-linked-draft', 'category_id' => Category::KARYA_TULIS, 'type_id' => Type::WRITTEN_WORK, 'status_id' => Status::APPROVED]);
+        foreach (['update', 'delete', 'submit'] as $ability) {
+            $this->assertFalse(Gate::forUser($owner)->allows($ability, $written));
+        }
+        $this->expectException(AuthorizationException::class);
+        app(EditorialWorkflow::class)->submit($owner, $written);
+    }
+
     public function test_history_cannot_be_edited_or_deleted_through_model(): void
     {
         $actor = $this->account();

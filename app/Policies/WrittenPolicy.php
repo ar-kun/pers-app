@@ -100,6 +100,7 @@ class WrittenPolicy
     {
         return $this->isEligible($actor) && ! $written->trashed()
             && (int) $written->user_id === (int) $actor->id
-            && in_array($written->status_id, [Status::DRAFT, Status::REVISION_NEEDED], true);
+            && in_array($written->status_id, [Status::DRAFT, Status::REVISION_NEEDED], true)
+            && ! $written->posts()->withTrashed()->exists();
     }
 }
