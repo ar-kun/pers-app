@@ -44,7 +44,10 @@
                         <span class="hero-reading-time">{{ $this->getReadingTime() }} {{ __('read') }}</span>
                     </div>
 
-                    <h1 class="hero-title">{{ $post->postTranslation->title ?? '' }}</h1>
+                    <h1 class="hero-title" lang="{{ $post->postTranslation->language_id === \App\Models\Language::ID ? 'id' : 'en' }}">{{ $post->postTranslation->title ?? '' }}</h1>
+                    @if ($post->postTranslation->language_id !== \App\Support\PublicPosts::languageIds()[0])
+                        <p class="text-sm">{{ __('public_data.fallback_content', ['language' => $post->postTranslation->language_id === \App\Models\Language::ID ? 'Bahasa Indonesia' : 'English']) }}</p>
+                    @endif
 
                     <div class="hero-author">
                         <div class="author-avatar">
@@ -96,7 +99,7 @@
                     <!-- Main Article -->
                     <article class="main-article">
                         <div class="wrapper-article">
-                            <div class="article-content">
+                            <div class="article-content" lang="{{ $post->postTranslation->language_id === \App\Models\Language::ID ? 'id' : 'en' }}">
                                 {!! $post->postTranslation?->safe_content ?? '' !!}
                             </div>
 

@@ -35,6 +35,22 @@ final class MediaStorage
         };
     }
 
+    public static function writtenDirectory(int $userId): string
+    {
+        return 'writtens/featured-images/'.$userId;
+    }
+
+    public static function validateWrittenPath(mixed $path, int $userId, ?string $previous = null): void
+    {
+        if ($path === null || $path === '') {
+            return;
+        }
+        $owned = is_string($path) && str_starts_with($path, self::writtenDirectory($userId).'/');
+        if (! is_string($path) || ! self::validPath($path) || (! $owned && $path !== $previous)) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['featured_image' => __('public_data.private_image_owner')]);
+        }
+    }
+
     public static function downloadWritten(Written $record)
     {
         $record = Written::findOrFail($record->id);

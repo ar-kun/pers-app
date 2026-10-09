@@ -59,6 +59,7 @@ class Post extends Model
         // Ketika post di-delete (soft delete), delete juga semua translations
         static::deleting(function ($post) {
             if (! $post->isForceDeleting()) {
+                $post->postTranslations()->update(['deleted_with_post' => true]);
                 $post->postTranslations()->delete();
             }
         });
@@ -70,7 +71,7 @@ class Post extends Model
 
         // Ketika post di-restore, restore juga semua translations yang terkait
         static::restoring(function ($post) {
-            foreach ($post->postTranslations()->onlyTrashed()->orderByDesc('id')->get() as $translation) {
+            foreach ($post->postTranslations()->onlyTrashed()->where('deleted_with_post', true)->orderByDesc('id')->get() as $translation) {
                 if (! $post->postTranslations()->where('language_id', $translation->language_id)->exists()) {
                     $translation->restore();
                 }

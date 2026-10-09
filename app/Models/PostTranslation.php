@@ -47,6 +47,7 @@ class PostTranslation extends Model
         static::saving($guard);
         static::restoring(function (PostTranslation $translation) use ($guard): void {
             $translation->deleted_at = null;
+            $translation->deleted_with_post = false;
             $guard($translation);
         });
     }
@@ -55,6 +56,7 @@ class PostTranslation extends Model
 
     protected $casts = [
         'post_id' => 'int',
+        'deleted_with_post' => 'bool',
         'language_id' => 'int',
         'created_by' => 'int',
         'updated_by' => 'int',

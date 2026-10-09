@@ -100,4 +100,17 @@ class StageThreeMediaTest extends TestCase
         $this->expectException(\Symfony\Component\HttpKernel\Exception\HttpException::class);
         MediaStorage::downloadWritten($written);
     }
+
+    public function test_private_image_from_another_author_cannot_be_attached_to_a_written(): void
+    {
+        $owner = User::factory()->create();
+        $owner->assignRole('user');
+        $this->actingAs($owner);
+        $stranger = User::factory()->create();
+        $path = MediaStorage::writtenDirectory($stranger->id).'/foreign.png';
+        Storage::disk('local')->put($path, file_get_contents(public_path('assets/images/logo-ummi.png')));
+        $written = Written::create(['user_id' => $owner->id, 'status_id' => \App\Models\Status::DRAFT, 'title' => 'My draft', 'content' => 'Body']);
+        $this->expectException(\Illuminate\Validation\ValidationException::class);
+        app(\App\Support\WrittenActions::class)->update($owner, $written, ['featured_image' => $path]);
+    }
 }

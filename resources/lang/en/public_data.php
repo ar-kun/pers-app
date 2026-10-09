@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'public_cover' => 'Post covers are public assets, including before the article is published.',
+    'fallback_content' => 'This article is shown in :language because a complete translation in your selected language is not available.',
+    'private_image_owner' => 'Private images must belong to the written author’s uploads.',
     'slug_retry' => 'The URL could not be reserved. Please try saving again.',
     'slug_stable' => 'Article URLs remain fixed after creation. Editing the title does not change the URL.',
     'translation_duplicate' => 'This language already has an active translation. Edit it or delete it before replacing it.',

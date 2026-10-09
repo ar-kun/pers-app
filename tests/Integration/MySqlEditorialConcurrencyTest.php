@@ -194,4 +194,147 @@ class MySqlEditorialConcurrencyTest extends TestCase
         [, $reviewer, $written] = $this->fixture();
         $this->assertSame($written->id, $this->approve($reviewer, $written)->written_id);
     }
+
+    /** Force both writers past slug lookup before either inserts, exercising duplicate-key retry. */
+    private function slugRace(callable $first, callable $second): array
+    {
+        $pairs = [stream_socket_pair(STREAM_PF_UNIX, STREAM_SOCK_STREAM, 0), stream_socket_pair(STREAM_PF_UNIX, STREAM_SOCK_STREAM, 0)];
+        $children = [];
+        DB::disconnect('mysql');
+        foreach ([$first, $second] as $index => $operation) {
+            $pid = pcntl_fork();
+            if ($pid === -1) {
+                throw new RuntimeException('Cannot fork slug worker');
+            }
+            if ($pid === 0) {
+                fclose($pairs[$index][0]);
+                foreach ($pairs as $other => $pair) {
+                    if ($other !== $index) {
+                        foreach ($pair as $end) {
+                            if (is_resource($end)) {
+                                fclose($end);
+                            }
+                        }
+                    }
+                }
+                $socket = $pairs[$index][1];
+                stream_set_timeout($socket, 15);
+                try {
+                    DB::reconnect('mysql');
+                    DB::statement('SET SESSION innodb_lock_wait_timeout = 10');
+                    Post::creating(function (Post $post) use ($socket): void {
+                        if ($post->slug === 'same-race') {
+                            fwrite($socket, "candidate\n");
+                            if (fgets($socket) !== "insert\n") {
+                                throw new RuntimeException('Slug insertion barrier timed out');
+                            }
+                        }
+                    });
+                    $post = $operation();
+                    fwrite($socket, 'ok:'.$post->slug."\n");
+                    fclose($socket);
+                    exit(0);
+                } catch (Throwable $exception) {
+                    fwrite($socket, 'error:'.$exception->getMessage()."\n");
+                    fclose($socket);
+                    exit(1);
+                }
+            }
+            $children[] = $pid;
+            fclose($pairs[$index][1]);
+        }
+        try {
+            foreach ($pairs as $pair) {
+                stream_set_timeout($pair[0], 15);
+                $this->assertSame("candidate\n", fgets($pair[0]), 'Both writers selected the same free slug');
+            }
+            foreach ($pairs as $pair) {
+                fwrite($pair[0], "insert\n");
+            }
+            $results = [trim((string) fgets($pairs[0][0])), trim((string) fgets($pairs[1][0]))];
+            foreach ($children as $pid) {
+                pcntl_waitpid($pid, $status);
+                $this->assertTrue(pcntl_wifexited($status));
+                $this->assertSame(0, pcntl_wexitstatus($status), implode(' | ', $results));
+            }
+
+            return $results;
+        } finally {
+            foreach ($pairs as $pair) {
+                if (is_resource($pair[0])) {
+                    fclose($pair[0]);
+                }
+            }
+            foreach ($children as $pid) {
+                if (pcntl_waitpid($pid, $status, WNOHANG) === 0) {
+                    posix_kill($pid, SIGTERM);
+                    pcntl_waitpid($pid, $status);
+                }
+            }
+            DB::reconnect('mysql');
+        }
+    }
+
+    public function test_same_title_creates_retry_mysql_unique_collision_and_keep_distinct_slugs(): void
+    {
+        [, $actor] = $this->fixture();
+        $create = fn () => app(EditorialWorkflow::class)->createPost($actor, ['slug' => 'same-race', 'category_id' => Category::INTERNAL, 'type_id' => Type::NEWS]);
+        $results = $this->slugRace($create, $create);
+        foreach ($results as $result) {
+            $this->assertStringStartsWith('ok:same-race', $result);
+        }
+        $this->assertSame(2, Post::count());
+        $this->assertSame(2, Post::distinct()->count('slug'));
+        $this->assertSame(2, EditorialTransition::where('action', 'create')->count());
+    }
+
+    public function test_same_title_approvals_for_different_writtens_retry_slug_collision(): void
+    {
+        [$owner,$actor,$one] = $this->fixture();
+        $one->update(['title' => 'Same race']);
+        $two = Written::create(['user_id' => $owner->id, 'title' => 'Same race', 'content' => '<p>Second work</p>', 'status_id' => Status::PENDING]);
+        $results = $this->slugRace(fn () => $this->approve($actor, $one), fn () => $this->approve($actor, $two));
+        foreach ($results as $result) {
+            $this->assertStringStartsWith('ok:same-race', $result);
+        }
+        $this->assertSame(2, Post::count());
+        $this->assertSame(2, Post::distinct()->count('slug'));
+        $this->assertSame(2, EditorialTransition::where('action', 'approve')->count());
+        $this->assertSame(Status::APPROVED, $one->fresh()->status_id);
+        $this->assertSame(Status::APPROVED, $two->fresh()->status_id);
+    }
+
+    public function test_mysql_active_translation_constraint_allows_history_and_roundtrip(): void
+    {
+        [, $actor] = $this->fixture();
+        $post = app(EditorialWorkflow::class)->createPost($actor, ['slug' => 'mysql-translation', 'category_id' => Category::INTERNAL, 'type_id' => Type::NEWS]);
+        $old = $post->postTranslations()->create(['language_id' => \App\Models\Language::ID, 'title' => 'ID fallback', 'content' => 'Body']);
+        $old->delete();
+        $new = $post->postTranslations()->create(['language_id' => \App\Models\Language::ID, 'title' => 'Active fallback', 'content' => 'Body']);
+        $this->assertSame(2, $post->postTranslations()->withTrashed()->count());
+        try {
+            DB::table('post_translations')->insert(['post_id' => $post->id, 'language_id' => \App\Models\Language::ID, 'title' => 'Duplicate', 'content' => 'Body']);
+            $this->fail('MySQL accepted duplicate');
+        } catch (QueryException) {
+            $this->assertSame(1, $post->postTranslations()->count());
+        }
+        $post->update(['status_id' => Status::PUBLISHED, 'published_at' => now()->subDay()]);
+        app()->setLocale('en');
+        $this->assertSame([$post->id], \App\Support\PublicPosts::archive(false, 'Active fallback', 'title')->pluck('id')->all());
+        $translationMigration = require database_path('migrations/2026_10_09_150000_enforce_active_translation_uniqueness.php');
+        $translationMigration->down();
+        $translationMigration->up();
+        $this->assertTrue(Schema::hasIndex('post_translations', 'post_translation_active_unique'));
+        $companyMigration = require database_path('migrations/2026_10_09_160000_enforce_singleton_company_and_mutation_permissions.php');
+        $company = app(\App\Support\CompanyActions::class)->create($actor, ['name' => 'MySQL company']);
+        $companyMigration->down();
+        $companyMigration->up();
+        $this->assertSame($company->id, \App\Models\Company::current()->id);
+        try {
+            DB::table('companies')->insert(['name' => 'Duplicate', 'slug' => 'mysql-duplicate']);
+            $this->fail('MySQL accepted two active companies');
+        } catch (QueryException) {
+            $this->assertSame(1,\App\Models\Company::count());
+        }
+    }
 }

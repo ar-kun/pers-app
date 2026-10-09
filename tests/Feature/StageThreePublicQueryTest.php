@@ -90,7 +90,7 @@ class StageThreePublicQueryTest extends TestCase
         $work = $this->article('Indonesian fallback work', true);
         Livewire::test(NewsPage::class)->assertSee('Indonesian fallback news');
         Livewire::test(WriteWork::class)->assertSee('Indonesian fallback work');
-        $this->get(ShowPost::getUrl(['slug' => $news->slug]))->assertOk()->assertSee('Indonesian fallback news');
+        $this->get(ShowPost::getUrl(['slug' => $news->slug]))->assertOk()->assertSee('Indonesian fallback news')->assertSee('lang="id"', false)->assertSee('This article is shown in Bahasa Indonesia');
         Livewire::test(ShowPost::class, ['slug' => $work->slug])->assertSee('Indonesian fallback work')->assertSee('Indonesian fallback news');
         $this->app->setLocale('id');
         $english = $this->article('English only fallback', language: Language::EN);
@@ -203,7 +203,22 @@ class StageThreePublicQueryTest extends TestCase
             $this->assertStringContainsString('Duplicate active translations', $e->getMessage());
             $this->assertSame(2, $post->postTranslations()->count());
         }
-        DB::table('post_translations')->where('title','Legacy duplicate')->delete();
+        DB::table('post_translations')->where('title', 'Legacy duplicate')->delete();
         $migration->up();
+    }
+
+    public function test_post_restore_does_not_resurrect_manually_deleted_translation(): void
+    {
+        $post = $this->article('Original');
+        $original = $post->postTranslations()->firstOrFail();
+        $original->delete();
+        $manual = $post->postTranslations()->create(['language_id' => Language::ID, 'title' => 'Manual deletion', 'content' => 'Body']);
+        $manual->delete();
+        $original->restore();
+        $post->delete();
+        $post->restore();
+        $this->assertSame($original->id, $post->postTranslations()->firstOrFail()->id);
+        $this->assertNotNull($manual->fresh()->deleted_at);
+        $this->assertSame(1, $post->postTranslations()->count());
     }
 }

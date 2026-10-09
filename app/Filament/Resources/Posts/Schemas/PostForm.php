@@ -101,6 +101,7 @@ class PostForm
                             ->validationAttribute(__('validation.attributes.type_id')),
                         Forms\Components\FileUpload::make('image')
                             ->label(__('post.fields.image'))
+                            ->helperText(__('public_data.public_cover'))
                             ->required()
                             ->image()
                             ->acceptedFileTypes(\App\Support\ImageUpload::MIME_TYPES)

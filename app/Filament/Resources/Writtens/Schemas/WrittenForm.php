@@ -109,7 +109,7 @@ class WrittenForm
                             ->visibility('private')
                             ->image()
                             ->acceptedFileTypes(\App\Support\ImageUpload::MIME_TYPES)
-                            ->directory('writtens/featured-images')
+                            ->directory(fn (?\App\Models\Written $record) => \App\Support\MediaStorage::writtenDirectory($record?->user_id ?? auth()->id()))
                             ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file): string => \App\Support\ImageUpload::name($file))
                             ->columnSpanFull()
                             ->validationAttribute(__('validation.attributes.image')),

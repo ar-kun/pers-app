@@ -16,16 +16,22 @@ return new class extends Migration
         }
         // Generated NULL for deleted rows permits history, but only one active row per language.
         Schema::table('post_translations', function (Blueprint $table): void {
+            $table->boolean('deleted_with_post')->default(false);
             $table->unsignedTinyInteger('active_slot')->nullable()->virtualAs('CASE WHEN deleted_at IS NULL THEN 1 ELSE NULL END');
             $table->unique(['post_id', 'language_id', 'active_slot'], 'post_translation_active_unique');
         });
+        // Preserve only legacy cascades whose deletion timestamp matches the parent.
+        DB::table('post_translations')->whereNotNull('deleted_at')->whereExists(function ($query): void {
+            $query->selectRaw('1')->from('posts')->whereColumn('posts.id', 'post_translations.post_id')
+                ->whereColumn('posts.deleted_at', 'post_translations.deleted_at');
+        })->update(['deleted_with_post' => true]);
     }
 
     public function down(): void
     {
         Schema::table('post_translations', function (Blueprint $table): void {
             $table->dropUnique('post_translation_active_unique');
-            $table->dropColumn('active_slot');
+            $table->dropColumn(['active_slot', 'deleted_with_post']);
         });
     }
 };

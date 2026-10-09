@@ -262,6 +262,6 @@ class StageThreeOrganizationTest extends TestCase
         $this->assertSame($actor->id, $company->fresh()->created_by);
         $actor->forceFill(['email_verified_at' => null])->save();
         $this->expectException(\Symfony\Component\HttpKernel\Exception\HttpException::class);
-        app(CompanyActions::class)->update($actor,$company->id,['name' => 'Unverified']);
+        app(CompanyActions::class)->update($actor, $company->id, ['name' => 'Unverified']);
     }
 }
