@@ -13,6 +13,9 @@ class ViewPost extends ViewRecord
     protected function getHeaderActions(): array
     {
         return [
+            \App\Filament\Resources\Posts\Actions\PublicationActions::publish(),
+            \App\Filament\Resources\Posts\Actions\PublicationActions::archive(),
+            \App\Filament\Resources\Posts\Actions\PublicationActions::repair(),
             EditAction::make()
                 ->icon('heroicon-o-pencil-square'),
         ];

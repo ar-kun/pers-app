@@ -14,6 +14,7 @@ class PostInfolist
     {
         return $schema
             ->components([
+                \App\Support\EditorialHistory::section(),
                 Section::make(__('post.sections.info'))
                     ->schema([
                         TextEntry::make('created_at')

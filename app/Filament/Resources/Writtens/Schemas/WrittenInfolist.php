@@ -13,11 +13,11 @@ class WrittenInfolist
     {
         return $schema
             ->components([
+                \App\Support\EditorialHistory::section(),
                 Section::make(__('written.sections.note_from_admin_reviewer'))
                     ->schema([
                         TextEntry::make('note')
-                            ->hiddenLabel()
-                            ->html(),
+                            ->hiddenLabel(),
                     ])->visible(fn ($record) => ! empty($record->note))->columns(1)->columnSpanFull(),
                 Section::make(__('written.sections.author_information'))
                     ->schema([

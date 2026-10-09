@@ -4,8 +4,6 @@ namespace App\Filament\Resources\Posts\Tables;
 
 use App\Models\Status;
 use App\Models\Type;
-use App\Models\User;
-use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
@@ -111,45 +109,9 @@ class PostsTable
             ])
             ->recordActions([
                 ActionGroup::make([
-                    Action::make('publish')
-                        ->label(__('post.actions.publish'))
-                        ->color('success')
-                        ->icon('heroicon-o-check-circle')
-                        ->hidden(fn ($record) => $record->status_id === \App\Models\Status::PUBLISHED)
-                        ->action(function ($record) {
-                            $record->status_id = \App\Models\Status::PUBLISHED;
-                            $record->published_at = now();
-                            $record->save();
-
-                            if ($record->written) {
-                                $record->written->status_id = Status::PUBLISHED;
-                                $record->written->published_at = now();
-                                $record->written->save();
-
-                                \Filament\Notifications\Notification::make()
-                                    ->title(__('post.notifications.published_title'))
-                                    ->body(__('post.notifications.published_body'))
-                                    ->success()
-                                    ->sendToDatabase(User::where('id', $record->written->user_id)->first());
-                            }
-
-                            \Filament\Notifications\Notification::make()
-                                ->title(__('post.notifications.published_title'))
-                                ->body(__('post.notifications.published_body'))
-                                ->success()
-                                ->send();
-                        })
-                        ->visible(auth()->user()->can('publish_posts')),
-                    Action::make('archive')
-                        ->label(__('post.actions.archive'))
-                        ->color('warning')
-                        ->icon('heroicon-o-archive-box-x-mark')
-                        ->hidden(fn ($record) => $record->status_id === \App\Models\Status::ARCHIVED)
-                        ->action(function ($record) {
-                            $record->status_id = \App\Models\Status::ARCHIVED;
-                            $record->save();
-                        })
-                        ->visible(auth()->user()->can('archive_posts')),
+                    \App\Filament\Resources\Posts\Actions\PublicationActions::publish(),
+                    \App\Filament\Resources\Posts\Actions\PublicationActions::archive(),
+                    \App\Filament\Resources\Posts\Actions\PublicationActions::repair(),
                     ViewAction::make(),
                     EditAction::make(),
                     DeleteAction::make(),
@@ -161,9 +123,9 @@ class PostsTable
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                    ForceDeleteBulkAction::make(),
-                    RestoreBulkAction::make(),
+                    DeleteBulkAction::make()->authorizeIndividualRecords('delete'),
+                    ForceDeleteBulkAction::make()->authorizeIndividualRecords('delete'),
+                    RestoreBulkAction::make()->authorizeIndividualRecords('restore'),
                 ]),
             ]);
     }
