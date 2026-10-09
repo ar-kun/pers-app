@@ -17,13 +17,15 @@ class PostFactory extends Factory
      */
     public function definition(): array
     {
+        $status = Status::whereIn('id', [Status::APPROVED, Status::PUBLISHED, Status::ARCHIVED, Status::PENDING])->inRandomOrder()->first()?->id ?? Status::factory();
+
         return [
             'slug' => $this->faker->unique()->slug(),
-            'published_at' => $this->faker->optional()->date(),
+            'published_at' => in_array($status, [Status::PUBLISHED, Status::ARCHIVED], true) ? $this->faker->date() : null,
             'image' => $this->faker->optional()->imageUrl(),
             'category_id' => \App\Models\Category::inRandomOrder()->first()->id ?? \App\Models\Category::factory(),
             'type_id' => \App\Models\Type::inRandomOrder()->first()->id ?? \App\Models\Type::factory(),
-            'status_id' => \App\Models\Status::whereIn('id', [Status::APPROVED, Status::PUBLISHED, Status::ARCHIVED, Status::PENDING])->inRandomOrder()->first()->id ?? \App\Models\Status::factory(),
+            'status_id' => $status,
             'created_by' => \App\Models\User::inRandomOrder()->first()->id ?? \App\Models\User::factory(),
             'updated_by' => \App\Models\User::inRandomOrder()->first()->id ?? \App\Models\User::factory(),
         ];

@@ -52,7 +52,7 @@ class StageOnePublicVisibilityTest extends TestCase
         $hidden = $this->article('hidden-fixture');
         match ($state) {
             'future' => $hidden->update(['published_at' => now()->addDay()]),
-            'null date' => $hidden->update(['published_at' => null]),
+            'null date' => \Illuminate\Support\Facades\DB::table('posts')->where('id', $hidden->id)->update(['published_at' => null]),
             'draft' => $hidden->update(['status_id' => Status::DRAFT]),
             'pending' => $hidden->update(['status_id' => Status::PENDING]),
             'archived' => $hidden->update(['status_id' => Status::ARCHIVED]),

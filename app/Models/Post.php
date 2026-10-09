@@ -44,6 +44,12 @@ class Post extends Model
     {
         parent::boot();
 
+        static::saving(function (Post $post): void {
+            if ($post->status_id === Status::PUBLISHED && ! $post->published_at) {
+                throw \Illuminate\Validation\ValidationException::withMessages(['published_at' => __('editorial.date_required')]);
+            }
+        });
+
         // Ketika post di-delete (soft delete), delete juga semua translations
         static::deleting(function ($post) {
             if (! $post->isForceDeleting()) {
@@ -92,6 +98,11 @@ class Post extends Model
             ->whereNotNull('posts.published_at')
             ->whereDate('posts.published_at', '<=', now(config('app.timezone'))->toDateString())
             ->whereHas('postTranslation', fn ($translation) => $translation->where('title', '!=', '')->where('content', '!=', ''));
+    }
+
+    public function transitions()
+    {
+        return $this->hasMany(EditorialTransition::class)->orderByDesc('id');
     }
 
     public function category()

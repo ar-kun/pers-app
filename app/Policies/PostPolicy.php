@@ -5,65 +5,91 @@ declare(strict_types=1);
 namespace App\Policies;
 
 use App\Models\Post;
-use Illuminate\Auth\Access\HandlesAuthorization;
-use Illuminate\Foundation\Auth\User as AuthUser;
+use App\Models\Status;
+use App\Models\User;
 
 class PostPolicy
 {
-    use HandlesAuthorization;
-
-    public function viewAny(AuthUser $authUser): bool
+    private function eligible(User $actor): bool
     {
-        return $authUser->can('ViewAny:Post');
+        return $actor->isActive() && $actor->hasVerifiedEmail();
     }
 
-    public function view(AuthUser $authUser, Post $post): bool
+    public function viewAny(User $actor): bool
     {
-        return $authUser->can('View:Post');
+        return $this->eligible($actor) && $actor->can('ViewAny:Post');
     }
 
-    public function create(AuthUser $authUser): bool
+    public function view(User $actor, Post $post): bool
     {
-        return $authUser->can('Create:Post');
+        return $this->eligible($actor) && $actor->can('View:Post');
     }
 
-    public function update(AuthUser $authUser, Post $post): bool
+    public function create(User $actor): bool
     {
-        return $authUser->can('Update:Post');
+        return $this->eligible($actor) && $actor->can('Create:Post');
     }
 
-    public function delete(AuthUser $authUser, Post $post): bool
+    public function update(User $actor, Post $post): bool
     {
-        return $authUser->can('Delete:Post');
+        return $this->eligible($actor) && ! $post->trashed() && $actor->can('Update:Post');
     }
 
-    public function restore(AuthUser $authUser, Post $post): bool
+    public function publish(User $actor, Post $post): bool
     {
-        return $authUser->can('Restore:Post');
+        return $this->eligible($actor) && ! $post->trashed() && $actor->can('publish_posts')
+            && in_array($post->status_id, [Status::PENDING, Status::APPROVED, Status::PUBLISHED], true);
     }
 
-    public function forceDelete(AuthUser $authUser, Post $post): bool
+    public function archive(User $actor, Post $post): bool
     {
-        return $authUser->can('ForceDelete:Post');
+        return $this->eligible($actor) && ! $post->trashed() && $actor->can('archive_posts')
+            && in_array($post->status_id, [Status::PUBLISHED, Status::ARCHIVED], true);
     }
 
-    public function forceDeleteAny(AuthUser $authUser): bool
+    public function repairPublicationDate(User $actor, Post $post): bool
     {
-        return $authUser->can('ForceDeleteAny:Post');
+        return $this->publish($actor, $post) && $post->status_id === Status::PUBLISHED && ! $post->published_at;
     }
 
-    public function restoreAny(AuthUser $authUser): bool
+    public function delete(User $actor, Post $post): bool
     {
-        return $authUser->can('RestoreAny:Post');
+        // Linked publications are archived together with Written, never deleted independently.
+        return $this->deleteAny($actor) && ! $post->trashed() && $post->written_id === null;
     }
 
-    public function replicate(AuthUser $authUser, Post $post): bool
+    public function deleteAny(User $actor): bool
     {
-        return $authUser->can('Replicate:Post');
+        return $this->eligible($actor) && $actor->can('Delete:Post');
     }
 
-    public function reorder(AuthUser $authUser): bool
+    public function restore(User $actor, Post $post): bool
     {
-        return $authUser->can('Reorder:Post');
+        return $this->eligible($actor) && $actor->can('Restore:Post') && $post->trashed() && $post->written_id === null;
+    }
+
+    public function forceDelete(User $actor, Post $post): bool
+    {
+        return $this->eligible($actor) && $actor->can('ForceDelete:Post') && $post->written_id === null;
+    }
+
+    public function forceDeleteAny(User $actor): bool
+    {
+        return $this->eligible($actor) && $actor->can('ForceDeleteAny:Post');
+    }
+
+    public function restoreAny(User $actor): bool
+    {
+        return $this->eligible($actor) && $actor->can('RestoreAny:Post');
+    }
+
+    public function replicate(User $actor, Post $post): bool
+    {
+        return false;
+    }
+
+    public function reorder(User $actor): bool
+    {
+        return false;
     }
 }
