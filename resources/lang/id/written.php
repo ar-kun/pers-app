@@ -43,6 +43,7 @@ return [
         ],
     ],
     'tabs' => [
+        'all_writtens' => 'Semua Karya',
         'your_writtens' => 'Karya Tulis Anda',
         'admin_submitted_writtens' => 'Karya Tulis yang Dikirim Admin',
         'writtens_submission' => 'Pengajuan Karya Tulis',

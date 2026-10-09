@@ -3,11 +3,12 @@
 namespace App\Filament\Resources\Writtens\Pages;
 
 use App\Filament\Resources\Writtens\WrittenResource;
+use App\Models\Written;
+use App\Support\WrittenActions;
 use Filament\Actions\DeleteAction;
-use Filament\Actions\ForceDeleteAction;
-use Filament\Actions\RestoreAction;
 use Filament\Actions\ViewAction;
 use Filament\Resources\Pages\EditRecord;
+use Illuminate\Database\Eloquent\Model;
 
 class EditWritten extends EditRecord
 {
@@ -17,9 +18,12 @@ class EditWritten extends EditRecord
     {
         return [
             ViewAction::make(),
-            DeleteAction::make(),
-            ForceDeleteAction::make(),
-            RestoreAction::make(),
+            DeleteAction::make()->using(fn (Written $record) => app(WrittenActions::class)->delete(auth()->user(), $record)),
         ];
+    }
+
+    protected function handleRecordUpdate(Model $record, array $data): Model
+    {
+        return app(WrittenActions::class)->update(auth()->user(), $record, $data);
     }
 }

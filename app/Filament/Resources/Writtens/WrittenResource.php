@@ -16,7 +16,6 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class WrittenResource extends Resource
 {
@@ -29,7 +28,7 @@ class WrittenResource extends Resource
     public static function getEloquentQuery(): Builder
     {
         return parent::getEloquentQuery()
-            ->where('user_id', auth()->id());
+            ->accessibleTo(auth()->user());
     }
 
     public static function getNavigationGroup(): ?string
@@ -82,13 +81,5 @@ class WrittenResource extends Resource
             'view' => ViewWritten::route('/{record}'),
             'edit' => EditWritten::route('/{record}/edit'),
         ];
-    }
-
-    public static function getRecordRouteBindingEloquentQuery(): Builder
-    {
-        return parent::getRecordRouteBindingEloquentQuery()
-            ->withoutGlobalScopes([
-                SoftDeletingScope::class,
-            ]);
     }
 }

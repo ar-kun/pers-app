@@ -2,17 +2,20 @@
 
 namespace App\Filament\Resources\Writtens\Tables;
 
-use App\Models\Status;
+use App\Models\Written;
+use App\Support\WrittenActions;
 use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
+use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 
 class WrittensTable
@@ -69,28 +72,46 @@ class WrittensTable
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                TrashedFilter::make(),
+                TrashedFilter::make()->visible(fn (): bool => Gate::allows('restoreAny', Written::class)),
             ])
             ->recordActions([
                 Action::make('download_featured_image')
                     ->label(__('written.actions.download_image'))
                     ->icon('heroicon-o-arrow-down-tray')
                     ->action(function ($record) {
+                        Gate::authorize('view', $record);
                         $path = Storage::disk('public')->path($record->featured_image);
 
                         return response()->download($path);
                     })
                     ->color('success')
+                    ->authorize(fn (Written $record): bool => Gate::allows('view', $record))
                     ->visible(fn ($record) => ! empty($record->featured_image)),
                 ViewAction::make(),
-                EditAction::make()
-                    ->visible(fn ($record) => in_array($record->status_id, [Status::DRAFT, Status::REVISION_NEEDED])),
+                EditAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                    ForceDeleteBulkAction::make(),
-                    RestoreBulkAction::make(),
+                    DeleteBulkAction::make()->authorizeIndividualRecords()
+                        ->using(function (DeleteBulkAction $action, $records): void {
+                            foreach ($records as $record) {
+                                try {
+                                    app(WrittenActions::class)->delete(auth()->user(), $record) || $action->reportBulkProcessingFailure();
+                                } catch (AuthorizationException|ModelNotFoundException) {
+                                    $action->reportBulkProcessingFailure();
+                                }
+                            }
+                        }),
+                    RestoreBulkAction::make()->authorizeIndividualRecords()
+                        ->using(function (RestoreBulkAction $action, $records): void {
+                            foreach ($records as $record) {
+                                try {
+                                    app(WrittenActions::class)->restore(auth()->user(), $record) || $action->reportBulkProcessingFailure();
+                                } catch (AuthorizationException|ModelNotFoundException) {
+                                    $action->reportBulkProcessingFailure();
+                                }
+                            }
+                        }),
                 ]),
             ])
             ->defaultSort('created_at', 'desc');
