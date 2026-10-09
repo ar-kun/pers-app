@@ -76,6 +76,8 @@ class WrittenInfolist
                             ->prose()
                             ->columnSpanFull(),
                         ImageEntry::make('featured_image')
+                            ->disk(\App\Support\MediaStorage::WRITTEN_DISK)
+                            ->visibility('private')
                             ->label(__('written.columns.image'))
                             ->columnSpanFull(),
                     ])->columns(2)->columnSpanFull(),

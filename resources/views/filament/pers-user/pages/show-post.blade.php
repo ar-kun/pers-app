@@ -5,7 +5,7 @@
             <section class="post-hero-detail">
                 <div class="hero-overlay"></div>
                 @if ($post->image)
-                    <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->postTranslation->title ?? '' }}"
+                    <img src="{{ \App\Support\MediaStorage::url($post->image) }}" alt="{{ $post->postTranslation->title ?? '' }}"
                         class="hero-background-image">
                 @else
                     <div class="hero-background-gradient"></div>
@@ -210,7 +210,7 @@
                                         <article class="related-post-item">
                                             <div class="related-post-image">
                                                 @if ($relatedPost->image)
-                                                    <img src="{{ asset('storage/' . $relatedPost->image) }}"
+                                                    <img src="{{ \App\Support\MediaStorage::url($relatedPost->image) }}"
                                                         alt="{{ $relatedPost->postTranslation->title ?? '' }}">
                                                 @else
                                                     <div class="related-post-placeholder"></div>
@@ -317,7 +317,7 @@
                                 <article class="related-post-card">
                                     <div class="card-image-wrapper">
                                         @if ($relatedPost->image)
-                                            <img src="{{ asset('storage/' . $relatedPost->image) }}"
+                                            <img src="{{ \App\Support\MediaStorage::url($relatedPost->image) }}"
                                                 alt="{{ $relatedPost->postTranslation->title ?? '' }}"
                                                 class="card-image" loading="lazy">
                                         @else

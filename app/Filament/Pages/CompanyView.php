@@ -235,6 +235,7 @@ class CompanyView extends Page
                     ->description(__('company_profile.Company profile and contact details'))
                     ->schema([
                         ImageEntry::make('logo')
+                            ->disk(\App\Support\MediaStorage::PUBLIC_DISK)
                             ->label(__('company_profile.columns.company_logo'))
                             ->size(120)
                             ->circular()
@@ -294,12 +295,15 @@ class CompanyView extends Page
                     FileUpload::make('logo')
                         ->label(__('company_profile.field.company_logo'))
                         ->image()
+                        ->acceptedFileTypes(\App\Support\ImageUpload::MIME_TYPES)
+                        ->getUploadedFileNameForStorageUsing(fn (\Livewire\Features\SupportFileUploads\TemporaryUploadedFile $file): string => \App\Support\ImageUpload::name($file))
                         ->imageEditor()
                         ->imageEditorAspectRatios([
                             '1:1',
                         ])
                         ->directory('company-logos')
-                        ->visibility('public')
+                        ->disk(\App\Support\MediaStorage::PUBLIC_DISK)
+                            ->visibility('public')
                         ->columnSpanFull(),
                     TextInput::make('name')
                         ->label(__('company_profile.field.company_name'))

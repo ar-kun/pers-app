@@ -78,8 +78,8 @@
                                     <option value="latest">{{ __('Latest First') }}</option>
                                     <option value="oldest">{{ __('Oldest First') }}</option>
                                     <option value="title_asc">{{ __('Title A-Z') }}</option>
-                                    <option value="title_desc">{{ __('Title Z-A') }}</option>
                                     <option value="popular">{{ __('Most Popular') }}</option>
+                                    <option value="title_desc">{{ __('Title Z-A') }}</option>
                                 </select>
                             </div>
                         </div>
@@ -118,7 +118,7 @@
                                     <div class="post-card-header">
                                         @if ($post->image)
                                             <div class="post-image-wrapper">
-                                                <img src="{{ asset('storage/' . $post->image) }}"
+                                                <img src="{{ \App\Support\MediaStorage::url($post->image) }}"
                                                     alt="{{ $translation?->title }}" class="post-image" loading="lazy">
                                                 <div class="post-image-overlay">
                                                     <div class="post-type-badge">

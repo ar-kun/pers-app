@@ -40,8 +40,9 @@ class ViewWritten extends ViewRecord
                         ->image()
                         ->acceptedFileTypes(\App\Support\ImageUpload::MIME_TYPES)
                         ->maxSize(5120)
-                        ->directory('post/post-written-work')
-                        ->visibility('public')
+                        ->directory(\App\Support\MediaStorage::postDirectory(\App\Models\Type::WRITTEN_WORK))
+                        ->disk(\App\Support\MediaStorage::PUBLIC_DISK)
+                            ->visibility('public')
                         ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file): string => \App\Support\ImageUpload::name($file))
                         ->validationAttribute(__('validation.attributes.image')),
 
@@ -89,7 +90,8 @@ class ViewWritten extends ViewRecord
                             'brand' => TextColor::make('Brand', '#0ea5e9'),
                             ...TextColor::getDefaults(),
                         ])
-                        ->fileAttachmentsAcceptedFileTypes(\App\Support\ImageUpload::MIME_TYPES)
+                        ->helperText(__('public_data.public_attachments'))
+                            ->fileAttachmentsAcceptedFileTypes(\App\Support\ImageUpload::MIME_TYPES)
                         ->fileAttachmentsMaxSize(5120)
                         ->saveUploadedFileAttachmentUsing(fn (TemporaryUploadedFile $file, RichEditor $component): string => $file->storeAs($component->getFileAttachmentsDirectory(), \App\Support\ImageUpload::name($file), ['disk' => $component->getFileAttachmentsDiskName(), 'visibility' => 'public']))
                         ->fileAttachmentsDisk('public')

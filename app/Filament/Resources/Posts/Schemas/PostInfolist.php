@@ -45,6 +45,7 @@ class PostInfolist
                                 default => 'gray',
                             }),
                         ImageEntry::make('image')
+                            ->disk(\App\Support\MediaStorage::PUBLIC_DISK)
                             ->label(__('post.columns.image'))
                             ->columnSpanFull(),
                     ])->columns(2)->columnSpanFull(),

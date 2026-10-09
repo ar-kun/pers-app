@@ -69,10 +69,13 @@ class MemberResource extends Resource
                 FileUpload::make('photo')
                     ->label(__('member.field.photo'))
                     ->image()
+                        ->acceptedFileTypes(\App\Support\ImageUpload::MIME_TYPES)
+                        ->getUploadedFileNameForStorageUsing(fn (\Livewire\Features\SupportFileUploads\TemporaryUploadedFile $file): string => \App\Support\ImageUpload::name($file))
                     ->columnSpanFull()
                     ->maxSize(5120)
                     ->directory('members')
-                    ->visibility('public'),
+                    ->disk(\App\Support\MediaStorage::PUBLIC_DISK)
+                            ->visibility('public'),
                 TextInput::make('name')
                     ->label(__('member.field.name'))
                     ->required(),
@@ -120,6 +123,7 @@ class MemberResource extends Resource
         return $schema
             ->components([
                 ImageEntry::make('photo')
+                            ->disk(\App\Support\MediaStorage::PUBLIC_DISK)
                     ->label(__('member.column.photo'))
                     ->placeholder('-')
                     ->columnSpanFull(),

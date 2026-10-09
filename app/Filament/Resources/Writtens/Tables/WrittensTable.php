@@ -16,7 +16,6 @@ use Filament\Tables\Table;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Storage;
 
 class WrittensTable
 {
@@ -78,12 +77,7 @@ class WrittensTable
                 Action::make('download_featured_image')
                     ->label(__('written.actions.download_image'))
                     ->icon('heroicon-o-arrow-down-tray')
-                    ->action(function ($record) {
-                        Gate::authorize('view', $record);
-                        $path = Storage::disk('public')->path($record->featured_image);
-
-                        return response()->download($path);
-                    })
+                    ->action(fn (Written $record) => \App\Support\MediaStorage::downloadWritten($record))
                     ->color('success')
                     ->authorize(fn (Written $record): bool => Gate::allows('view', $record))
                     ->visible(fn ($record) => ! empty($record->featured_image)),
