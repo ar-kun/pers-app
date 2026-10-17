@@ -142,7 +142,7 @@ class StageFourInstagramTest extends TestCase
                 return Http::response(['data' => [$this->media('111')]], 200);
             }
 
-return Http::response(['data' => [$this->media('222')]], 200);
+            return Http::response(['data' => [$this->media('222')]], 200);
         });
         $this->getFeed(7)->assertOk();
         $this->assertFalse(Cache::has('instagram_posts_7'));
@@ -217,7 +217,7 @@ return Http::response(['data' => [$this->media('222')]], 200);
 
     public function test_duplicate_upstream_ids_cannot_break_client_list_keys(): void
     {
-        Http::fake(['*' => Http::response(['data' => [$this->media(), $this->media()]],200)]);
-        $this->getFeed()->assertOk()->assertJsonCount(1,'data');
+        Http::fake(['*' => Http::response(['data' => [$this->media(), $this->media()]], 200)]);
+        $this->getFeed()->assertOk()->assertJsonCount(1, 'data');
     }
 }

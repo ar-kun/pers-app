@@ -61,6 +61,8 @@ class StageFourContactTest extends TestCase
         $this->postJson(route('contact-messages.store'), $data)->assertCreated();
         $this->postJson(route('contact-messages.store'), $data)->assertCreated();
         $this->assertDatabaseCount('contact_messages', 1);
+        $this->postJson(route('contact-messages.store'), [...$data, 'submission_key' => strtoupper($data['submission_key'])])->assertCreated();
+        $this->assertDatabaseCount('contact_messages', 1);
         $this->postJson(route('contact-messages.store'), [...$data, 'message' => 'Different message'])->assertConflict();
         $this->assertDatabaseCount('contact_messages', 1);
     }
@@ -156,6 +158,20 @@ class StageFourContactTest extends TestCase
     public function test_html_submission_redirects_only_after_persistence(): void
     {
         $this->post(route('contact-messages.store'), $this->payload())->assertRedirect(route('filament.persUser.pages.contact-us'))->assertSessionHas('contact_received');
-        $this->assertDatabaseCount('contact_messages',1);
+        $this->assertDatabaseCount('contact_messages', 1);
+    }
+
+    public function test_dedicated_read_only_inbox_operator_has_no_editorial_or_status_privileges(): void
+    {
+        $operator = User::factory()->create();
+        $operator->givePermissionTo(['ViewAny:ContactMessage', 'View:ContactMessage']);
+        $this->actingAs($operator);
+        $this->assertTrue($operator->canAccessPanel(Filament::getPanel('manage')));
+        $this->assertFalse(Gate::forUser($operator)->allows('viewAny', \App\Models\Written::class));
+        $message = app(ContactMessages::class)->receive($this->payload());
+        Livewire::test(ManageContactMessages::class)->assertCanSeeTableRecords([$message])
+            ->assertActionHidden(\Filament\Actions\Testing\TestAction::make('mark_read')->table($message));
+        $this->expectException(\Illuminate\Auth\Access\AuthorizationException::class);
+        app(ContactMessages::class)->setStatus($operator, $message, 'read');
     }
 }

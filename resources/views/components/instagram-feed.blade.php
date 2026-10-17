@@ -11,6 +11,7 @@
             if (!result.status) throw new Error('Unavailable');
             this.posts = Array.isArray(result.data) ? result.data : [];
             this.hasMore = Boolean(result.has_more); this.currentLimit = limit;
+            this.profileUrl = result.profile_url || this.profileUrl;
             if (result.status === 'unavailable') this.error = {{ Illuminate\Support\Js::from(__('instagram.unavailable')) }};
             if (result.is_stale) this.notice = {{ Illuminate\Support\Js::from(__('instagram.stale')) }};
         } catch (_) {
@@ -22,7 +23,7 @@
 }">
     <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
         <div><h2 class="text-xl md:text-2xl font-bold text-[#2F4D65]">{{ __('instagram.heading') }}</h2><p class="text-sm text-gray-600">{{ __('instagram.description') }}</p></div>
-        <a href="{{ $instagram->getProfileUrl() }}" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full text-white font-semibold" style="background: linear-gradient(135deg, #9333ea, #db2777)">{{ __('instagram.follow') }}</a>
+        <a href="{{ $instagram->getProfileUrl() }}" :href="profileUrl" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full text-white font-semibold" style="background: linear-gradient(135deg, #9333ea, #db2777)">{{ __('instagram.follow') }}</a>
     </div>
     <p x-cloak x-show="loading" role="status" class="py-8 text-center text-gray-600">{{ __('instagram.loading') }}</p>
     <p x-cloak x-show="error" x-text="error" role="status" class="p-4 rounded-xl bg-slate-100 text-gray-700"></p>

@@ -98,11 +98,13 @@ class StageFourHomeNewsTest extends TestCase
     public function test_home_does_not_cache_old_publication_or_include_private_attributes(): void
     {
         $post = $this->article('Live story');
+        $post->postTranslations()->firstOrFail()->update(['content' => '<p>CMS &amp; body</p>']);
         $page = new Dashboard;
+        $this->assertSame('CMS & body', $page->getLatestNews()[0]['excerpt']);
         $this->assertCount(1, $page->getLatestNews());
         $keys = array_keys($page->getLatestNews()[0]);
         $this->assertSame(['id', 'title', 'excerpt', 'language', 'published_at', 'date', 'image', 'url'], $keys);
         $post->update(['status_id' => Status::ARCHIVED]);
-        $this->assertCount(0,$page->getLatestNews());
+        $this->assertCount(0, $page->getLatestNews());
     }
 }

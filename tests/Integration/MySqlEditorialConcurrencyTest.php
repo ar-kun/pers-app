@@ -195,8 +195,8 @@ class MySqlEditorialConcurrencyTest extends TestCase
         $this->assertSame($written->id, $this->approve($reviewer, $written)->written_id);
     }
 
-    /** Force both writers past slug lookup before either inserts, exercising duplicate-key retry. */
-    private function slugRace(callable $first, callable $second): array
+    /** Force both writers past unique-key lookup before either inserts, exercising duplicate-key retry. */
+    private function insertRace(callable $first, callable $second, string $model = Post::class, string $attribute = 'slug', string $value = 'same-race'): array
     {
         $pairs = [stream_socket_pair(STREAM_PF_UNIX, STREAM_SOCK_STREAM, 0), stream_socket_pair(STREAM_PF_UNIX, STREAM_SOCK_STREAM, 0)];
         $children = [];
@@ -222,8 +222,8 @@ class MySqlEditorialConcurrencyTest extends TestCase
                 try {
                     DB::reconnect('mysql');
                     DB::statement('SET SESSION innodb_lock_wait_timeout = 10');
-                    Post::creating(function (Post $post) use ($socket): void {
-                        if ($post->slug === 'same-race') {
+                    $model::creating(function ($post) use ($socket, $attribute, $value): void {
+                        if ($post->{$attribute} === $value) {
                             fwrite($socket, "candidate\n");
                             if (fgets($socket) !== "insert\n") {
                                 throw new RuntimeException('Slug insertion barrier timed out');
@@ -231,7 +231,7 @@ class MySqlEditorialConcurrencyTest extends TestCase
                         }
                     });
                     $post = $operation();
-                    fwrite($socket, 'ok:'.$post->slug."\n");
+                    fwrite($socket, 'ok:'.$post->{$attribute}."\n");
                     fclose($socket);
                     exit(0);
                 } catch (Throwable $exception) {
@@ -246,7 +246,7 @@ class MySqlEditorialConcurrencyTest extends TestCase
         try {
             foreach ($pairs as $pair) {
                 stream_set_timeout($pair[0], 15);
-                $this->assertSame("candidate\n", fgets($pair[0]), 'Both writers selected the same free slug');
+                $this->assertSame("candidate\n", fgets($pair[0]), 'Both writers selected the same unique candidate');
             }
             foreach ($pairs as $pair) {
                 fwrite($pair[0], "insert\n");
@@ -279,7 +279,7 @@ class MySqlEditorialConcurrencyTest extends TestCase
     {
         [, $actor] = $this->fixture();
         $create = fn () => app(EditorialWorkflow::class)->createPost($actor, ['slug' => 'same-race', 'category_id' => Category::INTERNAL, 'type_id' => Type::NEWS]);
-        $results = $this->slugRace($create, $create);
+        $results = $this->insertRace($create, $create);
         foreach ($results as $result) {
             $this->assertStringStartsWith('ok:same-race', $result);
         }
@@ -293,7 +293,7 @@ class MySqlEditorialConcurrencyTest extends TestCase
         [$owner,$actor,$one] = $this->fixture();
         $one->update(['title' => 'Same race']);
         $two = Written::create(['user_id' => $owner->id, 'title' => 'Same race', 'content' => '<p>Second work</p>', 'status_id' => Status::PENDING]);
-        $results = $this->slugRace(fn () => $this->approve($actor, $one), fn () => $this->approve($actor, $two));
+        $results = $this->insertRace(fn () => $this->approve($actor, $one), fn () => $this->approve($actor, $two));
         foreach ($results as $result) {
             $this->assertStringStartsWith('ok:same-race', $result);
         }
@@ -334,7 +334,31 @@ class MySqlEditorialConcurrencyTest extends TestCase
             DB::table('companies')->insert(['name' => 'Duplicate', 'slug' => 'mysql-duplicate']);
             $this->fail('MySQL accepted two active companies');
         } catch (QueryException) {
-            $this->assertSame(1,\App\Models\Company::count());
+            $this->assertSame(1, \App\Models\Company::count());
         }
+    }
+
+    public function test_concurrent_contact_retries_create_one_durable_inbox_message(): void
+    {
+        $key = (string) \Illuminate\Support\Str::uuid();
+        $payload = ['submission_key' => $key, 'email' => 'reader@example.test', 'message' => 'Concurrent durable message', 'source' => 'home', 'locale' => 'en'];
+        $receive = fn () => app(\App\Support\ContactMessages::class)->receive($payload);
+        $results = $this->insertRace($receive, $receive, \App\Models\ContactMessage::class, 'submission_key', $key);
+        $this->assertSame(['ok:'.$key, 'ok:'.$key], $results);
+        $this->assertSame(1, \App\Models\ContactMessage::count());
+        $this->assertSame('unread', \App\Models\ContactMessage::firstOrFail()->status);
+    }
+
+    public function test_contact_migration_roundtrip_and_permission_grants_preserve_existing_roles(): void
+    {
+        $role = \Spatie\Permission\Models\Role::findByName('admin', 'web');
+        $this->assertTrue($role->hasPermissionTo('ViewAny:ContactMessage'));
+        $migration = require database_path('migrations/2026_10_17_140000_create_contact_messages_table.php');
+        $migration->down();
+        $this->assertFalse(Schema::hasTable('contact_messages'));
+        $migration->up();
+        $this->assertTrue(Schema::hasTable('contact_messages'));
+        $this->assertTrue($role->fresh()->hasPermissionTo('review_writtens'));
+        $this->assertSame(5, \Spatie\Permission\Models\Role::findByName('user', 'web')->permissions()->count());
     }
 }

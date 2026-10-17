@@ -9,5 +9,5 @@ return [
     'failed' => 'Your message could not be sent. Your form entries are preserved; please try again.',
     'invalid' => 'Please check your message fields.', 'limited' => 'Too many submissions. Please wait before trying again.',
     'conflict' => 'This submission key belongs to a different message. Reload the page before sending a new message.',
-    'privacy' => 'Your email is used to follow up on your message. Messages are retained for up to :days days.',
+    'privacy' => 'Your email is used to follow up on your message. Message retention: :days days.',
 ];

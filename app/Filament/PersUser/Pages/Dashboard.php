@@ -16,7 +16,7 @@ class Dashboard extends Page
         return \App\Support\PublicPosts::archive(false, '', 'latest')->where('posts.type_id', \App\Models\Type::NEWS)
             ->limit(6)->get()->map(fn (\App\Models\Post $post) => [
                 'id' => $post->id, 'title' => $post->postTranslation->title,
-                'excerpt' => \Illuminate\Support\Str::limit(strip_tags($post->postTranslation->safe_content), 150),
+                'excerpt' => \Illuminate\Support\Str::limit(html_entity_decode(strip_tags($post->postTranslation->safe_content), ENT_QUOTES | ENT_HTML5, 'UTF-8'), 150),
                 'language' => $post->postTranslation->language_id === \App\Models\Language::ID ? 'id' : 'en',
                 'published_at' => $post->published_at->toDateString(),
                 'date' => $post->published_at->locale(app()->getLocale())->translatedFormat('d M Y'),

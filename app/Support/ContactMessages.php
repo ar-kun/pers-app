@@ -17,6 +17,7 @@ final class ContactMessages
     public function receive(array $data): ContactMessage
     {
         $data = Arr::only($data, ['email', 'message', 'submission_key', 'source', 'locale']);
+        $data['submission_key'] = strtolower($data['submission_key']);
         $data['email'] = mb_strtolower(trim($data['email']));
         $data['message'] = trim($data['message']);
         $hash = hash('sha256', json_encode(['email' => $data['email'], 'message' => $data['message'], 'source' => $data['source'], 'locale' => $data['locale']], JSON_THROW_ON_ERROR));
