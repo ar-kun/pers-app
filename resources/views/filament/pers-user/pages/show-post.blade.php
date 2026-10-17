@@ -5,7 +5,7 @@
             <section class="post-hero-detail">
                 <div class="hero-overlay"></div>
                 @if ($post->image)
-                    <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->postTranslation->title ?? '' }}"
+                    <img src="{{ \App\Support\MediaStorage::url($post->image) }}" alt="{{ $post->postTranslation->title ?? '' }}"
                         class="hero-background-image">
                 @else
                     <div class="hero-background-gradient"></div>
@@ -13,8 +13,8 @@
 
                 <div class="hero-content">
                     <div class="hero-breadcrumb">
-                        <a wire:navigate href="{{ \App\Filament\PersUser\Pages\Post::getUrl() }}"
-                            class="breadcrumb-link">{{ __('Posts') }}</a>
+                        <a wire:navigate href="{{ $post->type_id === \App\Models\Type::WRITTEN_WORK ? \App\Filament\PersUser\Pages\WriteWork::getUrl() : \App\Filament\PersUser\Pages\Post::getUrl() }}"
+                            class="breadcrumb-link">{{ $post->type_id === \App\Models\Type::WRITTEN_WORK ? __('Written Works') : __('Posts') }}</a>
                         <svg class="breadcrumb-separator" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
                             </path>
@@ -44,7 +44,10 @@
                         <span class="hero-reading-time">{{ $this->getReadingTime() }} {{ __('read') }}</span>
                     </div>
 
-                    <h1 class="hero-title">{{ $post->postTranslation->title ?? '' }}</h1>
+                    <h1 class="hero-title" lang="{{ $post->postTranslation->language_id === \App\Models\Language::ID ? 'id' : 'en' }}">{{ $post->postTranslation->title ?? '' }}</h1>
+                    @if ($post->postTranslation->language_id !== \App\Support\PublicPosts::languageIds()[0])
+                        <p class="text-sm">{{ __('public_data.fallback_content', ['language' => $post->postTranslation->language_id === \App\Models\Language::ID ? 'Bahasa Indonesia' : 'English']) }}</p>
+                    @endif
 
                     <div class="hero-author">
                         <div class="author-avatar">
@@ -96,7 +99,7 @@
                     <!-- Main Article -->
                     <article class="main-article">
                         <div class="wrapper-article">
-                            <div class="article-content">
+                            <div class="article-content" lang="{{ $post->postTranslation->language_id === \App\Models\Language::ID ? 'id' : 'en' }}">
                                 {!! $post->postTranslation?->safe_content ?? '' !!}
                             </div>
 
@@ -210,7 +213,7 @@
                                         <article class="related-post-item">
                                             <div class="related-post-image">
                                                 @if ($relatedPost->image)
-                                                    <img src="{{ asset('storage/' . $relatedPost->image) }}"
+                                                    <img src="{{ \App\Support\MediaStorage::url($relatedPost->image) }}"
                                                         alt="{{ $relatedPost->postTranslation->title ?? '' }}">
                                                 @else
                                                     <div class="related-post-placeholder"></div>
@@ -317,7 +320,7 @@
                                 <article class="related-post-card">
                                     <div class="card-image-wrapper">
                                         @if ($relatedPost->image)
-                                            <img src="{{ asset('storage/' . $relatedPost->image) }}"
+                                            <img src="{{ \App\Support\MediaStorage::url($relatedPost->image) }}"
                                                 alt="{{ $relatedPost->postTranslation->title ?? '' }}"
                                                 class="card-image" loading="lazy">
                                         @else

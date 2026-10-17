@@ -33,10 +33,30 @@ class PostTranslation extends Model
 {
     use HasFactory, SoftDeletes, Userstamps;
 
+    protected static function booted(): void
+    {
+        $guard = function (PostTranslation $translation): void {
+            if ($translation->deleted_at) {
+                return;
+            }
+            if (self::where('post_id', $translation->post_id)->where('language_id', $translation->language_id)
+                ->when($translation->exists, fn ($query) => $query->whereKeyNot($translation->id))->exists()) {
+                throw \Illuminate\Validation\ValidationException::withMessages(['language_id' => __('public_data.translation_duplicate')]);
+            }
+        };
+        static::saving($guard);
+        static::restoring(function (PostTranslation $translation) use ($guard): void {
+            $translation->deleted_at = null;
+            $translation->deleted_with_post = false;
+            $guard($translation);
+        });
+    }
+
     protected $table = 'post_translations';
 
     protected $casts = [
         'post_id' => 'int',
+        'deleted_with_post' => 'bool',
         'language_id' => 'int',
         'created_by' => 'int',
         'updated_by' => 'int',

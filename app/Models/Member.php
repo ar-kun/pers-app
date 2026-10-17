@@ -73,6 +73,11 @@ class Member extends Model
         'deleted_by',
     ];
 
+    public function scopePubliclyVisible(\Illuminate\Database\Eloquent\Builder $query): \Illuminate\Database\Eloquent\Builder
+    {
+        return $query->where('is_active', true)->whereHas('department')->whereHas('position');
+    }
+
     public function department()
     {
         return $this->belongsTo(Department::class);

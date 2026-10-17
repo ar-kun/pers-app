@@ -16,6 +16,9 @@ class PostTranslationSeeder extends Seeder
     {
         $this->requireDevelopmentEnvironment();
 
-        \App\Models\PostTranslation::factory()->count(20)->create();
+        // Resolve an unused post/language after each insert, not all factory states up front.
+        for ($i = 0; $i < 20; $i++) {
+            \App\Models\PostTranslation::factory()->create();
+        }
     }
 }

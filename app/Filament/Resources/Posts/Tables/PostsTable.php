@@ -30,6 +30,7 @@ class PostsTable
             })
             ->columns([
                 ImageColumn::make('image')
+                    ->disk(\App\Support\MediaStorage::PUBLIC_DISK)
                     ->label(__('post.columns.image'))
                     ->square()
                     ->toggleable(isToggledHiddenByDefault: true),

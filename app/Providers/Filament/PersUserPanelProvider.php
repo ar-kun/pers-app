@@ -111,7 +111,7 @@ class PersUserPanelProvider extends PanelProvider
             ->renderHook(
                 PanelsRenderHook::BODY_END,
                 fn (): View => view('filament.partials.footer', [
-                    'company' => Company::select('address', 'email', 'phone')->first(),
+                    'company' => Company::current(),
                 ]),
             )
             ->viteTheme('resources/css/filament/persUser/theme.css');

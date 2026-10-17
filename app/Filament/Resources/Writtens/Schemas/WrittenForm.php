@@ -105,10 +105,11 @@ class WrittenForm
                         FileUpload::make('featured_image')
                             ->label(__('written.columns.image'))
                             ->maxSize(5120)
-                            ->visibility('public')
+                            ->disk(\App\Support\MediaStorage::WRITTEN_DISK)
+                            ->visibility('private')
                             ->image()
                             ->acceptedFileTypes(\App\Support\ImageUpload::MIME_TYPES)
-                            ->directory('writtens/featured-images')
+                            ->directory(fn (?\App\Models\Written $record) => \App\Support\MediaStorage::writtenDirectory($record?->user_id ?? auth()->id()))
                             ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file): string => \App\Support\ImageUpload::name($file))
                             ->columnSpanFull()
                             ->validationAttribute(__('validation.attributes.image')),
@@ -127,6 +128,7 @@ class WrittenForm
                                 'brand' => TextColor::make('Brand', '#0ea5e9'),
                                 ...TextColor::getDefaults(),
                             ])
+                            ->helperText(__('public_data.public_attachments'))
                             ->fileAttachmentsAcceptedFileTypes(\App\Support\ImageUpload::MIME_TYPES)
                             ->fileAttachmentsMaxSize(5120)
                             ->saveUploadedFileAttachmentUsing(fn (TemporaryUploadedFile $file, RichEditor $component): string => $file->storeAs($component->getFileAttachmentsDirectory(), \App\Support\ImageUpload::name($file), ['disk' => $component->getFileAttachmentsDiskName(), 'visibility' => 'public']))

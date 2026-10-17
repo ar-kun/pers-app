@@ -79,7 +79,6 @@
                                     <option value="oldest">{{ __('Oldest First') }}</option>
                                     <option value="title_asc">{{ __('Title A-Z') }}</option>
                                     <option value="title_desc">{{ __('Title Z-A') }}</option>
-                                    <option value="popular">{{ __('Most Popular') }}</option>
                                 </select>
                             </div>
                         </div>
@@ -118,7 +117,7 @@
                                     <div class="post-card-header">
                                         @if ($post->image)
                                             <div class="post-image-wrapper">
-                                                <img src="{{ asset('storage/' . $post->image) }}"
+                                                <img src="{{ \App\Support\MediaStorage::url($post->image) }}"
                                                     alt="{{ $translation?->title }}" class="post-image" loading="lazy">
                                                 <div class="post-image-overlay">
                                                     <div class="post-type-badge">
@@ -152,7 +151,7 @@
                                         </div>
 
                                         <h3 class="post-title">
-                                            <a href="">
+                                            <a wire:navigate href="{{ \App\Filament\PersUser\Pages\ShowPost::getUrl(['slug' => $post->slug]) }}">
                                                 {{ $translation?->title ?? 'Untitled' }}
                                             </a>
                                         </h3>
@@ -175,7 +174,7 @@
                                                     class="author-name">{{ $post->creator->name ?? 'Anonymous' }}</span>
                                             </div>
 
-                                            <a href="" class="read-more-btn">
+                                            <a wire:navigate href="{{ \App\Filament\PersUser\Pages\ShowPost::getUrl(['slug' => $post->slug]) }}" class="read-more-btn">
                                                 {{ __('Read More') }}
                                                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path stroke-linecap="round" stroke-linejoin="round"

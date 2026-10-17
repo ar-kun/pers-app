@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\Posts\Schemas;
 
 use App\Models\Language;
-use App\Models\Type;
 use Filament\Actions\Action;
 use Filament\Forms;
 use Filament\Forms\Components\RichEditor;
@@ -26,7 +25,8 @@ class PostForm
                     ->description(__('post.sections.post_translations_description'))
                     ->schema([
                         Forms\Components\Hidden::make('slug')
-                            ->required(),
+                            ->required(fn (string $operation) => $operation === 'create')
+                            ->dehydrated(fn (string $operation) => $operation === 'create'),
                         Forms\Components\Repeater::make('postTranslations')
                             ->hiddenLabel()
                             ->relationship(modifyQueryUsing: fn (Builder $query) => $query->orderBy('id', 'asc'))
@@ -48,8 +48,8 @@ class PostForm
                                 Forms\Components\TextInput::make('title')
                                     ->label(__('post.fields.title'))
                                     ->placeholder(__('post.fields.title_placeholder'))
-                                    ->afterStateUpdated(function (?string $state, Set $set, Get $get) {
-                                        if ($get('language_id') === Language::ID) {
+                                    ->afterStateUpdated(function (?string $state, Set $set, Get $get, string $operation) {
+                                        if ($operation === 'create' && (int) $get('language_id') === Language::ID) {
                                             $set('../../slug', \Illuminate\Support\Str::slug($state ?? ''));
                                         }
                                     })
@@ -71,6 +71,7 @@ class PostForm
                                         'brand' => TextColor::make('Brand', '#0ea5e9'),
                                         ...TextColor::getDefaults(),
                                     ])
+                                    ->helperText(__('public_data.public_attachments'))
                                     ->fileAttachmentsAcceptedFileTypes(\App\Support\ImageUpload::MIME_TYPES)
                                     ->fileAttachmentsMaxSize(5120)
                                     ->saveUploadedFileAttachmentUsing(fn (TemporaryUploadedFile $file, RichEditor $component): string => $file->storeAs($component->getFileAttachmentsDirectory(), \App\Support\ImageUpload::name($file), ['disk' => $component->getFileAttachmentsDiskName(), 'visibility' => 'public']))
@@ -100,20 +101,13 @@ class PostForm
                             ->validationAttribute(__('validation.attributes.type_id')),
                         Forms\Components\FileUpload::make('image')
                             ->label(__('post.fields.image'))
+                            ->helperText(__('public_data.public_cover'))
                             ->required()
                             ->image()
                             ->acceptedFileTypes(\App\Support\ImageUpload::MIME_TYPES)
                             ->maxSize(5120)
-                            ->directory(function (Get $get) {
-                                $type = optional(\App\Models\Type::find($get('type_id')))->id;
-
-                                return match (strtolower($type)) {
-                                    Type::NEWS => 'post-news',
-                                    Type::ANNOUNCEMENT => 'post-announcement',
-                                    Type::WRITTEN_WORK => 'post-written-work',
-                                    default => 'post-other',
-                                };
-                            })
+                            ->directory(fn (Get $get) => \App\Support\MediaStorage::postDirectory($get('type_id')))
+                            ->disk(\App\Support\MediaStorage::PUBLIC_DISK)
                             ->visibility('public')
                             ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file): string => \App\Support\ImageUpload::name($file))
                             ->validationAttribute(__('validation.attributes.image')),

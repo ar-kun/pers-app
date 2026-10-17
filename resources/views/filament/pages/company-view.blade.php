@@ -9,7 +9,7 @@
                             @if($company->logo)
                                 <div class="company-logo-wrapper">
                                     <div class="company-logo-ring">
-                                        <img src="{{ Storage::url($company->logo) }}" alt="{{ $company->name }}" class="company-logo-image">
+                                        <img src="{{ \App\Support\MediaStorage::url($company->logo) }}" alt="{{ $company->name }}" class="company-logo-image">
                                     </div>
                                 </div>
                             @else

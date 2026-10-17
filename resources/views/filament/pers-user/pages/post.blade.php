@@ -140,7 +140,7 @@
                             <article class="modern-post-card" wire:key="post-{{ $post->id }}">
                                 <div class="card-image-wrapper">
                                     @if ($post->image)
-                                        <img src="{{ asset('storage/' . $post->image) }}"
+                                        <img src="{{ \App\Support\MediaStorage::url($post->image) }}"
                                             alt="{{ $post->postTranslation->title ?? '' }}" class="card-image"
                                             loading="lazy">
                                     @else
@@ -291,7 +291,7 @@
                                 <div class="trending-item">
                                     <div class="trending-image">
                                         @if ($trending->image)
-                                            <img src="{{ asset('storage/' . $trending->image) }}"
+                                            <img src="{{ \App\Support\MediaStorage::url($trending->image) }}"
                                                 alt="{{ $trending->postTranslation->title ?? '' }}">
                                         @else
                                             <div class="trending-placeholder"></div>

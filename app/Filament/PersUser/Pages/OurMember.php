@@ -28,13 +28,13 @@ class OurMember extends Page
     public function getGroupedMembers()
     {
         $members = Member::with(['position', 'department'])
-            ->where('is_active', true)
+            ->publiclyVisible()
             ->orderBy('position_id')
             ->orderBy('name')
-            ->get();
+            ->get()->filter(fn (Member $member) => $member->department && $member->position);
 
         return $members->groupBy(function ($member) {
-            return $member->department->id;
+            return $member->department_id;
         })->map(function ($departmentMembers) {
             return $departmentMembers->sortBy(function ($member) {
                 return $member->position->level;
@@ -45,13 +45,13 @@ class OurMember extends Page
     public function getDepartments()
     {
         return \App\Models\Department::whereHas('members', function ($query) {
-            $query->where('is_active', true);
+            $query->publiclyVisible();
         })->orderBy('id')->get();
     }
 
     public function getMembersNames()
     {
-        $memberNames = Member::select('name')->orderBy('created_at')->limit(100)->latest()->get();
+        $memberNames = Member::publiclyVisible()->select('name')->orderByDesc('created_at')->orderBy('id')->limit(100)->get();
 
         return $memberNames->shuffle();
     }

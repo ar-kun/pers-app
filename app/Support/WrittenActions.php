@@ -13,6 +13,9 @@ final class WrittenActions
     public function update(User $actor, Written $written, array $data): Written
     {
         return $this->mutate($actor, $written, 'update', function (Written $current) use ($data): Written {
+            if (array_key_exists('featured_image', $data)) {
+                MediaStorage::validateWrittenPath($data['featured_image'], $current->user_id, $current->featured_image);
+            }
             // Ownership, state and audit fields cannot be changed through the edit form.
             $current->fill(Arr::only($data, [
                 'title', 'content', 'featured_image', 'author_name', 'pseudonym',

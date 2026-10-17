@@ -4,8 +4,6 @@ namespace App\Filament\Pages;
 
 use App\Models\Company;
 use App\Models\Language;
-use App\Models\Mission;
-use App\Models\Vision;
 use BackedEnum;
 use BezhanSalleh\FilamentShield\Traits\HasPageShield;
 use Filament\Actions\Action;
@@ -65,11 +63,17 @@ class CompanyView extends Page
         return '';
     }
 
+    #[\Livewire\Attributes\Locked]
     public ?Company $company = null;
+
+    #[\Livewire\Attributes\Locked]
+    public ?int $companyId = null;
 
     public function mount(): void
     {
-        $this->company = Company::with(['visions.language', 'missions.language'])->first();
+        $this->company = Company::current()?->load(['visions.language', 'missions.language']);
+
+        $this->companyId = $this->company?->id;
 
         if (! $this->company) {
             Notification::make()
@@ -78,6 +82,23 @@ class CompanyView extends Page
                 ->body(__('company_profile.notifications.body_no_company_found'))
                 ->send();
         }
+    }
+
+    public function hydrate(): void
+    {
+        if ($this->companyId !== null) {
+            $this->company = app(\App\Support\CompanyActions::class)->current($this->companyId)->load(['visions.language', 'missions.language']);
+        }
+    }
+
+    private function statement(string $kind, array $arguments, string $operation): \Illuminate\Database\Eloquent\Model
+    {
+        return app(\App\Support\CompanyActions::class)->statement(auth()->user(), $this->companyId, $kind, $arguments[$kind] ?? null, $operation);
+    }
+
+    private function reloadCompany(): void
+    {
+        $this->company = app(\App\Support\CompanyActions::class)->current($this->companyId)->load(['visions.language', 'missions.language']);
     }
 
     public function editVisionAction(): Action
@@ -89,7 +110,7 @@ class CompanyView extends Page
             ->modalHeading(__('company_profile.buttons.vision.edit'))
             ->modalWidth('2xl')
             ->fillForm(function (array $arguments) {
-                $vision = Vision::find($arguments['vision']);
+                $vision = $this->statement('vision', $arguments, 'update');
 
                 return [
                     'language_id' => $vision->language_id,
@@ -117,9 +138,8 @@ class CompanyView extends Page
                     ->inline(false),
             ])
             ->action(function (array $data, array $arguments) {
-                $vision = Vision::find($arguments['vision']);
-                $vision->update($data);
-                $this->company->load('visions.language');
+                app(\App\Support\CompanyActions::class)->mutateStatement(auth()->user(), $this->companyId, 'vision', $arguments['vision'] ?? null, 'update', $data);
+                $this->reloadCompany();
 
                 Notification::make()
                     ->success()
@@ -127,7 +147,8 @@ class CompanyView extends Page
                     ->body(__('company_profile.notifications.vision.body_updated'))
                     ->send();
             })
-            ->visible(fn () => auth()->user()->can('update_vision'));
+            ->authorize(fn () => $this->companyId !== null && auth()->user()?->can('update_vision'))
+            ->visible(fn () => $this->companyId !== null && auth()->user()?->can('update_vision'));
     }
 
     public function deleteVisionAction(): Action
@@ -140,9 +161,8 @@ class CompanyView extends Page
             ->modalHeading(__('company_profile.buttons.vision.delete'))
             ->modalDescription(__('company_profile.buttons.vision.delete_confirmation'))
             ->action(function (array $arguments) {
-                $vision = Vision::find($arguments['vision']);
-                $vision->delete();
-                $this->company->load('visions.language');
+                app(\App\Support\CompanyActions::class)->mutateStatement(auth()->user(), $this->companyId, 'vision', $arguments['vision'] ?? null, 'delete');
+                $this->reloadCompany();
 
                 Notification::make()
                     ->success()
@@ -150,7 +170,8 @@ class CompanyView extends Page
                     ->body(__('company_profile.notifications.vision.body_deleted'))
                     ->send();
             })
-            ->visible(fn () => auth()->user()->can('delete_vision'));
+            ->authorize(fn () => $this->companyId !== null && auth()->user()?->can('delete_vision'))
+            ->visible(fn () => $this->companyId !== null && auth()->user()?->can('delete_vision'));
     }
 
     public function editMissionAction(): Action
@@ -162,7 +183,7 @@ class CompanyView extends Page
             ->modalHeading(__('company_profile.buttons.mission.edit'))
             ->modalWidth('2xl')
             ->fillForm(function (array $arguments) {
-                $mission = Mission::find($arguments['mission']);
+                $mission = $this->statement('mission', $arguments, 'update');
 
                 return [
                     'language_id' => $mission->language_id,
@@ -190,9 +211,8 @@ class CompanyView extends Page
                     ->inline(false),
             ])
             ->action(function (array $data, array $arguments) {
-                $mission = Mission::find($arguments['mission']);
-                $mission->update($data);
-                $this->company->load('missions.language');
+                app(\App\Support\CompanyActions::class)->mutateStatement(auth()->user(), $this->companyId, 'mission', $arguments['mission'] ?? null, 'update', $data);
+                $this->reloadCompany();
 
                 Notification::make()
                     ->success()
@@ -200,7 +220,8 @@ class CompanyView extends Page
                     ->body(__('company_profile.notifications.mission.body_updated'))
                     ->send();
             })
-            ->visible(fn () => auth()->user()->can('update_mission'));
+            ->authorize(fn () => $this->companyId !== null && auth()->user()?->can('update_mission'))
+            ->visible(fn () => $this->companyId !== null && auth()->user()?->can('update_mission'));
     }
 
     public function deleteMissionAction(): Action
@@ -213,9 +234,8 @@ class CompanyView extends Page
             ->modalHeading(__('company_profile.buttons.mission.delete'))
             ->modalDescription(__('company_profile.buttons.mission.delete_confirmation'))
             ->action(function (array $arguments) {
-                $mission = Mission::find($arguments['mission']);
-                $mission->delete();
-                $this->company->load('missions.language');
+                app(\App\Support\CompanyActions::class)->mutateStatement(auth()->user(), $this->companyId, 'mission', $arguments['mission'] ?? null, 'delete');
+                $this->reloadCompany();
 
                 Notification::make()
                     ->success()
@@ -223,7 +243,8 @@ class CompanyView extends Page
                     ->body(__('company_profile.notifications.mission.body_deleted'))
                     ->send();
             })
-            ->visible(fn () => auth()->user()->can('delete_mission'));
+            ->authorize(fn () => $this->companyId !== null && auth()->user()?->can('delete_mission'))
+            ->visible(fn () => $this->companyId !== null && auth()->user()?->can('delete_mission'));
     }
 
     public function infolist(Schema $schema): Schema
@@ -235,10 +256,11 @@ class CompanyView extends Page
                     ->description(__('company_profile.Company profile and contact details'))
                     ->schema([
                         ImageEntry::make('logo')
+                            ->disk(\App\Support\MediaStorage::PUBLIC_DISK)
                             ->label(__('company_profile.columns.company_logo'))
                             ->size(120)
                             ->circular()
-                            ->defaultImageUrl(url('/images/placeholder-logo.png'))
+                            ->defaultImageUrl(asset('assets/images/logo-ummi.png'))
                             ->columnSpanFull(),
                         TextEntry::make('name')
                             ->label(__('company_profile.columns.company_name'))
@@ -273,62 +295,82 @@ class CompanyView extends Page
             ]);
     }
 
+    private function companyForm(): array
+    {
+        return [
+            FileUpload::make('logo')
+                ->label(__('company_profile.field.company_logo'))
+                ->image()
+                ->acceptedFileTypes(\App\Support\ImageUpload::MIME_TYPES)
+                ->getUploadedFileNameForStorageUsing(fn (\Livewire\Features\SupportFileUploads\TemporaryUploadedFile $file): string => \App\Support\ImageUpload::name($file))
+                ->maxSize(5120)
+                ->imageEditor()
+                ->imageEditorAspectRatios([
+                    '1:1',
+                ])
+                ->directory('company-logos')
+                ->disk(\App\Support\MediaStorage::PUBLIC_DISK)
+                ->visibility('public')
+                ->columnSpanFull(),
+            TextInput::make('name')
+                ->label(__('company_profile.field.company_name'))
+                ->required()
+                ->maxLength(255),
+            TextInput::make('email')
+                ->label(__('company_profile.field.email'))
+                ->email()
+                ->maxLength(255),
+            TextInput::make('phone')
+                ->label(__('company_profile.field.phone'))
+                ->tel()
+                ->maxLength(255),
+            Textarea::make('address')
+                ->label(__('company_profile.field.address'))
+                ->rows(3)
+                ->columnSpanFull(),
+            Textarea::make('about')
+                ->label(__('company_profile.field.about_in', ['language' => 'Indonesian']))
+                ->rows(5)
+                ->columnSpanFull(),
+            Textarea::make('about_en')
+                ->label(__('company_profile.field.about_in', ['language' => 'English']))
+                ->rows(5)
+                ->columnSpanFull(),
+        ];
+    }
+
     protected function getHeaderActions(): array
     {
         return [
+            Action::make('createCompany')
+                ->label(__('public_data.company_create'))
+                ->icon('heroicon-o-plus')
+                ->authorize(fn () => $this->companyId === null && auth()->user()?->can('Create:CompanyView'))
+                ->visible(fn () => $this->companyId === null && auth()->user()?->can('Create:CompanyView'))
+                ->schema($this->companyForm())
+                ->action(function (array $data): void {
+                    $this->company = app(\App\Support\CompanyActions::class)->create(auth()->user(), $data);
+                    $this->companyId = $this->company->id;
+                    $this->reloadCompany();
+                    Notification::make()->success()->title(__('public_data.company_create'))->send();
+                }),
             Action::make('editCompany')
                 ->label(__('company_profile.buttons.company.edit'))
                 ->icon('heroicon-o-pencil-square')
                 ->color('warning')
                 ->modalHeading(__('company_profile.buttons.company.edit'))
                 ->modalWidth('3xl')
-                ->fillForm(fn () => [
-                    'name' => $this->company->name,
-                    'email' => $this->company->email,
-                    'phone' => $this->company->phone,
-                    'address' => $this->company->address,
-                    'about' => $this->company->about,
-                    'about_en' => $this->company->about_en,
-                ])
-                ->schema([
-                    FileUpload::make('logo')
-                        ->label(__('company_profile.field.company_logo'))
-                        ->image()
-                        ->imageEditor()
-                        ->imageEditorAspectRatios([
-                            '1:1',
-                        ])
-                        ->directory('company-logos')
-                        ->visibility('public')
-                        ->columnSpanFull(),
-                    TextInput::make('name')
-                        ->label(__('company_profile.field.company_name'))
-                        ->required()
-                        ->maxLength(255),
-                    TextInput::make('email')
-                        ->label(__('company_profile.field.email'))
-                        ->email()
-                        ->maxLength(255),
-                    TextInput::make('phone')
-                        ->label(__('company_profile.field.phone'))
-                        ->tel()
-                        ->maxLength(255),
-                    Textarea::make('address')
-                        ->label(__('company_profile.field.address'))
-                        ->rows(3)
-                        ->columnSpanFull(),
-                    Textarea::make('about')
-                        ->label(__('company_profile.field.about_in', ['language' => 'Indonesian']))
-                        ->rows(5)
-                        ->columnSpanFull(),
-                    Textarea::make('about_en')
-                        ->label(__('company_profile.field.about_in', ['language' => 'English']))
-                        ->rows(5)
-                        ->columnSpanFull(),
-                ])
+                ->authorize(fn () => $this->companyId !== null && auth()->user()?->can('Update:CompanyView'))
+                ->visible(fn () => $this->companyId !== null && auth()->user()?->can('Update:CompanyView'))
+                ->fillForm(function () {
+                    app(\App\Support\CompanyActions::class)->authorize(auth()->user(), 'Update:CompanyView');
+                    $company = app(\App\Support\CompanyActions::class)->current($this->companyId);
+
+                    return $company->only(['name', 'logo', 'email', 'phone', 'address', 'about', 'about_en']);
+                })
+                ->schema($this->companyForm())
                 ->action(function (array $data) {
-                    $this->company->update($data);
-                    $this->company->refresh();
+                    $this->company = app(\App\Support\CompanyActions::class)->update(auth()->user(), $this->companyId, $data);
 
                     Notification::make()
                         ->success()
@@ -345,6 +387,8 @@ class CompanyView extends Page
                 ->modalWidth('4xl')
                 ->fillForm(function () {
                     $languages = Language::all();
+                    app(\App\Support\CompanyActions::class)->authorize(auth()->user(), 'create_vision');
+                    app(\App\Support\CompanyActions::class)->current($this->companyId);
                     $visions = [];
 
                     foreach ($languages as $language) {
@@ -389,18 +433,8 @@ class CompanyView extends Page
                         ->columnSpanFull(),
                 ])
                 ->action(function (array $data) {
-                    foreach ($data['visions'] as $visionData) {
-                        if (! empty($visionData['content'])) {
-                            Vision::create([
-                                'company_id' => $this->company->id,
-                                'language_id' => $visionData['language_id'],
-                                'content' => $visionData['content'],
-                                'is_active' => $visionData['is_active'] ?? true,
-                            ]);
-                        }
-                    }
-
-                    $this->company->load('visions.language');
+                    app(\App\Support\CompanyActions::class)->createStatements(auth()->user(), $this->companyId, 'vision', $data['visions'] ?? []);
+                    $this->reloadCompany();
 
                     Notification::make()
                         ->success()
@@ -408,7 +442,8 @@ class CompanyView extends Page
                         ->body(__('company_profile.notifications.vision.body_created'))
                         ->send();
                 })
-                ->visible(fn () => auth()->user()->can('create_vision')),
+                ->authorize(fn () => $this->companyId !== null && auth()->user()?->can('create_vision'))
+                ->visible(fn () => $this->companyId !== null && auth()->user()?->can('create_vision')),
 
             Action::make('createMission')
                 ->label(__('company_profile.buttons.mission.add'))
@@ -418,6 +453,8 @@ class CompanyView extends Page
                 ->modalWidth('4xl')
                 ->fillForm(function () {
                     $languages = Language::all();
+                    app(\App\Support\CompanyActions::class)->authorize(auth()->user(), 'create_mission');
+                    app(\App\Support\CompanyActions::class)->current($this->companyId);
                     $missions = [];
 
                     foreach ($languages as $language) {
@@ -462,18 +499,8 @@ class CompanyView extends Page
                         ->columnSpanFull(),
                 ])
                 ->action(function (array $data) {
-                    foreach ($data['missions'] as $missionData) {
-                        if (! empty($missionData['content'])) {
-                            Mission::create([
-                                'company_id' => $this->company->id,
-                                'language_id' => $missionData['language_id'],
-                                'content' => $missionData['content'],
-                                'is_active' => $missionData['is_active'] ?? true,
-                            ]);
-                        }
-                    }
-
-                    $this->company->load('missions.language');
+                    app(\App\Support\CompanyActions::class)->createStatements(auth()->user(), $this->companyId, 'mission', $data['missions'] ?? []);
+                    $this->reloadCompany();
 
                     Notification::make()
                         ->success()
@@ -481,7 +508,8 @@ class CompanyView extends Page
                         ->body(__('company_profile.notifications.mission.body_created'))
                         ->send();
                 })
-                ->visible(fn () => auth()->user()->can('create_mission')),
+                ->authorize(fn () => $this->companyId !== null && auth()->user()?->can('create_mission'))
+                ->visible(fn () => $this->companyId !== null && auth()->user()?->can('create_mission')),
         ];
     }
 }

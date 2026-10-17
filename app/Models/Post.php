@@ -50,9 +50,16 @@ class Post extends Model
             }
         });
 
+        static::updating(function (Post $post): void {
+            if ($post->isDirty('slug')) {
+                throw \Illuminate\Validation\ValidationException::withMessages(['slug' => __('public_data.slug_stable')]);
+            }
+        });
+
         // Ketika post di-delete (soft delete), delete juga semua translations
         static::deleting(function ($post) {
             if (! $post->isForceDeleting()) {
+                $post->postTranslations()->update(['deleted_with_post' => true]);
                 $post->postTranslations()->delete();
             }
         });
@@ -64,7 +71,11 @@ class Post extends Model
 
         // Ketika post di-restore, restore juga semua translations yang terkait
         static::restoring(function ($post) {
-            $post->postTranslations()->withTrashed()->restore();
+            foreach ($post->postTranslations()->onlyTrashed()->where('deleted_with_post', true)->orderByDesc('id')->get() as $translation) {
+                if (! $post->postTranslations()->where('language_id', $translation->language_id)->exists()) {
+                    $translation->restore();
+                }
+            }
         });
     }
 
@@ -97,7 +108,7 @@ class Post extends Model
         return $query->where('posts.status_id', Status::PUBLISHED)
             ->whereNotNull('posts.published_at')
             ->whereDate('posts.published_at', '<=', now(config('app.timezone'))->toDateString())
-            ->whereHas('postTranslation', fn ($translation) => $translation->where('title', '!=', '')->where('content', '!=', ''));
+            ->whereHas('postTranslation');
     }
 
     public function transitions()
@@ -122,8 +133,10 @@ class Post extends Model
 
     public function postTranslation()
     {
-        return $this->hasOne(PostTranslation::class, 'post_id', 'id')
-            ->where('language_id', app()->getLocale() === 'id' ? Language::ID : Language::EN);
+        $relation = $this->hasOne(PostTranslation::class, 'post_id', 'id');
+        \App\Support\PublicPosts::constrainTranslation($relation->getQuery());
+
+        return $relation;
     }
 
     public function postTranslations()

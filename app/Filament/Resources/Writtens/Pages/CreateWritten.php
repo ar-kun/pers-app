@@ -11,6 +11,7 @@ class CreateWritten extends CreateRecord
 
     protected function mutateFormDataBeforeCreate(array $data): array
     {
+        \App\Support\MediaStorage::validateWrittenPath($data['featured_image'] ?? null, auth()->id());
         $data['user_id'] = auth()->user()->id;
         $data['status_id'] = \App\Models\Status::DRAFT;
 
