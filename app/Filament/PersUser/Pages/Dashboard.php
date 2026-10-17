@@ -11,6 +11,20 @@ class Dashboard extends Page
 
     protected static ?string $slug = 'home';
 
+    public function getLatestNews(): array
+    {
+        return \App\Support\PublicPosts::archive(false, '', 'latest')->where('posts.type_id', \App\Models\Type::NEWS)
+            ->limit(6)->get()->map(fn (\App\Models\Post $post) => [
+                'id' => $post->id, 'title' => $post->postTranslation->title,
+                'excerpt' => \Illuminate\Support\Str::limit(strip_tags($post->postTranslation->safe_content), 150),
+                'language' => $post->postTranslation->language_id === \App\Models\Language::ID ? 'id' : 'en',
+                'published_at' => $post->published_at->toDateString(),
+                'date' => $post->published_at->locale(app()->getLocale())->translatedFormat('d M Y'),
+                'image' => \App\Support\MediaStorage::url($post->image),
+                'url' => ShowPost::getUrl(['slug' => $post->slug], panel: 'persUser'),
+            ])->all();
+    }
+
     public static function getNavigationIcon(): ?string
     {
         return null;
