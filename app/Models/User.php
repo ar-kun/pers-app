@@ -62,7 +62,7 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
             return true;
         }
 
-        if ($panel->getId() !== 'manage' || (! $this->hasRole(['super_admin', 'admin', 'user'], 'web') && ! $this->can('review_writtens'))) {
+        if ($panel->getId() !== 'manage' || (! $this->hasRole(['super_admin', 'admin', 'user'], 'web') && ! $this->can('review_writtens') && ! $this->can('ViewAny:ContactMessage'))) {
             return false;
         }
 

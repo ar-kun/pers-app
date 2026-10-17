@@ -396,62 +396,7 @@
             <div class="w-full lg:w-1/2">
                 <div class="rounded-3xl p-8 shadow-lg backdrop-blur-sm"
                     style="background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);">
-                    <form x-data="{
-                        email: '',
-                        message: '',
-                        submitted: false,
-                        submitForm() {
-                            // Simulasi pengiriman form
-                            this.submitted = true;
-                            setTimeout(() => {
-                                this.submitted = false;
-                                this.email = '';
-                                this.message = '';
-                            }, 3000);
-                        }
-                    }" @submit.prevent="submitForm" class="space-y-5">
-
-                        <!-- Email Input -->
-                        <div>
-                            <label for="email" class="block text-sm font-medium text-[#2F4D65] mb-2">Email</label>
-                            <input type="email" id="email" x-model="email" required
-                                placeholder="Masukkan email Anda"
-                                class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white/80 backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-[#2F4D65] focus:border-transparent transition-all duration-300 placeholder-gray-400">
-                        </div>
-
-                        <!-- Message Textarea -->
-                        <div>
-                            <label for="message"
-                                class="block text-sm font-medium text-[#2F4D65] mb-2">Message</label>
-                            <textarea id="message" x-model="message" required rows="5" placeholder="Tulis pesan Anda di sini..."
-                                class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white/80 backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-[#2F4D65] focus:border-transparent transition-all duration-300 placeholder-gray-400 resize-none"></textarea>
-                        </div>
-
-                        <!-- Submit Button -->
-                        <button type="submit"
-                            class="text-md py-2 px-5 rounded-xl border border-[#2F4D65] custom-button-shadow text-white w-full"
-                            style="background: linear-gradient(135deg, #2f4d65, #1a2f3d);"
-                            :class="{ 'opacity-75 cursor-not-allowed': submitted }" :disabled="submitted">
-                            <span x-show="!submitted">Kirim</span>
-                            <span x-show="submitted" class="flex items-center gap-2">
-                                <svg class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24">
-                                    <circle class="opacity-25" cx="12" cy="12" r="10"
-                                        stroke="currentColor" stroke-width="4"></circle>
-                                    <path class="opacity-75" fill="currentColor"
-                                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
-                                    </path>
-                                </svg>
-                                Mengirim...
-                            </span>
-                        </button>
-
-                        <!-- Success Message -->
-                        <div x-show="submitted" x-transition.opacity.duration.500ms
-                            class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-xl text-center">
-                            <p class="font-medium">Pesan berhasil dikirim! Terima kasih.</p>
-                        </div>
-                    </form>
+                    <x-contact-form source="home" />
                 </div>
             </div>
         </div>
