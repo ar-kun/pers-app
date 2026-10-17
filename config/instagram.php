@@ -1,35 +1,14 @@
 <?php
 
 return [
-    /*
-    |--------------------------------------------------------------------------
-    | Instagram API Configuration
-    |--------------------------------------------------------------------------
-    |
-    | Here you can configure your Instagram API credentials and settings.
-    | You'll need to create a Facebook App and get Instagram Basic Display API access.
-    |
-    */
-
+    // Professional account API. Choose a supported version from the Meta app dashboard.
+    // No Basic Display fallback, no production mock feed, and no arbitrary API host.
+    'auth_mode' => env('INSTAGRAM_AUTH_MODE', 'instagram'),
     'access_token' => env('INSTAGRAM_ACCESS_TOKEN', ''),
     'user_id' => env('INSTAGRAM_USER_ID', ''),
+    'api_version' => env('INSTAGRAM_API_VERSION', ''),
     'username' => env('INSTAGRAM_USERNAME', 'upm.ummi'),
-    'profile_url' => env('INSTAGRAM_PROFILE_URL', 'https://www.instagram.com/'),
-
-    /*
-    |--------------------------------------------------------------------------
-    | Instagram API Endpoints
-    |--------------------------------------------------------------------------
-    */
-
-    'api_base_url' => 'https://graph.instagram.com',
-
-    /*
-    |--------------------------------------------------------------------------
-    | Cache Settings
-    |--------------------------------------------------------------------------
-    */
-
-    'cache_enabled' => env('INSTAGRAM_CACHE_ENABLED', true),
-    'cache_duration' => env('INSTAGRAM_CACHE_DURATION', 3600), // 1 hour in seconds
+    'cache_duration' => (int) env('INSTAGRAM_CACHE_DURATION', 900),
+    'stale_duration' => (int) env('INSTAGRAM_STALE_DURATION', 21600),
+    'failure_cooldown' => (int) env('INSTAGRAM_FAILURE_COOLDOWN', 60),
 ];

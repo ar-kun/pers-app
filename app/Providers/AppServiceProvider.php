@@ -26,6 +26,8 @@ class AppServiceProvider extends ServiceProvider
             return [\Illuminate\Cache\RateLimiting\Limit::perMinute(5)->by('contact-minute:'.$key),
                 \Illuminate\Cache\RateLimiting\Limit::perHour(30)->by('contact-hour:'.$key)];
         });
+        \Illuminate\Support\Facades\RateLimiter::for('instagram-feed', fn (\Illuminate\Http\Request $request) => \Illuminate\Cache\RateLimiting\Limit::perMinute(30)->by(hash_hmac('sha256', $request->ip() ?? '', config('app.key'))));
+
         LanguageSwitch::configureUsing(function (LanguageSwitch $switch) {
             $switch
                 ->locales(['en', 'id']); // also accepts a closure

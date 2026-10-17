@@ -8,48 +8,20 @@ use Illuminate\Http\Request;
 
 class InstagramController extends Controller
 {
-    protected InstagramService $instagramService;
-
-    public function __construct(InstagramService $instagramService)
+    public function getPosts(Request $request, InstagramService $service): JsonResponse
     {
-        $this->instagramService = $instagramService;
+        $data = $request->validate(['limit' => ['sometimes', 'required', function ($attribute, $value, $fail): void {
+            if ((! is_int($value) && ! is_string($value)) || ! preg_match('/^[0-9]+$/', (string) $value)) {
+                $fail('Limit must be an integer.');
+            }
+        }, 'integer', 'min:1', 'max:50']]);
+        $feed = $service->feed((int) ($data['limit'] ?? 10));
+
+        return response()->json($feed, $feed['status'] === 'unavailable' ? 503 : 200)->header('Cache-Control', 'no-store');
     }
 
-    /**
-     * Get Instagram posts
-     */
-    public function getPosts(Request $request): JsonResponse
+    public function getProfile(InstagramService $service): JsonResponse
     {
-        $limit = $request->input('limit', 10);
-
-        // Validate limit
-        if ($limit < 1 || $limit > 50) {
-            return response()->json([
-                'error' => 'Limit must be between 1 and 50',
-            ], 400);
-        }
-
-        $posts = $this->instagramService->getPosts($limit);
-
-        return response()->json([
-            'success' => true,
-            'data' => $posts,
-            'profile_url' => $this->instagramService->getProfileUrl(),
-            'username' => $this->instagramService->getUsername(),
-            'limit' => $limit,
-            'count' => count($posts),
-        ]);
-    }
-
-    /**
-     * Get Instagram profile info
-     */
-    public function getProfile(): JsonResponse
-    {
-        return response()->json([
-            'success' => true,
-            'profile_url' => $this->instagramService->getProfileUrl(),
-            'username' => $this->instagramService->getUsername(),
-        ]);
+        return response()->json(['profile_url' => $service->getProfileUrl(), 'username' => $service->getUsername(), 'configured' => $service->isConfigured()]);
     }
 }
