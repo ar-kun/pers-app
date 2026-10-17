@@ -56,7 +56,7 @@ class StageFourHomeNewsTest extends TestCase
             $dom = new \DOMDocument;
             @$dom->loadHTML($response->getContent());
             $xpath = new \DOMXPath($dom);
-            $slots = $xpath->query('//section[@id="news"]//article[@data-news-slot]');
+            $slots = $xpath->query('//section[@id="news"]//article[@data-news-slot and not(@inert)]');
             $this->assertSame(3, $slots->length);
             $expected = $count === 1 ? [$items[0]['id'], $items[0]['id'], $items[0]['id']] : [$items[0]['id'], $items[1]['id'], $items[0]['id']];
             $this->assertSame($expected, array_map(fn ($slot) => (int) $slot->getAttribute('data-news-id'), iterator_to_array($slots)));
@@ -83,8 +83,10 @@ class StageFourHomeNewsTest extends TestCase
         $dom = new \DOMDocument;
         @$dom->loadHTML($response->getContent());
         $xpath = new \DOMXPath($dom);
-        $slots = $xpath->query('//section[@id="news"]//article[@data-news-slot]');
+        $slots = $xpath->query('//section[@id="news"]//article[@data-news-slot and not(@inert)]');
         $this->assertSame(3, $slots->length);
+        $buffers = $xpath->query('//section[@id="news"]//article[@inert and @aria-hidden="true"]');
+        $this->assertSame(2, $buffers->length);
         $this->assertSame(array_column(array_slice($items, 0, 3), 'id'), array_map(fn ($slot) => (int) $slot->getAttribute('data-news-id'), iterator_to_array($slots)));
         foreach (['left', 'center', 'right'] as $index => $position) {
             $this->assertSame($position, $slots->item($index)->getAttribute('data-news-slot'));
