@@ -48,10 +48,18 @@ class StageFourHomeNewsTest extends TestCase
         $response = $this->get(Dashboard::getUrl())->assertOk()->assertDontSee('Figma ipsum')->assertDontSee('Lorem ipsum')->assertDontSee('25 2023');
         if ($count === 0) {
             $response->assertSee('No news has been published yet.');
+            $response->assertDontSee('data-news-slot=', false);
         } else {
             foreach ($items as $item) {
                 $response->assertSee($item['title'])->assertSee('href="'.$item['url'].'"', false);
             }
+            $dom = new \DOMDocument;
+            @$dom->loadHTML($response->getContent());
+            $xpath = new \DOMXPath($dom);
+            $slots = $xpath->query('//section[@id="news"]//article[@data-news-slot]');
+            $this->assertSame(3, $slots->length);
+            $expected = $count === 1 ? [$items[0]['id'], $items[0]['id'], $items[0]['id']] : [$items[0]['id'], $items[1]['id'], $items[0]['id']];
+            $this->assertSame($expected, array_map(fn ($slot) => (int) $slot->getAttribute('data-news-id'), iterator_to_array($slots)));
         }
         if ($count < 2) {
             $response->assertDontSee('aria-label="Next news"', false);
@@ -63,6 +71,36 @@ class StageFourHomeNewsTest extends TestCase
     public static function smallCounts(): array
     {
         return [[0], [1], [2]];
+    }
+
+    public function test_carousel_renders_three_ordered_slots_with_only_the_center_featured_and_six_dots(): void
+    {
+        foreach (range(1, 8) as $i) {
+            $this->article('Story '.$i);
+        }
+        $items = (new Dashboard)->getLatestNews();
+        $response = $this->get(Dashboard::getUrl())->assertOk();
+        $dom = new \DOMDocument;
+        @$dom->loadHTML($response->getContent());
+        $xpath = new \DOMXPath($dom);
+        $slots = $xpath->query('//section[@id="news"]//article[@data-news-slot]');
+        $this->assertSame(3, $slots->length);
+        $this->assertSame(array_column(array_slice($items, 0, 3), 'id'), array_map(fn ($slot) => (int) $slot->getAttribute('data-news-id'), iterator_to_array($slots)));
+        foreach (['left', 'center', 'right'] as $index => $position) {
+            $this->assertSame($position, $slots->item($index)->getAttribute('data-news-slot'));
+            $this->assertSame($items[$index]['url'], $slots->item($index)->getElementsByTagName('a')->item(0)->getAttribute('href'));
+        }
+        $featured = $xpath->query('//section[@id="news"]//article[contains(@class,"home-news-card--featured")]');
+        $this->assertSame(1, $featured->length);
+        $this->assertSame('center', $featured->item(0)->getAttribute('data-news-slot'));
+        $dots = $xpath->query('//section[@id="news"]//button[@class="home-news-dot"]');
+        $this->assertSame(6, $dots->length);
+        foreach ($dots as $index => $dot) {
+            $this->assertSame($index === 1 ? 'true' : 'false', $dot->getAttribute('aria-pressed'));
+            $this->assertSame('', trim($dot->textContent));
+        }
+        $this->assertSame(2, $xpath->query('//section[@id="news"]//button[contains(@class,"home-news-arrow")]')->length);
+        $response->assertDontSee(':disabled="current', false);
     }
 
     public function test_news_is_latest_limited_and_ties_are_deterministic(): void
