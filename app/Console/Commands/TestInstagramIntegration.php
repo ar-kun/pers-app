@@ -4,92 +4,30 @@ namespace App\Console\Commands;
 
 use App\Services\InstagramService;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Validator;
 
 class TestInstagramIntegration extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'instagram:test {limit=10 : Number of posts to fetch}';
+    protected $signature = 'instagram:test {limit=10 : Number of posts to inspect}';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Test Instagram API integration';
+    protected $description = 'Inspect Instagram feed status without printing secrets, captions or upstream error bodies';
 
-    protected InstagramService $instagramService;
-
-    /**
-     * Create a new command instance.
-     */
-    public function __construct(InstagramService $instagramService)
+    public function handle(InstagramService $service): int
     {
-        parent::__construct();
-        $this->instagramService = $instagramService;
-    }
-
-    /**
-     * Execute the console command.
-     */
-    public function handle(): int
-    {
-        $limit = (int) $this->argument('limit');
-
-        $this->info('Testing Instagram integration...');
-        $this->info("Fetching {$limit} posts from Instagram API");
-        $this->newLine();
-
-        $posts = $this->instagramService->getPosts($limit);
-        $profileUrl = $this->instagramService->getProfileUrl();
-        $username = $this->instagramService->getUsername();
-
-        $this->info("Profile: @{$username}");
-        $this->info("Profile URL: {$profileUrl}");
-        $this->info('Posts fetched: '.count($posts));
-        $this->newLine();
-
-        if (empty($posts)) {
-            $this->warn('No posts found. Check your Instagram API configuration.');
+        $validator = Validator::make(['limit' => $this->argument('limit')], ['limit' => ['required', 'integer', 'min:1', 'max:50']]);
+        if ($validator->fails()) {
+            $this->error('Limit must be an integer from 1 to 50.');
 
             return self::FAILURE;
         }
-
-        // Display posts in a table
-        $tableData = [];
-        foreach ($posts as $index => $post) {
-            $tableData[] = [
-                $index + 1,
-                $post['id'] ?? 'N/A',
-                $post['media_type'] ?? 'N/A',
-                substr($post['caption'] ?? 'No caption', 0, 50).'...',
-                $post['timestamp'] ?? 'N/A',
-            ];
+        if (! $service->isConfigured()) {
+            $this->warn('Check INSTAGRAM_AUTH_MODE, INSTAGRAM_API_VERSION, INSTAGRAM_USER_ID and INSTAGRAM_ACCESS_TOKEN configuration.');
         }
+        $feed = $service->feed((int) $this->argument('limit'));
+        $this->line('Status: '.$feed['status']);
+        $this->line('Posts: '.$feed['count']);
+        $this->line('Fetched at: '.($feed['fetched_at'] ?? 'unavailable'));
 
-        $this->table(
-            ['#', 'ID', 'Type', 'Caption', 'Date'],
-            $tableData
-        );
-
-        $this->newLine();
-
-        // Check if using mock data
-        if (! empty($posts) && isset($posts[0]['id']) && str_starts_with($posts[0]['id'], 'mock_')) {
-            $this->warn('⚠️  Using MOCK DATA (Instagram API not configured)');
-            $this->info('To use real Instagram data:');
-            $this->info('1. Set up Instagram Basic Display API');
-            $this->info('2. Add credentials to .env file');
-            $this->info('3. Run: php artisan config:clear');
-            $this->newLine();
-            $this->info('See INSTAGRAM_SETUP.md for detailed instructions.');
-        } else {
-            $this->info('✅ Successfully fetched real Instagram posts!');
-        }
-
-        return self::SUCCESS;
+        return $feed['success'] ? self::SUCCESS : self::FAILURE;
     }
 }
